@@ -1,10 +1,9 @@
 {
-  "version": "3.4.1",
+  "version": "3.4.2",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Logo sem quadrado em nenhum estado",
-    "Linha vertical da barra lateral removida",
-    "Borda direita da barra com relevo de vidro",
-    "Item ativo do menu com borda em gradiente na cor do tema"
+    "Botões do menu com ícone e texto em colunas separadas",
+    "Item selecionado com área alinhada ao botão",
+    "Textos do menu em caixa normal, com quebra de linha organizada"
   ]
 }
