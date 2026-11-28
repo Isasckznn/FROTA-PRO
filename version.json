@@ -1,9 +1,7 @@
 {
-  "version": "3.4.2",
+  "version": "3.4.3",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Botões do menu com ícone e texto em colunas separadas",
-    "Item selecionado com área alinhada ao botão",
-    "Textos do menu em caixa normal, com quebra de linha organizada"
+    "Controle RH com subtítulo CHAPAS E DIÁRIAS centralizado e menor"
   ]
 }
