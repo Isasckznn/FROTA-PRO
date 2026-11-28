@@ -1,7 +1,11 @@
 {
-  "version": "3.4.5",
+  "version": "3.5.0",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Backup e Restauração com o mesmo padrão visual do Controle RH"
+    "Busca rápida com Ctrl+K para ir a qualquer tela",
+    "Modo escuro completo com botão no topo",
+    "Saudação no painel com data",
+    "Botão de avisos no topo",
+    "Animação de entrada em todas as telas e números alinhados nas tabelas"
   ]
 }

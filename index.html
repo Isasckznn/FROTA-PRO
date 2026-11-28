@@ -4030,6 +4030,58 @@ body{
 <style id="fp-v344-fix">
 .side .nav button .fp-sub{justify-self:start!important;text-align:left!important}
 </style>
+<style id="fp-v350-vida">
+/* ===== Ferramentas do topo: busca, avisos, modo escuro ===== */
+.fp-tools{display:flex;align-items:center;gap:8px;margin-right:12px}
+.fp-tool{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:11px!important;background:#f3f7fc!important;color:#2b4166!important;box-shadow:inset 0 0 0 1px #e1e9f3!important;font-size:12px!important;font-weight:700!important;cursor:pointer}
+.fp-tool:hover{background:color-mix(in srgb,var(--fp-a) 10%,#fff)!important;color:color-mix(in srgb,var(--fp-a) 75%,#17243a)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fp-a) 25%,#e1e9f3)!important}
+.fp-tool svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.fp-tool kbd{font:inherit;font-size:10px;opacity:.6;padding:1px 5px;border-radius:6px;background:rgba(16,35,63,.06)}
+.fp-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 2px #fff}
+.fp-dot[hidden]{display:none}
+
+/* ===== Saudação do painel ===== */
+.fp-greet{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 18px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--fp-a) 14%,#fff),#fff);border:1px solid color-mix(in srgb,var(--fp-a) 16%,#e6edf6);box-shadow:0 1px 2px rgba(16,35,63,.04)}
+.fp-greet>div{display:flex;flex-direction:column;gap:2px}
+.fp-greet-hi{font-size:17px;font-weight:800;color:#10233f;letter-spacing:-.3px}
+.fp-greet-date{font-size:12px;color:#5d7089;text-transform:capitalize}
+
+/* ===== Busca rápida (Ctrl+K) ===== */
+.fp-search-back{position:fixed;inset:0;z-index:9999;background:rgba(8,23,43,.45);backdrop-filter:blur(5px);display:flex;align-items:flex-start;justify-content:center;padding-top:12vh}
+.fp-search{width:min(520px,92vw);background:#fff;border-radius:18px;box-shadow:0 30px 80px -20px rgba(8,23,43,.5);overflow:hidden;border:1px solid #e6edf6}
+.fp-search input{width:100%;box-sizing:border-box;border:0;outline:0;padding:16px 18px;font-size:15px;color:#17243a;border-bottom:1px solid #eef3f9}
+.fp-search-list{max-height:52vh;overflow:auto;padding:6px}
+.fp-search-item{display:block;width:100%;text-align:left;padding:11px 14px;border:0;background:transparent;border-radius:11px;font-size:13.5px;font-weight:600;color:#2b4166;cursor:pointer}
+.fp-search-item:hover,.fp-search-item:focus{background:color-mix(in srgb,var(--fp-a) 10%,#fff);color:#10233f;outline:0}
+
+/* ===== Números alinhados e transições entre telas ===== */
+td,th{font-variant-numeric:tabular-nums}
+#view>*{animation:fpRise .45s cubic-bezier(.22,1,.36,1) both}
+
+/* ===== Modo escuro completo ===== */
+html[data-mode="dark"]{color-scheme:dark}
+html[data-mode="dark"] body{background-color:#0a1322!important;background-image:radial-gradient(900px 480px at 100% -10%,color-mix(in srgb,var(--fp-a) 14%,transparent),transparent 60%),linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px)!important;background-size:auto,30px 30px,30px 30px!important;color:#d6e2f2!important}
+html[data-mode="dark"] .top{background:linear-gradient(90deg,#0f1d31,#0c1828)!important;border-bottom-color:#1d2d44!important}
+html[data-mode="dark"] .top b,html[data-mode="dark"] .head h1,html[data-mode="dark"] .fp-greet-hi,html[data-mode="dark"] h3{color:#eaf2ff!important}
+html[data-mode="dark"] .head p,html[data-mode="dark"] .head .muted,html[data-mode="dark"] .muted,html[data-mode="dark"] .fp-greet-date{color:#9fb3cc!important}
+html[data-mode="dark"] .card{background:#0f1d31!important;border-color:#1d2d44!important}
+html[data-mode="dark"] .fp-greet{background:linear-gradient(120deg,color-mix(in srgb,var(--fp-a) 18%,#0f1d31),#0f1d31)!important;border-color:#1d2d44!important}
+html[data-mode="dark"] .field input,html[data-mode="dark"] .field select,html[data-mode="dark"] .field textarea,html[data-mode="dark"] .filter input,html[data-mode="dark"] .filter select{background:#0b1626!important;color:#e3edf9!important;border-color:#24385a!important}
+html[data-mode="dark"] .tablewrap{border-color:#1d2d44!important}
+html[data-mode="dark"] th{background:#132238!important;color:#9fb3cc!important}
+html[data-mode="dark"] td{color:#d6e2f2!important;border-bottom-color:#1b2c44!important}
+html[data-mode="dark"] tr:hover td,html[data-mode="dark"] .tablewrap table tbody tr:nth-child(even) td{background:#111f34!important}
+html[data-mode="dark"] .soft{background:#17283f!important;color:#c9d9ee!important;box-shadow:inset 0 0 0 1px #24385a!important}
+html[data-mode="dark"] .notice{background:#132238!important;color:#c9d9ee!important;border-color:#24385a!important}
+html[data-mode="dark"] .modal,html[data-mode="dark"] .modalhead{background:#0f1d31!important;color:#d6e2f2!important;border-color:#1d2d44!important}
+html[data-mode="dark"] .fp-tool{background:#17283f!important;color:#c9d9ee!important;box-shadow:inset 0 0 0 1px #24385a!important}
+html[data-mode="dark"] .fp-dot{box-shadow:0 0 0 2px #0f1d31}
+html[data-mode="dark"] .fp-search{background:#0f1d31;border-color:#1d2d44}
+html[data-mode="dark"] .fp-search input{background:#0f1d31;color:#eaf2ff;border-bottom-color:#1d2d44}
+html[data-mode="dark"] .fp-search-item{color:#c9d9ee}
+html[data-mode="dark"] .fp-search-item:hover{background:#17283f;color:#fff}
+@media (prefers-reduced-motion: reduce){#view>*{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4047,7 +4099,7 @@ body{
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.4.5</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.5.0</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5146,7 +5198,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.4.5 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.5.0 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5176,7 +5228,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.4.5';
+  const APP_VERSION = '3.5.0';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -6386,6 +6438,117 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
 @media(max-width:600px){#view .fp-recent-trip{grid-template-columns:38px minmax(0,1fr);gap:9px;padding:11px;min-height:0}#view .fp-recent-meta{grid-column:2;display:flex;justify-content:space-between;align-items:center;width:100%;padding-left:0}#view .fp-recent-truck{width:36px;height:36px}#view .fp-recent-truck svg{width:27px;height:27px}}
 </style>
 
+<script id="fp-v350-vida-js">
+(function(){
+  'use strict';
+  var KEY='fp_mode';
+  var ICON_SEARCH='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+  var ICON_BELL='<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
+  var ICON_MOON='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+  function getMode(){ try{ return localStorage.getItem(KEY)||'light'; }catch(e){ return 'light'; } }
+  function applyMode(m){
+    if(m==='dark') document.documentElement.setAttribute('data-mode','dark');
+    else document.documentElement.removeAttribute('data-mode');
+  }
+  function toggleMode(){
+    var m=document.documentElement.getAttribute('data-mode')==='dark'?'light':'dark';
+    try{ localStorage.setItem(KEY,m); }catch(e){}
+    applyMode(m);
+  }
+  applyMode(getMode());
+
+  function ensureTools(){
+    var top=document.querySelector('.top');
+    if(!top || document.getElementById('fpTools')) return;
+    var box=document.createElement('div');
+    box.id='fpTools'; box.className='fp-tools';
+    box.innerHTML=
+      '<button type="button" class="fp-tool" id="fpSearchBtn" title="Busca rápida (Ctrl+K)" aria-label="Busca rápida">'+ICON_SEARCH+'<span>Buscar</span><kbd>Ctrl K</kbd></button>'+
+      '<button type="button" class="fp-tool" id="fpBellBtn" title="Avisos" aria-label="Avisos">'+ICON_BELL+'<i class="fp-dot" id="fpBellDot" hidden></i></button>'+
+      '<button type="button" class="fp-tool" id="fpModeBtn" title="Alternar modo claro e escuro" aria-label="Alternar modo">'+ICON_MOON+'</button>';
+    var user=top.querySelector('.user');
+    top.insertBefore(box, user||null);
+  }
+
+  function updateBellDot(){
+    var dot=document.getElementById('fpBellDot');
+    var st=document.getElementById('fpSideStatus');
+    if(dot) dot.hidden = !(st && /dispon/i.test(st.textContent||''));
+  }
+
+  function openSearch(){
+    if(document.getElementById('fpSearch')) return;
+    var items=[].slice.call(document.querySelectorAll('.side .nav button')).map(function(b){
+      return {label:(b.textContent||'').trim().replace(/\s+/g,' '), btn:b};
+    });
+    var wrap=document.createElement('div');
+    wrap.id='fpSearch'; wrap.className='fp-search-back';
+    wrap.innerHTML='<div class="fp-search"><input id="fpSearchInput" placeholder="Ir para uma tela..." autocomplete="off"><div class="fp-search-list"></div></div>';
+    document.body.appendChild(wrap);
+    var list=wrap.querySelector('.fp-search-list');
+    var inp=wrap.querySelector('input');
+    function close(){ wrap.remove(); document.removeEventListener('keydown',onEsc); }
+    function onEsc(e){ if(e.key==='Escape') close(); }
+    function draw(q){
+      list.innerHTML='';
+      items.filter(function(it){ return it.label.toLowerCase().indexOf(q.toLowerCase())>-1; })
+        .forEach(function(it){
+          var b=document.createElement('button');
+          b.type='button'; b.className='fp-search-item'; b.textContent=it.label;
+          b.onclick=function(){ close(); it.btn.click(); };
+          list.appendChild(b);
+        });
+    }
+    wrap.addEventListener('click',function(e){ if(e.target===wrap) close(); });
+    inp.addEventListener('input',function(){ draw(inp.value); });
+    document.addEventListener('keydown',onEsc);
+    draw('');
+    inp.focus();
+  }
+
+  function ensureGreeting(){
+    var view=document.getElementById('view');
+    if(!view) return;
+    var h=document.querySelector('.head h1');
+    var isDash=!!(h && /Painel/i.test(h.textContent||''));
+    var ex=view.querySelector('.fp-greet');
+    if(!isDash){ if(ex) ex.remove(); return; }
+    if(ex) return;
+    var head=view.querySelector('.head');
+    var hr=new Date().getHours();
+    var sau= hr<12?'Bom dia':(hr<18?'Boa tarde':'Boa noite');
+    var d=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    var g=document.createElement('div');
+    g.className='fp-greet';
+    g.innerHTML='<div><span class="fp-greet-hi">'+sau+'</span><span class="fp-greet-date">'+d+'</span></div>';
+    if(head && head.parentNode) head.parentNode.insertBefore(g, head.nextSibling);
+    else view.insertBefore(g, view.firstChild);
+  }
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('#fpModeBtn')){ toggleMode(); return; }
+    if(t.closest('#fpSearchBtn')){ openSearch(); return; }
+    if(t.closest('#fpBellBtn')){
+      var st=document.getElementById('fpSideStatus');
+      var msg=(st && /dispon/i.test(st.textContent||''))
+        ? 'Há uma atualização disponível. Abra Configurações para instalar.'
+        : 'Nenhum aviso no momento.';
+      if(typeof notify==='function') notify(msg);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey) && (e.key==='k'||e.key==='K')){ e.preventDefault(); openSearch(); }
+  });
+
+  function refresh(){ try{ ensureTools(); updateBellDot(); ensureGreeting(); }catch(err){} }
+  refresh();
+  try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(refresh,2000);
+})();
+</script>
 </body>
 </html>
 
