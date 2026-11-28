@@ -1,7 +1,7 @@
 {
-  "version": "3.4.3",
+  "version": "3.4.5",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Controle RH com subtítulo CHAPAS E DIÁRIAS centralizado e menor"
+    "Backup e Restauração com o mesmo padrão visual do Controle RH"
   ]
 }
