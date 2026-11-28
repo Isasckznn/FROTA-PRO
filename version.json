@@ -1,10 +1,10 @@
 {
-  "version": "3.3.1",
+  "version": "3.4.0",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Nome FROTA PRO agora cabe inteiro na barra lateral",
-    "Logo com efeito ao passar o mouse, sem quadrado de fundo",
-    "Borda da barra com bisel de vidro e faixa animada",
-    "Tabelas e blocos com faixa de cor do tema e entrada suave"
+    "Logo sem quadrado ao passar o mouse",
+    "Borda da barra lateral em relevo, com arte abstrata no lugar da linha neon",
+    "Repaginação visual do sistema: fundo, títulos, indicadores, tabelas e blocos",
+    "Temas aplicados em todo o sistema"
   ]
 }
