@@ -1,11 +1,10 @@
 {
-  "version": "3.5.0",
+  "version": "3.6.0",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Busca rápida com Ctrl+K para ir a qualquer tela",
-    "Modo escuro completo com botão no topo",
-    "Saudação no painel com data",
-    "Botão de avisos no topo",
-    "Animação de entrada em todas as telas e números alinhados nas tabelas"
+    "Painel com faixa de destaque: faturamento, custo e resultado",
+    "Variação em % nos indicadores comparando com o mês anterior",
+    "Selos de status padronizados nas tabelas",
+    "Blocos e tabelas com mais relevo"
   ]
 }

@@ -4082,6 +4082,44 @@ html[data-mode="dark"] .fp-search-item{color:#c9d9ee}
 html[data-mode="dark"] .fp-search-item:hover{background:#17283f;color:#fff}
 @media (prefers-reduced-motion: reduce){#view>*{animation:none!important}}
 </style>
+<style id="fp-v360-painel-blocos">
+/* ===== 7) Faixa de destaque no topo do painel (reutiliza os valores já calculados) ===== */
+.fp-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.fp-hero-item{position:relative;overflow:hidden;border-radius:18px;padding:18px 20px;color:#fff;background:linear-gradient(140deg,var(--fp-a),var(--fp-a2));box-shadow:0 18px 40px -22px color-mix(in srgb,var(--fp-a) 85%,transparent)}
+.fp-hero-item::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.24),transparent 70%);pointer-events:none}
+.fp-hero-item.is-cost{background:linear-gradient(140deg,#475569,#1e293b);box-shadow:0 18px 40px -22px rgba(15,23,42,.6)}
+.fp-hero-item.is-result{background:linear-gradient(140deg,#10b981,#047857);box-shadow:0 18px 40px -22px rgba(4,120,87,.7)}
+.fp-hero-item span{display:block;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;opacity:.88}
+.fp-hero-item strong{display:block;margin-top:8px;font-size:27px;font-weight:800;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.fp-hero{grid-template-columns:1fr}}
+
+/* ===== 1) Variação em % nos indicadores (vs mês anterior) ===== */
+.fp-var{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px;border-radius:999px;font-style:normal;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.fp-var small{font-weight:500;opacity:.75}
+.fp-var.good{background:#e6f7ef;color:#0a7a52}
+.fp-var.bad{background:#fdecee;color:#b42333}
+.fp-var.flat{background:#eef2f7;color:#4a5f7a}
+html[data-mode="dark"] .fp-var.good{background:rgba(16,185,129,.16);color:#6ee7b7}
+html[data-mode="dark"] .fp-var.bad{background:rgba(244,63,94,.16);color:#fda4af}
+html[data-mode="dark"] .fp-var.flat{background:#17283f;color:#9fb3cc}
+
+/* ===== 3) Selos de status padronizados ===== */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.2px;background:#eef2f7;color:#4a5f7a}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9;flex:none}
+.pill.ok{background:#e6f7ef;color:#0a7a52}
+.pill.warn{background:#fff6e0;color:#9a6200}
+.pill.bad{background:#fdecee;color:#b42333}
+.pill.info{background:color-mix(in srgb,var(--fp-a) 12%,#fff);color:color-mix(in srgb,var(--fp-a) 70%,#17243a)}
+html[data-mode="dark"] .pill{background:#17283f;color:#c9d9ee}
+html[data-mode="dark"] .pill.ok{background:rgba(16,185,129,.16);color:#6ee7b7}
+
+/* ===== 6) Relevo nos blocos e tabelas ===== */
+.card{background:linear-gradient(180deg,#ffffff,#fbfcfe)!important}
+.tablewrap{background:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 30px -22px rgba(16,35,63,.35)!important}
+.tablewrap th{font-size:10.5px!important;letter-spacing:.7px!important;text-transform:uppercase}
+html[data-mode="dark"] .card{background:linear-gradient(180deg,#10203a,#0f1d31)!important}
+html[data-mode="dark"] .tablewrap{background:#0f1d31}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4099,7 +4137,7 @@ html[data-mode="dark"] .fp-search-item:hover{background:#17283f;color:#fff}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.5.0</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.6.0</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5198,7 +5236,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.5.0 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.6.0 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5228,7 +5266,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.5.0';
+  const APP_VERSION = '3.6.0';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -6547,6 +6585,74 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   refresh();
   try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(refresh,2000);
+})();
+</script>
+<script id="fp-v360-painel-js">
+(function(){
+  'use strict';
+  function prevOf(p){ var y=+p.slice(0,4), m=+p.slice(5,7)-1; if(m===0){ y--; m=12; } return y+'-'+String(m).padStart(2,'0'); }
+  function curPeriod(){ return (typeof dashMonth!=='undefined' && dashMonth) || month(); }
+  // Mesma regra do painel: o mês segue a data de faturamento da viagem
+  function calc(period){
+    var bill=function(t){ return String(t.dataFaturamento||t.saida||''); };
+    var ts=(db.viagens||[]).filter(function(t){ return bill(t).indexOf(period)===0; });
+    var exp=ts.reduce(function(a,t){ return a.concat(t.despesas||[]); },[]);
+    var rev=ts.reduce(function(a,t){ return a+(Number(t.receita)||0); },0);
+    var cost=total(exp);
+    return { trips:ts.length, revenue:rev, expenses:cost, result:rev-cost };
+  }
+  function pct(cur,prev){ if(!prev) return cur?null:0; return (cur-prev)/Math.abs(prev)*100; }
+  function fmt(v){ return (v>0?'+':'')+v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'; }
+  function isDash(){ var h=document.querySelector('.head h1'); return !!(h && /Painel/i.test(h.textContent||'')); }
+
+  function ensureVariations(){
+    var view=document.getElementById('view'); if(!view || !isDash()) return;
+    var period=curPeriod();
+    var cur=calc(period), prev=calc(prevOf(period));
+    var key=period+'|'+JSON.stringify(cur)+'|'+JSON.stringify(prev);
+    [['trips',false],['revenue',false],['expenses',true],['result',false]].forEach(function(d){
+      var card=view.querySelector('.fp-kpi.kpi-'+d[0]);
+      if(!card) return;
+      if(card.getAttribute('data-fp-key')===key && card.querySelector('.fp-var')) return;
+      var old=card.querySelector('.fp-var'); if(old) old.remove();
+      var p=pct(cur[d[0]],prev[d[0]]);
+      var em=document.createElement('em'); em.className='fp-var';
+      if(p===null){ em.classList.add('flat'); em.innerHTML='Novo <small>vs mês anterior</small>'; }
+      else{
+        var up=p>0.05, down=p<-0.05;
+        var good = d[1] ? !up : up;
+        em.classList.add(!up && !down ? 'flat' : (good ? 'good' : 'bad'));
+        em.innerHTML=(up?'▲ ':(down?'▼ ':'● '))+fmt(p)+' <small>vs mês anterior</small>';
+      }
+      var strong=card.querySelector('strong'); if(strong) strong.insertAdjacentElement('afterend',em);
+      card.setAttribute('data-fp-key',key);
+    });
+  }
+
+  function ensureHero(){
+    var view=document.getElementById('view'); if(!view) return;
+    var ex=view.querySelector('.fp-hero');
+    if(!isDash()){ if(ex) ex.remove(); return; }
+    var rev=view.querySelector('.kpi-revenue strong'), cost=view.querySelector('.kpi-expenses strong'), res=view.querySelector('.kpi-result strong');
+    if(!rev||!cost||!res) return;
+    if(!ex){
+      ex=document.createElement('div'); ex.className='fp-hero';
+      ex.innerHTML='<div class="fp-hero-item"><span>Faturamento do período</span><strong></strong></div>'+
+                   '<div class="fp-hero-item is-cost"><span>Custo do período</span><strong></strong></div>'+
+                   '<div class="fp-hero-item is-result"><span>Resultado</span><strong></strong></div>';
+      var anchor=view.querySelector('.fp-greet')||view.querySelector('.head');
+      if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(ex, anchor.nextSibling);
+      else view.insertBefore(ex, view.firstChild);
+    }
+    var ss=ex.querySelectorAll('strong');
+    var vals=[rev.textContent,cost.textContent,res.textContent];
+    for(var i=0;i<3;i++){ if(ss[i] && ss[i].textContent!==vals[i]) ss[i].textContent=vals[i]; }
+  }
+
+  function refresh(){ try{ ensureHero(); ensureVariations(); }catch(e){} }
+  refresh();
+  try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(refresh,1500);
 })();
 </script>
 </body>
