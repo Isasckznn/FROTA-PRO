@@ -1,8 +1,7 @@
 {
-  "version": "3.6.3",
+  "version": "3.6.4",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Botão de comparação movido para o cabeçalho, ao lado de Nova viagem",
-    "Selos de comparação menores e mais discretos, com piscada leve"
+    "Selos de comparação legíveis sobre os cards, mantendo o visual discreto"
   ]
 }
