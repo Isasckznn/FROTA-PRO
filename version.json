@@ -1,7 +1,7 @@
 {
-  "version": "3.6.5",
+  "version": "3.6.6",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Selos de comparação em vidro branco, com texto legível sobre os cards"
+    "Selos de comparação com reflexo de vidro e brilho pulsante quando a comparação está ativa"
   ]
 }
