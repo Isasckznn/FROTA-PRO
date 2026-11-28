@@ -1,10 +1,8 @@
 {
-  "version": "3.6.0",
+  "version": "3.6.1",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Painel com faixa de destaque: faturamento, custo e resultado",
-    "Variação em % nos indicadores comparando com o mês anterior",
-    "Selos de status padronizados nas tabelas",
-    "Blocos e tabelas com mais relevo"
+    "Removida a faixa de destaque que repetia os indicadores do painel",
+    "Variações muito altas agora mostram a diferença em reais ou em viagens"
   ]
 }
