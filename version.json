@@ -1,8 +1,8 @@
 {
-  "version": "3.6.2",
+  "version": "3.6.3",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Comparação com mês anterior fica oculta e aparece ao clicar em Comparar com mês anterior",
-    "Alerta discreto ao mostrar a comparação"
+    "Botão de comparação movido para o cabeçalho, ao lado de Nova viagem",
+    "Selos de comparação menores e mais discretos, com piscada leve"
   ]
 }
