@@ -1,8 +1,8 @@
 {
-  "version": "3.6.1",
+  "version": "3.6.2",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Removida a faixa de destaque que repetia os indicadores do painel",
-    "Variações muito altas agora mostram a diferença em reais ou em viagens"
+    "Comparação com mês anterior fica oculta e aparece ao clicar em Comparar com mês anterior",
+    "Alerta discreto ao mostrar a comparação"
   ]
 }
