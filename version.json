@@ -1,7 +1,8 @@
 {
-  "version": "3.6.6",
+  "version": "3.7.0",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Selos de comparação com reflexo de vidro e brilho pulsante quando a comparação está ativa"
+    "Menu rápido com o botão direito: recarregar, atualizar, buscar, modo escuro, configurações e tela cheia",
+    "Janela de informações do programa com versão, status e atalhos"
   ]
 }
