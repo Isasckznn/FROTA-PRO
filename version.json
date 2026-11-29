@@ -1,7 +1,9 @@
 {
-  "version": "3.7.12",
+  "version": "3.7.13",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Canto de redimensionar das janelas fica fixo no canto ao rolar o conteúdo"
+    "Campos e textos das janelas seguem o padrão visual do sistema",
+    "Conteúdo das janelas se reorganiza ao redimensionar",
+    "Canto de redimensionar invisível, mas continua funcionando"
   ]
 }
