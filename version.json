@@ -1,8 +1,7 @@
 {
-  "version": "3.7.3",
+  "version": "3.7.4",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Busca de telas com nomes em maiúsculas, ícones e visual renovado",
-    "Novo caminhão de carroceria aberta nas Últimas viagens e em Viagens faturadas"
+    "Caminhão de carroceria aberta aplicado nas últimas viagens e em viagens faturadas"
   ]
 }
