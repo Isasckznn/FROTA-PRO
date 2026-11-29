@@ -1,11 +1,8 @@
 {
-  "version": "3.7.9",
+  "version": "3.7.10",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Janelas abrem mais para cima, com o conteúdo completo visível",
-    "Janelas podem ser arrastadas para qualquer lugar da tela",
-    "Janelas podem ser redimensionadas pelo canto inferior direito",
-    "Duplo clique no cabeçalho maximiza e restaura a janela",
-    "Tamanho e posição de cada janela ficam salvos"
+    "Janelas do Custo por veículo, inclusive no modo apresentação, podem ser movidas para qualquer lugar da tela",
+    "Conteúdo das janelas rola até o fim, com cabeçalho e rodapé fixos"
   ]
 }
