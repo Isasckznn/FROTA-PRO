@@ -1,7 +1,7 @@
 {
-  "version": "3.7.4",
+  "version": "3.7.5",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Caminhão de carroceria aberta aplicado nas últimas viagens e em viagens faturadas"
+    "Ao abrir uma janela, a rolagem fica dentro dela e o conteúdo de trás não rola"
   ]
 }
