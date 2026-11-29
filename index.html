@@ -4572,6 +4572,23 @@ html[data-mode="dark"] .fp-clock-time{color:#eaf2ff}
 @media (max-width:760px){.fp-ip-grid{grid-template-columns:1fr}.fp-ip-top{grid-template-columns:auto 1fr}.fp-ip-wx{grid-column:1/-1;align-items:flex-start}}
 @media (prefers-reduced-motion: reduce){.fp-island,.fp-island.open .fp-island-panel{animation:none!important;transition:none!important}}
 </style>
+<style id="fp-v381-ilha-clique">
+/* Rolagem da ilha fica dentro dela (não rola o sistema de trás) */
+.fp-island.open,.fp-island-panel,.fp-hol-list{overscroll-behavior:contain!important}
+.fp-hol-list{scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent}
+.fp-hol{cursor:pointer;transition:background .18s ease}
+.fp-hol:hover{background:rgba(255,255,255,.08)}
+/* Dia clicável e seleção em rosa, diferente do dia de hoje */
+.fp-cal-d{cursor:pointer;transition:background .18s ease,box-shadow .18s ease,transform .15s ease}
+.fp-cal-d:not(.blank):hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}
+.fp-cal-d.sel{background:rgba(244,114,182,.22)!important;color:#ffffff!important;box-shadow:inset 0 0 0 2px #f472b6;font-weight:800}
+.fp-cal-d.today.sel{background:linear-gradient(135deg,var(--fp-a),var(--fp-a2))!important;box-shadow:0 0 0 2px #f472b6,0 6px 14px -6px var(--fp-a)}
+.fp-sel{margin-top:12px;padding:11px 13px;border-radius:14px;background:rgba(244,114,182,.10);border:1px solid rgba(244,114,182,.38);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#fde7f3}
+.fp-sel b{color:#ffffff;font-size:13px}
+.fp-sel-k{display:block;font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#f9a8d4;margin-bottom:3px}
+.fp-sel-h{color:#fcd27a;font-weight:800}
+.fp-sel-w{color:#9fb3cc;font-weight:600}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4589,7 +4606,7 @@ html[data-mode="dark"] .fp-clock-time{color:#eaf2ff}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.8.0</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.8.1</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5688,7 +5705,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.8.0 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.8.1 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5718,7 +5735,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.8.0';
+  const APP_VERSION = '3.8.1';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7742,6 +7759,17 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     '<line class="fp-hand-s" x1="12" y1="14.4" x2="12" y2="3.4" transform="rotate(0 12 12)"/>'+
     '<circle class="fp-hand-dot" cx="12" cy="12" r="1"/></svg>';
 
+  function buildSel(){
+    if(!st.sel) st.sel=ymd(new Date());
+    var parts=st.sel.split('-');
+    var d=new Date(+parts[0], +parts[1]-1, +parts[2]);
+    var hol=holidaysOf(d.getFullYear())[st.sel];
+    var now=new Date(); var t0=new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff=Math.round((d-t0)/86400000);
+    var when = diff===0 ? 'Hoje' : (diff>0 ? ('em '+diff+' dia'+(diff>1?'s':'')) : ((-diff)+' dia'+((-diff)>1?'s':'')+' atrás'));
+    return '<div class="fp-sel"><div><span class="fp-sel-k">Data selecionada</span><b>'+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+'</b> · '+DIAS[d.getDay()]+'</div>'+
+      '<div class="fp-sel-r">'+(hol?'<span class="fp-sel-h">'+hol.name+'</span> · ':'')+'<span class="fp-sel-w">'+when+'</span></div></div>';
+  }
   function buildCalendar(){
     var y=st.y, m=st.m, first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
     var hol=holidaysOf(y), now=new Date(), todayKey=ymd(now);
@@ -7753,9 +7781,9 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     for(var d=1; d<=days; d++){
       var key=y+'-'+p2(m+1)+'-'+p2(d), hh=hol[key];
       var cls='fp-cal-d'+(key===todayKey?' today':'')+(hh?' hol':'');
-      html+='<span class="'+cls+'" title="'+(hh?hh.name:'')+'" style="display:grid;place-items:center">'+d+'</span>';
+      html+='<button type="button" class="'+cls+(key===st.sel?' sel':'')+'" data-day="'+key+'" title="'+(hh?hh.name:'')+'">'+d+'</button>';
     }
-    html+='</div>';
+    html+='</div>'+buildSel();
     return html;
   }
   function buildHolidays(){
@@ -7764,7 +7792,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     list.forEach(function(h){
       var d=h.date, past=d<today;
       var t = h.type==='nac'?'<span class="fp-hol-t nac">Nacional</span>':(h.type==='ba'?'<span class="fp-hol-t ba">Bahia</span>':'<span class="fp-hol-t">Facultativo</span>');
-      html+='<div class="fp-hol'+(past?' past':'')+'"><span class="fp-hol-d">'+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'</span><span class="fp-hol-n">'+h.name+'</span>'+t+'</div>';
+      html+='<div class="fp-hol'+(past?' past':'')+'" data-hol="'+ymd(d)+'"><span class="fp-hol-d">'+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'</span><span class="fp-hol-n">'+h.name+'</span>'+t+'</div>';
     });
     html+='</div>';
     return html;
@@ -7814,6 +7842,8 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     if(c) c.innerHTML=buildCalendar();
     if(h) h.innerHTML=buildHolidays();
   }
+  function refreshCal(){ var c=document.getElementById('fpIpCal'); if(c) c.innerHTML=buildCalendar(); }
+  function refreshHol(){ var h=document.getElementById('fpIpHol'); if(h) h.innerHTML=buildHolidays(); }
 
   document.addEventListener('click',function(e){
     if(!island) return;
@@ -7824,9 +7854,17 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
         var dir=nav.getAttribute('data-cal');
         if(dir==='prev'){ st.m--; if(st.m<0){ st.m=11; st.y--; } }
         else { st.m++; if(st.m>11){ st.m=0; st.y++; } }
-        refreshCalendar(); return;
+        refreshCal(); refreshHol(); return;
       }
       if(t.closest('[data-isl="close"]')){ setOpen(false); return; }
+      var dayEl=t.closest('[data-day]');
+      if(dayEl){ st.sel=dayEl.getAttribute('data-day'); refreshCal(); return; }
+      var holEl=t.closest('[data-hol]');
+      if(holEl){
+        var k=holEl.getAttribute('data-hol').split('-');
+        st.y=+k[0]; st.m=+k[1]-1; st.sel=holEl.getAttribute('data-hol');
+        refreshCal(); refreshHol(); return;
+      }
       if(t.closest('[data-isl="open"]') && !open){ setOpen(true); return; }
       return;
     }

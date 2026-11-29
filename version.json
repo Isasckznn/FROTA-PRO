@@ -1,9 +1,9 @@
 {
-  "version": "3.8.0",
+  "version": "3.8.1",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Ilha de data e hora centralizada no topo, estilo Dynamic Island",
-    "Relógio analógico com ponteiros em movimento",
-    "Ao clicar, abre painel com clima, calendário e feriados nacionais e da Bahia"
+    "Rolagem da ilha dinâmica fica dentro do painel, sem rolar o sistema de trás",
+    "Clique em qualquer dia do calendário, com cor de seleção diferente do dia de hoje",
+    "Clique em um feriado leva o calendário até o mês dele"
   ]
 }
