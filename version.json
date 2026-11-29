@@ -1,7 +1,11 @@
 {
-  "version": "3.7.8",
+  "version": "3.7.9",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Todas as janelas seguem o mesmo padrão: só desfoque, cabem na tela e o conteúdo rola dentro delas"
+    "Janelas abrem mais para cima, com o conteúdo completo visível",
+    "Janelas podem ser arrastadas para qualquer lugar da tela",
+    "Janelas podem ser redimensionadas pelo canto inferior direito",
+    "Duplo clique no cabeçalho maximiza e restaura a janela",
+    "Tamanho e posição de cada janela ficam salvos"
   ]
 }

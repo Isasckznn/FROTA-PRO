@@ -4317,6 +4317,17 @@ html.fp-lock,html.fp-lock body{overflow:hidden!important;overscroll-behavior:non
 .modalbody,.cp-dialog-body,.fp-dash-dialog > .modalbody{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain}
 .fp-auto-overlay > *{max-height:calc(100vh - 36px)!important;overflow-y:auto!important;overscroll-behavior:contain}
 </style>
+<style id="fp-v379-janelas-moveis">
+/* ===== Janelas do sistema: arrastar, redimensionar e abrir na parte de cima ===== */
+.fp-win{position:fixed!important;margin:0!important;max-height:none!important;border-radius:20px!important;box-shadow:0 40px 90px -20px rgba(8,23,43,.55),0 0 0 1px rgba(255,255,255,.18)!important;z-index:10020!important;overflow:hidden!important;transform:none!important}
+.fp-win.fp-dragging{transition:none!important;user-select:none}
+.fp-win.fp-dragging *{cursor:inherit!important}
+.fp-win > :first-child{cursor:move;user-select:none}
+.fp-win > :first-child button,.fp-win > :first-child input,.fp-win > :first-child select{cursor:pointer}
+.fp-win > :nth-child(2){min-height:0!important;flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain}
+.fp-grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;z-index:6;touch-action:none;background:linear-gradient(135deg,transparent 0 52%,rgba(100,116,139,.55) 52% 60%,transparent 60% 70%,rgba(100,116,139,.55) 70% 78%,transparent 78%)}
+.fp-grip:hover{background:linear-gradient(135deg,transparent 0 52%,var(--fp-a) 52% 60%,transparent 60% 70%,var(--fp-a) 70% 78%,transparent 78%)}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4334,7 +4345,7 @@ html.fp-lock,html.fp-lock body{overflow:hidden!important;overscroll-behavior:non
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.8</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.9</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5433,7 +5444,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.8 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.9 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5463,7 +5474,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.8';
+  const APP_VERSION = '3.7.9';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7122,6 +7133,140 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     });
   }
   function refresh(){ try{ markAuto(); sync(); }catch(e){} }
+  refresh();
+  try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(refresh,400);
+})();
+</script>
+<script id="fp-v379-janelas-moveis-js">
+(function(){
+  'use strict';
+  var MIN_W=380, MIN_H=260, KEY='fp_win:';
+  var drag=null, rs=null, maxState={};
+
+  function visible(el){
+    var cs=getComputedStyle(el), r=el.getBoundingClientRect();
+    return cs.display!=='none' && cs.visibility!=='hidden' && r.width>0 && r.height>0;
+  }
+  function overlays(){
+    return [].slice.call(document.querySelectorAll('.modalback,.cp-overlay,.fp-auto-overlay,.fp-info-back')).filter(visible);
+  }
+  function dialogOf(ov){
+    var kids=[].slice.call(ov.children).filter(visible);
+    return kids.length ? kids[0] : null;
+  }
+  function nameOf(d){
+    var t=d.querySelector('h1,h2,h3,b,strong');
+    return ((t && t.textContent) || 'janela').trim().slice(0,60);
+  }
+  function clamp(v,min,max){ return Math.min(Math.max(v,min),max); }
+
+  function place(d,x,y,w,h){
+    w=clamp(w,MIN_W,window.innerWidth-16);
+    h=clamp(h,MIN_H,window.innerHeight-16);
+    x=clamp(x,8,window.innerWidth-w-8);
+    y=clamp(y,8,window.innerHeight-h-8);
+    d.style.left=x+'px'; d.style.top=y+'px';
+    d.style.width=w+'px'; d.style.height=h+'px';
+  }
+  function rectOf(d){ var r=d.getBoundingClientRect(); return {x:r.left,y:r.top,w:r.width,h:r.height}; }
+  function save(d){
+    var r=rectOf(d);
+    try{ localStorage.setItem(KEY+d.getAttribute('data-fp-win'), JSON.stringify(r)); }catch(e){}
+  }
+
+  function setup(d){
+    if(d.getAttribute('data-fp-win')) return;
+    var r=d.getBoundingClientRect();
+    var name=nameOf(d);
+    d.setAttribute('data-fp-win', name);
+    d.classList.add('fp-win');
+    var saved=null;
+    try{ saved=JSON.parse(localStorage.getItem(KEY+name)); }catch(e){}
+    var w=saved?saved.w:r.width;
+    var h=saved?saved.h:Math.min(r.height, window.innerHeight-24);
+    var x=saved?saved.x:Math.max(8,(window.innerWidth-w)/2);
+    var y=saved?saved.y:12;
+    place(d,x,y,w,h);
+
+    var grip=document.createElement('i');
+    grip.className='fp-grip';
+    d.appendChild(grip);
+
+    var head=d.firstElementChild;
+    // Arrastar pelo cabeçalho
+    head.addEventListener('pointerdown',function(e){
+      if(e.button!==0 || (e.target.closest && e.target.closest('button,input,select,textarea,a,label'))) return;
+      var rr=d.getBoundingClientRect();
+      drag={dx:e.clientX-rr.left, dy:e.clientY-rr.top};
+      try{ head.setPointerCapture(e.pointerId); }catch(err){}
+      d.classList.add('fp-dragging');
+      window.__fpWinMoved=true;
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      place(d, e.clientX-drag.dx, e.clientY-drag.dy, d.offsetWidth, d.offsetHeight);
+    });
+    function endDrag(){
+      if(!drag) return;
+      drag=null; d.classList.remove('fp-dragging'); save(d);
+      setTimeout(function(){ window.__fpWinMoved=false; },250);
+    }
+    head.addEventListener('pointerup',endDrag);
+    head.addEventListener('pointercancel',endDrag);
+    // Duplo clique no cabeçalho: maximizar / restaurar
+    head.addEventListener('dblclick',function(e){
+      if(e.target.closest && e.target.closest('button,input,select,textarea,a,label')) return;
+      var key=d.getAttribute('data-fp-win');
+      if(maxState[key]){ var b=maxState[key]; delete maxState[key]; place(d,b.x,b.y,b.w,b.h); save(d); }
+      else { maxState[key]=rectOf(d); place(d,8,8,window.innerWidth-16,window.innerHeight-16); save(d); }
+    });
+    // Redimensionar pelo canto inferior direito
+    grip.addEventListener('pointerdown',function(e){
+      e.stopPropagation();
+      rs=rectOf(d); rs.sx=e.clientX; rs.sy=e.clientY;
+      try{ grip.setPointerCapture(e.pointerId); }catch(err){}
+      d.classList.add('fp-dragging');
+      window.__fpWinMoved=true;
+      e.preventDefault();
+    });
+    grip.addEventListener('pointermove',function(e){
+      if(!rs) return;
+      place(d, rs.x, rs.y, rs.w+(e.clientX-rs.sx), rs.h+(e.clientY-rs.sy));
+    });
+    function endResize(){
+      if(!rs) return;
+      rs=null; d.classList.remove('fp-dragging'); save(d);
+      setTimeout(function(){ window.__fpWinMoved=false; },250);
+    }
+    grip.addEventListener('pointerup',endResize);
+    grip.addEventListener('pointercancel',endResize);
+  }
+
+  // Ao clicar no fundo depois de arrastar, não fecha a janela
+  document.addEventListener('click',function(e){
+    if(window.__fpWinMoved){ e.stopPropagation(); e.preventDefault(); }
+  },true);
+
+  function sync(){
+    overlays().forEach(function(ov){
+      var d=dialogOf(ov);
+      if(!d) return;
+      if(d.classList.contains('fp-search') || d.classList.contains('fp-ctx')) return;
+      setup(d);
+    });
+    // Mantém as janelas dentro da tela ao mudar o tamanho da janela do programa
+    document.querySelectorAll('.fp-win').forEach(function(d){
+      if(!visible(d) || d.classList.contains('fp-dragging')) return;
+    });
+  }
+  window.addEventListener('resize',function(){
+    document.querySelectorAll('.fp-win').forEach(function(d){
+      var r=rectOf(d); place(d,r.x,r.y,r.w,r.h);
+    });
+  });
+  function refresh(){ try{ sync(); }catch(e){} }
   refresh();
   try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(refresh,400);
