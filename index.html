@@ -4379,6 +4379,25 @@ html[data-mode="dark"] .fp-win label{color:#c9d9ee!important}
 html[data-mode="dark"] .fp-win h2,html[data-mode="dark"] .fp-win h3,html[data-mode="dark"] .fp-win h4{color:#eaf2ff!important}
 html[data-mode="dark"] .fp-win p{color:#9fb3cc!important}
 </style>
+<style id="fp-v3714-cabecalhos-menu">
+/* Cabeçalhos de todas as janelas: fundo azul padrão e títulos brancos em maiúsculas */
+html body .fp-win > :first-child,
+html body .modalhead,
+html body .cp-dialog-head,
+html body .fp-info-top{background:linear-gradient(135deg,#1d4170,#132b4a)!important;color:#ffffff!important}
+html body .fp-win > :first-child :is(h1,h2,h3,h4,b,strong,span,div,p):not(button):not(button *),
+html body .modalhead :is(h1,h2,h3,h4,b,strong,span,div,p):not(button):not(button *),
+html body .cp-dialog-head :is(h1,h2,h3,h4,b,strong,span,div,p):not(button):not(button *){
+  color:#ffffff!important;text-transform:uppercase!important;letter-spacing:.9px!important;
+  font-size:14px!important;font-weight:800!important;line-height:1.3!important
+}
+html body .fp-win > :first-child button,html body .modalhead button,html body .cp-dialog-head button{color:#17243a!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:700!important}
+
+/* Menu do botão direito: pode ser arrastado */
+.fp-ctx{cursor:grab}
+.fp-ctx.fp-ctx-drag{cursor:grabbing!important;transition:none!important;animation:none!important}
+.fp-ctx button{cursor:pointer}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4396,7 +4415,7 @@ html[data-mode="dark"] .fp-win p{color:#9fb3cc!important}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.13</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.14</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5495,7 +5514,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.13 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.14 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5525,7 +5544,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.13';
+  const APP_VERSION = '3.7.14';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7381,6 +7400,30 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   refresh();
   try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(refresh,500);
+})();
+</script>
+<script id="fp-v3714-menu-arrastar-js">
+(function(){
+  'use strict';
+  // Arrastar o menu do botão direito pela área vazia (fora dos botões)
+  var drag=null;
+  document.addEventListener('pointerdown',function(e){
+    var m=e.target && e.target.closest ? e.target.closest('.fp-ctx') : null;
+    if(!m || e.button!==0 || (e.target.closest && e.target.closest('button,kbd,input'))) return;
+    var r=m.getBoundingClientRect();
+    drag={m:m,dx:e.clientX-r.left,dy:e.clientY-r.top};
+    m.classList.add('fp-ctx-drag');
+  },true);
+  document.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var m=drag.m, w=m.offsetWidth, h=m.offsetHeight;
+    var x=Math.min(Math.max(8,e.clientX-drag.dx), window.innerWidth-w-8);
+    var y=Math.min(Math.max(8,e.clientY-drag.dy), window.innerHeight-h-8);
+    m.style.left=x+'px'; m.style.top=y+'px';
+  });
+  function end(){ if(drag){ drag.m.classList.remove('fp-ctx-drag'); drag=null; } }
+  document.addEventListener('pointerup',end);
+  document.addEventListener('pointercancel',end);
 })();
 </script>
 </body>

@@ -1,9 +1,8 @@
 {
-  "version": "3.7.13",
+  "version": "3.7.14",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Campos e textos das janelas seguem o padrão visual do sistema",
-    "Conteúdo das janelas se reorganiza ao redimensionar",
-    "Canto de redimensionar invisível, mas continua funcionando"
+    "Títulos dos cabeçalhos das janelas em branco e maiúsculos, com fundo azul padrão",
+    "Menu do botão direito pode ser arrastado pela tela"
   ]
 }
