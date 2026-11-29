@@ -4494,6 +4494,84 @@ html[data-mode="dark"] .fp-clock-date{color:#9fb3cc}
 html[data-mode="dark"] .fp-clock-time{color:#eaf2ff}
 @media (max-width:1100px){.fp-clock-date{display:none}}
 </style>
+<style id="fp-v380-ilha">
+/* Greeting antigo some: agora fica dentro da ilha */
+.fp-greet{display:none!important}
+.fp-clock{display:none!important}
+.top{position:relative}
+#fpTools{margin-left:auto!important}
+
+/* Ilha dinâmica: centralizada no topo */
+.fp-island{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;height:44px;width:auto;min-width:300px;border-radius:999px;background:linear-gradient(180deg,#0e1828,#091220);color:#e9f1fc;box-shadow:0 12px 30px -12px rgba(4,12,26,.75),inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(255,255,255,.05);transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),border-radius .5s ease,top .5s cubic-bezier(.22,1,.36,1);cursor:pointer;overflow:hidden}
+.fp-island:hover{box-shadow:0 14px 34px -12px rgba(4,12,26,.8),inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px color-mix(in srgb,var(--fp-a) 35%,transparent)}
+.fp-island.open{width:min(640px,calc(100vw - 32px));height:auto;top:14px;transform:translate(-50%,0);border-radius:30px;cursor:default;max-height:calc(100vh - 28px);overflow:auto;box-shadow:0 30px 70px -20px rgba(4,12,26,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.fp-island-compact{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;white-space:nowrap}
+.fp-island.open .fp-island-compact{display:none}
+.fp-island-panel{display:none;padding:18px 20px 20px}
+.fp-island.open .fp-island-panel{display:block;animation:fpIslIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes fpIslIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Relógio analógico */
+.fp-face{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.14),rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.fp-face svg{width:100%;height:100%;overflow:visible}
+.fp-face .fp-tick{stroke:rgba(255,255,255,.35);stroke-width:.8}
+.fp-face .fp-circle{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1}
+.fp-hand-h,.fp-hand-m{stroke:#ffffff;stroke-linecap:round}
+.fp-hand-h{stroke-width:1.9}
+.fp-hand-m{stroke-width:1.3}
+.fp-hand-s{stroke:var(--fp-a);stroke-width:.7;stroke-linecap:round}
+.fp-hand-dot{fill:var(--fp-a)}
+.fp-face.lg{width:86px;height:86px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 10px 24px -12px var(--fp-a)}
+
+/* Textos da ilha */
+.fp-isl-greet{font-size:13px;font-weight:700;letter-spacing:.2px;color:#f2f7ff}
+.fp-isl-sep{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.35);flex:none}
+.fp-isl-time{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px;color:#ffffff}
+.fp-isl-wx{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--fp-a) 55%,#ffffff);font-variant-numeric:tabular-nums}
+
+/* Painel expandido */
+.fp-ip-top{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.fp-ip-greet{font-size:20px;font-weight:800;letter-spacing:-.3px;color:#ffffff}
+.fp-ip-date{font-size:12px;color:#9fb3cc;text-transform:capitalize;margin-top:3px}
+.fp-ip-time{font-size:30px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#ffffff;margin-top:6px;line-height:1}
+.fp-ip-close{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#dbe7f7;font-size:18px;cursor:pointer;display:grid;place-items:center;align-self:start}
+.fp-ip-close:hover{background:rgba(255,255,255,.16)}
+.fp-ip-wx{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:132px}
+.fp-wx-temp{font-size:30px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.fp-wx-cond{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--fp-a) 60%,#ffffff)}
+.fp-wx-meta{font-size:11px;color:#9fb3cc}
+.fp-ip-next{margin-top:14px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);font-size:12px;color:#c9d9ee;display:flex;justify-content:space-between;gap:10px}
+.fp-ip-next b{color:#fff}
+.fp-ip-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.fp-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px}
+.fp-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fp-cal-title{font-size:13px;font-weight:800;color:#fff;letter-spacing:.3px}
+.fp-cal-nav{display:flex;gap:6px}
+.fp-cal-nav button{width:28px;height:26px;border-radius:9px;border:0;background:rgba(255,255,255,.07);color:#dbe7f7;cursor:pointer;font-size:13px}
+.fp-cal-nav button:hover{background:color-mix(in srgb,var(--fp-a) 30%,transparent)}
+.fp-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.fp-cal-wd{font-size:9.5px;font-weight:800;text-align:center;color:#7d93ae;letter-spacing:.5px;padding-bottom:2px}
+.fp-cal-d{position:relative;height:30px;border-radius:10px;border:0;background:transparent;color:#dbe7f7;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;cursor:default}
+.fp-cal-d:hover{background:rgba(255,255,255,.06)}
+.fp-cal-d.today{background:linear-gradient(135deg,var(--fp-a),var(--fp-a2));color:#fff;font-weight:800;box-shadow:0 6px 14px -6px var(--fp-a)}
+.fp-cal-d.hol{color:#ffd27a;font-weight:800}
+.fp-cal-d.hol::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fbbf24}
+.fp-cal-d.hol.today{color:#fff}
+.fp-cal-d.hol.today::after{background:#fff}
+.fp-cal-d.blank{visibility:hidden}
+.fp-hol-title{font-size:12px;font-weight:800;color:#fff;margin:0 0 8px;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center}
+.fp-hol-title span{font-size:10.5px;color:#9fb3cc;font-weight:600}
+.fp-hol-list{max-height:238px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.fp-hol{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.035)}
+.fp-hol.past{opacity:.55}
+.fp-hol-d{font-size:12px;font-weight:800;color:#ffd27a;font-variant-numeric:tabular-nums}
+.fp-hol-n{font-size:12px;font-weight:600;color:#e6eefb;line-height:1.25}
+.fp-hol-t{font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:#c9d9ee}
+.fp-hol-t.nac{background:rgba(251,191,36,.16);color:#fcd27a}
+.fp-hol-t.ba{background:rgba(56,189,248,.16);color:#7dd3fc}
+@media (max-width:760px){.fp-ip-grid{grid-template-columns:1fr}.fp-ip-top{grid-template-columns:auto 1fr}.fp-ip-wx{grid-column:1/-1;align-items:flex-start}}
+@media (prefers-reduced-motion: reduce){.fp-island,.fp-island.open .fp-island-panel{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4511,7 +4589,7 @@ html[data-mode="dark"] .fp-clock-time{color:#eaf2ff}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.20</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.8.0</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5610,7 +5688,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.20 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.8.0 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5640,7 +5718,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.20';
+  const APP_VERSION = '3.8.0';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7533,7 +7611,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
       if(el.children.length===0 && DATE_RE.test(el.textContent||'')) el.remove();
     });
   }
-  function ensureClock(){
+  function ensureClock(){ return;
     var top=document.querySelector('.top');
     if(!top) return;
     removeOldDate(top);
@@ -7557,6 +7635,210 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(tick,1000);
   setInterval(refresh,1500);
+})();
+</script>
+<script id="fp-v380-ilha-js">
+(function(){
+  'use strict';
+  var DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  var MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var st={y:new Date().getFullYear(), m:new Date().getMonth(), ano:new Date().getFullYear()};
+  var open=false;
+  var WX_KEY='fp_wx_v2', WX_TTL=15*60*1000;
+
+  function p2(n){ return (n<10?'0':'')+n; }
+  function ymd(d){ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+  function addDays(d,n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
+  // Domingo de Páscoa (algoritmo de Meeus/Jones/Butcher)
+  function easter(y){
+    var a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4, f=Math.floor((b+8)/25);
+    var g=Math.floor((b-f+1)/3), h=(19*a+b-d-g+15)%30, i=Math.floor(c/4), k=c%4;
+    var l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451);
+    var month=Math.floor((h+l-7*m+114)/31), day=((h+l-7*m+114)%31)+1;
+    return new Date(y, month-1, day);
+  }
+  // Feriados nacionais e da Bahia, calculados para qualquer ano
+  function holidaysOf(y){
+    var map={};
+    function add(d,name,type){ map[ymd(d)]={name:name,type:type,date:d}; }
+    var F=[[1,1,'Confraternização Universal','nac'],[4,21,'Tiradentes','nac'],[5,1,'Dia do Trabalho','nac'],
+           [7,2,'Independência da Bahia','ba'],[9,7,'Independência do Brasil','nac'],[10,12,'Nossa Senhora Aparecida','nac'],
+           [11,2,'Finados','nac'],[11,15,'Proclamação da República','nac'],[11,20,'Dia Nacional de Zumbi e da Consciência Negra','nac'],
+           [12,25,'Natal','nac']];
+    F.forEach(function(f){ add(new Date(y,f[0]-1,f[1]), f[2], f[3]); });
+    var e=easter(y);
+    add(addDays(e,-48),'Carnaval (segunda, ponto facultativo)','fac');
+    add(addDays(e,-47),'Carnaval (terça, ponto facultativo)','fac');
+    add(addDays(e,-2),'Sexta-feira Santa','nac');
+    add(addDays(e,60),'Corpus Christi (ponto facultativo)','fac');
+    return map;
+  }
+  function holidayList(y){
+    var h=holidaysOf(y);
+    return Object.keys(h).sort().map(function(k){ return h[k]; });
+  }
+  function nextHoliday(){
+    var now=new Date(); var today=new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var list=holidayList(now.getFullYear()).concat(holidayList(now.getFullYear()+1));
+    for(var i=0;i<list.length;i++){ if(list[i].date>=today) return {h:list[i], days:Math.round((list[i].date-today)/86400000)}; }
+    return null;
+  }
+
+  // Clima (Jequié - BA), com cache de 15 minutos
+  function wxLabel(c){
+    if(c===0) return 'Céu limpo';
+    if(c<=3) return 'Parcialmente nublado';
+    if(c===45||c===48) return 'Neblina';
+    if(c>=51&&c<=57) return 'Garoa';
+    if(c>=61&&c<=67) return 'Chuva';
+    if(c>=71&&c<=77) return 'Neve';
+    if(c>=80&&c<=82) return 'Pancadas de chuva';
+    if(c>=95) return 'Trovoada';
+    return 'Tempo variável';
+  }
+  function paintWeather(d){
+    var t=d ? Math.round(d.t)+'°' : '--';
+    document.querySelectorAll('.fp-wx-short').forEach(function(e){ e.textContent=d?t:'Clima indisponível'; });
+    document.querySelectorAll('.fp-wx-temp').forEach(function(e){ e.textContent=t; });
+    document.querySelectorAll('.fp-wx-cond').forEach(function(e){ e.textContent=d?wxLabel(d.code):'Sem conexão'; });
+    document.querySelectorAll('.fp-wx-meta').forEach(function(e){
+      e.textContent = d ? ('Sensação '+Math.round(d.a)+'° · Umidade '+Math.round(d.h)+'% · Vento '+Math.round(d.w)+' km/h') : 'Não foi possível carregar o clima agora';
+    });
+  }
+  function loadWeather(force){
+    var cache=null; try{ cache=JSON.parse(localStorage.getItem(WX_KEY)); }catch(e){}
+    if(!force && cache && (Date.now()-cache.t)<WX_TTL){ paintWeather(cache.d); return; }
+    if(!navigator.onLine || !window.fetch){ paintWeather(cache?cache.d:null); return; }
+    var url='https://api.open-meteo.com/v1/forecast?latitude=-13.8556&longitude=-40.0833'+
+            '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m'+
+            '&timezone=America%2FBahia';
+    fetch(url).then(function(r){ return r.json(); }).then(function(j){
+      var c=j.current;
+      var d={t:c.temperature_2m,a:c.apparent_temperature,h:c.relative_humidity_2m,w:c.wind_speed_10m,code:c.weather_code};
+      try{ localStorage.setItem(WX_KEY, JSON.stringify({t:Date.now(),d:d})); }catch(e){}
+      paintWeather(d);
+    }).catch(function(){ paintWeather(cache?cache.d:null); });
+  }
+
+  // Relógio analógico e textos (atualizam a cada segundo)
+  function tick(){
+    var d=new Date(), s=d.getSeconds(), mi=d.getMinutes(), h=d.getHours();
+    var ha=(h%12)*30+mi*0.5, ma=mi*6+s*0.1, sa=s*6;
+    document.querySelectorAll('.fp-hand-h').forEach(function(e){ e.setAttribute('transform','rotate('+ha+' 12 12)'); });
+    document.querySelectorAll('.fp-hand-m').forEach(function(e){ e.setAttribute('transform','rotate('+ma+' 12 12)'); });
+    document.querySelectorAll('.fp-hand-s').forEach(function(e){ e.setAttribute('transform','rotate('+sa+' 12 12)'); });
+    var hora = p2(h)+':'+p2(mi)+':'+p2(s);
+    document.querySelectorAll('.fp-time-now').forEach(function(e){ e.textContent=hora; });
+    var sau = h<12?'Bom dia':(h<18?'Boa tarde':'Boa noite');
+    document.querySelectorAll('.fp-greet-now').forEach(function(e){ e.textContent=sau; });
+    var dt = DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()].toLowerCase()+' de '+d.getFullYear();
+    document.querySelectorAll('.fp-date-now').forEach(function(e){ e.textContent=dt; });
+  }
+  var FACE_TICKS='';
+  for(var k=0;k<12;k++){ var a=k*30, r1=k%3===0?3.2:4.2; FACE_TICKS+='<line class="fp-tick" x1="12" y1="'+(12-9)+'" x2="12" y2="'+(12-9+ (k%3===0?1.6:0.8))+'" transform="rotate('+a+' 12 12)"/>'; }
+  var FACE='<svg viewBox="0 0 24 24"><circle class="fp-circle" cx="12" cy="12" r="10.4"/>'+FACE_TICKS+
+    '<line class="fp-hand-h" x1="12" y1="12" x2="12" y2="7" transform="rotate(0 12 12)"/>'+
+    '<line class="fp-hand-m" x1="12" y1="12" x2="12" y2="4.6" transform="rotate(0 12 12)"/>'+
+    '<line class="fp-hand-s" x1="12" y1="14.4" x2="12" y2="3.4" transform="rotate(0 12 12)"/>'+
+    '<circle class="fp-hand-dot" cx="12" cy="12" r="1"/></svg>';
+
+  function buildCalendar(){
+    var y=st.y, m=st.m, first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
+    var hol=holidaysOf(y), now=new Date(), todayKey=ymd(now);
+    var html='<div class="fp-cal-head"><div class="fp-cal-title">'+MESES[m]+' de '+y+'</div>'+
+      '<div class="fp-cal-nav"><button type="button" data-cal="prev" aria-label="Mês anterior">‹</button><button type="button" data-cal="next" aria-label="Próximo mês">›</button></div></div>';
+    html+='<div class="fp-cal-grid">';
+    ['D','S','T','Q','Q','S','S'].forEach(function(w){ html+='<span class="fp-cal-wd">'+w+'</span>'; });
+    for(var b=0;b<first;b++) html+='<span class="fp-cal-d blank"></span>';
+    for(var d=1; d<=days; d++){
+      var key=y+'-'+p2(m+1)+'-'+p2(d), hh=hol[key];
+      var cls='fp-cal-d'+(key===todayKey?' today':'')+(hh?' hol':'');
+      html+='<span class="'+cls+'" title="'+(hh?hh.name:'')+'" style="display:grid;place-items:center">'+d+'</span>';
+    }
+    html+='</div>';
+    return html;
+  }
+  function buildHolidays(){
+    var list=holidayList(st.y), now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var html='<div class="fp-hol-title">Feriados de '+st.y+'<span>nacionais e Bahia</span></div><div class="fp-hol-list">';
+    list.forEach(function(h){
+      var d=h.date, past=d<today;
+      var t = h.type==='nac'?'<span class="fp-hol-t nac">Nacional</span>':(h.type==='ba'?'<span class="fp-hol-t ba">Bahia</span>':'<span class="fp-hol-t">Facultativo</span>');
+      html+='<div class="fp-hol'+(past?' past':'')+'"><span class="fp-hol-d">'+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'</span><span class="fp-hol-n">'+h.name+'</span>'+t+'</div>';
+    });
+    html+='</div>';
+    return html;
+  }
+  function buildPanel(){
+    var nx=nextHoliday();
+    var nextTxt = nx ? ('<b>'+nx.h.name+'</b> · '+p2(nx.h.date.getDate())+'/'+p2(nx.h.date.getMonth()+1)+' ('+(nx.days===0?'hoje':(nx.days===1?'amanhã':'em '+nx.days+' dias'))+')') : '—';
+    return '<div class="fp-ip-top">'+
+        '<div class="fp-face lg" id="fpIpFace">'+FACE+'</div>'+
+        '<div><div class="fp-ip-greet fp-greet-now"></div><div class="fp-ip-time fp-time-now"></div><div class="fp-ip-date fp-date-now"></div></div>'+
+        '<div class="fp-ip-wx"><div class="fp-wx-temp">--</div><div class="fp-wx-cond">Carregando…</div><div class="fp-wx-meta"></div>'+
+          '</div>'+
+      '</div>'+
+      '<div class="fp-ip-next"><span>Próximo feriado</span><span>'+nextTxt+'</span></div>'+
+      '<div class="fp-ip-grid"><div class="fp-card" id="fpIpCal">'+buildCalendar()+'</div><div class="fp-card" id="fpIpHol">'+buildHolidays()+'</div></div>';
+  }
+
+  var island=null;
+  function ensureIsland(){
+    var top=document.querySelector('.top');
+    if(!top) return;
+    var old=document.getElementById('fpClock'); if(old) old.remove();
+    if(document.getElementById('fpIsland')) return;
+    island=document.createElement('div');
+    island.id='fpIsland'; island.className='fp-island'; island.setAttribute('role','button'); island.setAttribute('aria-expanded','false');
+    island.innerHTML='<div class="fp-island-compact" data-isl="open">'+
+        '<span class="fp-face">'+FACE+'</span>'+
+        '<span class="fp-isl-greet fp-greet-now"></span><span class="fp-isl-sep"></span>'+
+        '<span class="fp-isl-time fp-time-now"></span><span class="fp-isl-sep"></span>'+
+        '<span class="fp-isl-wx fp-wx-short"></span></div>'+
+      '<div class="fp-island-panel"></div>';
+    top.appendChild(island);
+    tick(); loadWeather(false);
+  }
+  function setOpen(v){
+    if(!island) return;
+    open=v;
+    island.classList.toggle('open', v);
+    island.setAttribute('aria-expanded', v?'true':'false');
+    if(v){
+      island.querySelector('.fp-island-panel').innerHTML='<button type="button" class="fp-ip-close" data-isl="close" aria-label="Fechar">×</button>'+buildPanel();
+      tick(); loadWeather(false);
+    }
+  }
+  function refreshCalendar(){
+    var c=document.getElementById('fpIpCal'), h=document.getElementById('fpIpHol');
+    if(c) c.innerHTML=buildCalendar();
+    if(h) h.innerHTML=buildHolidays();
+  }
+
+  document.addEventListener('click',function(e){
+    if(!island) return;
+    var t=e.target;
+    if(t.closest && t.closest('#fpIsland')){
+      var nav=t.closest('[data-cal]');
+      if(nav){
+        var dir=nav.getAttribute('data-cal');
+        if(dir==='prev'){ st.m--; if(st.m<0){ st.m=11; st.y--; } }
+        else { st.m++; if(st.m>11){ st.m=0; st.y++; } }
+        refreshCalendar(); return;
+      }
+      if(t.closest('[data-isl="close"]')){ setOpen(false); return; }
+      if(t.closest('[data-isl="open"]') && !open){ setOpen(true); return; }
+      return;
+    }
+    if(open) setOpen(false);
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && open) setOpen(false); });
+
+  function refresh(){ try{ ensureIsland(); }catch(err){} }
+  refresh();
+  try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(err){}
+  setInterval(tick,1000);
+  setInterval(function(){ loadWeather(false); },WX_TTL);
 })();
 </script>
 </body>

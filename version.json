@@ -1,8 +1,9 @@
 {
-  "version": "3.7.20",
+  "version": "3.8.0",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Data e hora em um único lugar: painel de relógio no topo, com data completa e horas com segundos",
-    "Cartão de saudação sem repetir a data"
+    "Ilha de data e hora centralizada no topo, estilo Dynamic Island",
+    "Relógio analógico com ponteiros em movimento",
+    "Ao clicar, abre painel com clima, calendário e feriados nacionais e da Bahia"
   ]
 }
