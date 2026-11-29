@@ -823,7 +823,6 @@ button{border-radius:9px;transition:box-shadow .16s,background .16s,filter .16s}
 @media(max-width:1100px){#tripForm{display:block}#tripSummary{position:static;margin-top:22px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px}#tripSummary:before{grid-column:1/-1}#tripSummary .sumtile{padding:12px;border:1px solid #d0dfef;border-radius:8px;background:#ffffffa8}#tripSummary .sumtile:nth-child(2){margin:0;padding:12px}#tripSummary .sumtile:last-child{padding:12px;border-bottom:1px solid #d0dfef}#tripSummary .sumtile b,#tripSummary .sumtile:nth-child(2) b{font-size:19px}#generalPrint .mr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#view>.grid:has(>.master-card){grid-template-columns:1fr}}
 @media(max-width:700px){#view>.card:has(#tripResults),#view>.card:has(#expenseResults){padding:14px}#tripMonth{max-width:none;flex:1}#tripResults th:last-child,#tripResults td:last-child{position:static;box-shadow:none}#view #tripResults td,#view #expenseResults td{padding:13px}.modalback:has(#tripForm){padding:8px}.modal:has(#tripForm){max-height:calc(100dvh - 16px);border-radius:12px}.modal:has(#tripForm) .modalhead,.modal:has(#tripForm) .modalfoot{padding:13px 15px}.modal:has(#tripForm) .modalhead h2{font-size:17px}.modal:has(#tripForm) .modalhead button{font-size:12px;white-space:nowrap}.modal:has(#tripForm) .modalbody{padding:15px}#tripForm>.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:14px}#tripExpenses .tripExpenseRow{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;gap:13px}#tripExpenses .tripExpenseRow>.field:nth-child(5),#tripExpenses .tripExpenseRow>.field:nth-child(6){grid-column:1/-1}#tripExpenses .tripExpenseRow>.field:nth-child(7){grid-column:1}#tripExpenses .tripExpenseRow>.danger{grid-column:2;grid-row:auto}#tripExpenses .ex-unit-price{grid-column:1/-1;grid-row:auto}#tripSummary{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}#tripSummary .sumtile b,#tripSummary .sumtile:nth-child(2) b{font-size:17px}#view .master-head{padding:18px 16px}#view .master-list-panel{padding:14px}#view .master-toggle-btn{padding:13px 16px}.report-controls{padding:18px}.report-controls-title{align-items:flex-start;flex-wrap:wrap}.report-range-badge{white-space:normal}.report-filter-grid{grid-template-columns:1fr}.report-controls .custom-date-grid{grid-template-columns:1fr}.report-date-hint{grid-column:1}#generalPrint .manager-report{padding:20px 16px}#generalPrint .mr-header{flex-wrap:wrap;gap:16px}#generalPrint .mr-header h1{font-size:20px}#generalPrint .mr-stamp{font-size:9px;padding:8px 12px}#generalPrint .mr-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#generalPrint .mr-kpis b{font-size:19px}}
 @media(max-width:440px){#tripForm>.formgrid{grid-template-columns:1fr}#tripForm>.formgrid>.field{grid-column:1}#tripSummary{grid-template-columns:1fr}#simpleForm{grid-template-columns:1fr}#view .master-title-wrap{min-width:0}#generalPrint .mr-kpis{grid-template-columns:1fr}}
-@media(max-height:850px){#tripSummary{position:static}}
 }
 /* Impressão: preservar A4 e dimensões existentes; refinar contraste e cabeçalhos. */
 @media print {
@@ -995,6 +994,22 @@ html[data-density="compacto"] .fp-dialog-actions{margin-top:20px}
 @media screen {
 #tripSummary .trip-fuel-average b{color:#245f94;font-size:19px}
 #tripSummary .trip-fuel-note{display:block;margin-top:5px;font-size:10px;line-height:1.45;color:#607b96}
+}
+</style>
+<style id="frotapro-resumo-viagem-fixo">
+/* Resumo da viagem: acompanha a rolagem enquanto as despesas são lançadas */
+@media screen and (min-width:1101px){
+.modal .modalbody:has(#tripForm){overflow:visible!important}
+html body .modal #tripForm #tripSummary{position:sticky!important;top:var(--sum-top,98px)!important;align-self:start!important;
+  max-height:var(--sum-max,calc(100vh - 232px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+@media screen and (min-width:1101px) and (max-height:850px){
+html body .modal #tripForm #tripSummary{padding:14px}
+html body .modal #tripForm #tripSummary .sumtile{padding:8px 0}
+html body .modal #tripForm #tripSummary .sumtile b{font-size:16px;margin-top:3px}
+html body .modal #tripForm #tripSummary .sumtile:nth-child(2){padding:10px;margin:5px -6px}
+html body .modal #tripForm #tripSummary .sumtile:nth-child(2) b{font-size:19px}
+html body .modal #tripForm #tripSummary .trip-fuel-average b{font-size:16px}
 }
 </style>
 <style id="frotapro-despesas-conferencia">
@@ -4810,7 +4825,7 @@ html[data-mode="dark"] .fpa-area select{background:#0b1626;color:#e3edf9;border-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.9.3</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.9.4</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5223,7 +5238,13 @@ function tripFuelAverage(rows,initialValue,finalValue){
  const value=valid?km/liters:null;
  return {liters,value:value!==null&&Number.isFinite(value)?value:null};
 }
-function updateTripSummary(){let rows=$$('.tripExpenseRow'),costs=rows.reduce((s,r)=>s+(Number(r.querySelector('.ex-value').value)||0),0),rev=Number($('[name=receita]')?.value)||0,km=Math.max(0,(Number($('[name=kmFinal]')?.value)||0)-(Number($('[name=kmInicial]')?.value)||0));let lt=rows.filter(r=>r.querySelector('.ex-unit').value==='LT').reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0),un=rows.filter(r=>r.querySelector('.ex-unit').value==='UN').reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0);const average=tripFuelAverage(rows,$('[name=kmInicial]')?.value,$('[name=kmFinal]')?.value);let box=$('#tripSummary');if(box)box.innerHTML=[['Total de despesas',money(costs)],['Resultado da viagem',money(rev-costs)],['Quantidade LT',lt.toLocaleString('pt-BR',{maximumFractionDigits:3})+' LT'],['Quantidade UN',un.toLocaleString('pt-BR',{maximumFractionDigits:3})+' UN'],['KM rodados',km.toLocaleString('pt-BR')+' km'],['MÉDIA DA VIAGEM',average.value===null?'Não calculável':average.value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM rodados ÷ litros de combustível'],['Custo por KM',km?money(costs/km):'Não calculável']].map(x=>`<div class="sumtile${x[2]?' trip-fuel-average':''}"><small>${x[0]}</small><b>${x[1]}</b>${x[2]?`<span class="trip-fuel-note">${x[2]}</span>`:''}</div>`).join('')}
+function updateTripSummary(){let rows=$$('.tripExpenseRow'),costs=rows.reduce((s,r)=>s+(Number(r.querySelector('.ex-value').value)||0),0),rev=Number($('[name=receita]')?.value)||0,km=Math.max(0,(Number($('[name=kmFinal]')?.value)||0)-(Number($('[name=kmInicial]')?.value)||0));let lt=rows.filter(r=>r.querySelector('.ex-unit').value==='LT').reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0),un=rows.filter(r=>r.querySelector('.ex-unit').value==='UN').reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0);const average=tripFuelAverage(rows,$('[name=kmInicial]')?.value,$('[name=kmFinal]')?.value);let box=$('#tripSummary');if(box)box.innerHTML=[['Total de despesas',money(costs)],['Resultado da viagem',money(rev-costs)],['Quantidade LT',lt.toLocaleString('pt-BR',{maximumFractionDigits:3})+' LT'],['Quantidade UN',un.toLocaleString('pt-BR',{maximumFractionDigits:3})+' UN'],['KM rodados',km.toLocaleString('pt-BR')+' km'],['MÉDIA DA VIAGEM',average.value===null?'Não calculável':average.value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM rodados ÷ litros de combustível'],['Custo por KM',km?money(costs/km):'Não calculável']].map(x=>`<div class="sumtile${x[2]?' trip-fuel-average':''}"><small>${x[0]}</small><b>${x[1]}</b>${x[2]?`<span class="trip-fuel-note">${x[2]}</span>`:''}</div>`).join('');fpSyncTripSummarySticky()}
+function fpSyncTripSummarySticky(){try{const box=document.getElementById('tripSummary');if(!box)return;const m=box.closest('.modal');if(!m)return;
+ if(!m.__fpSumRO&&window.ResizeObserver){m.__fpSumRO=new ResizeObserver(()=>fpSyncTripSummarySticky());m.__fpSumRO.observe(m)}
+ const h=m.querySelector('.modalhead')?.offsetHeight||81,f=m.querySelector('.modalfoot')?.offsetHeight||75;
+ box.style.setProperty('--sum-top',(h+16)+'px');
+ if(m.clientHeight>200)box.style.setProperty('--sum-max',Math.max(220,m.clientHeight-h-f-32)+'px')}catch(e){}}
+window.addEventListener('resize',()=>fpSyncTripSummarySticky());
 function saveTrip(){let f=$('#tripForm');if(!validateTripExpenseDetails()||!f.reportValidity())return;let o=Object.fromEntries(new FormData(f));o.dataFaturamento=o.dataFaturamento||o.saida||today();o.kmInicial=Number(o.kmInicial)||0;o.kmFinal=Number(o.kmFinal)||0;o.receita=Number(o.receita)||0;o.despesas=$$('.tripExpenseRow').map(r=>({id:r.dataset.expenseId.startsWith('tmp')?crypto.randomUUID():r.dataset.expenseId,data:r.querySelector('.ex-date').value,categoria:r.querySelector('.ex-cat').value.trim()||'Sem categoria',unidade:r.querySelector('.ex-unit').value,quantidade:Number(r.querySelector('.ex-qty').value)||0,detalhe:r.querySelector('.ex-detail').value.trim(),descricao:r.querySelector('.ex-desc').value.trim(),valor:Number(r.querySelector('.ex-value').value)||0,documento:r.querySelector('.ex-doc').value,status:'Pago'})).map(e=>{normalizeFuelExpense(e);if(String(o.placa||'').toUpperCase().replace(/[^A-Z0-9]/g,'')==='PJH5941'&&isFuelCategory(e.categoria))e.categoria='GASOLINA';return e});o.id=editingTrip||crypto.randomUUID();if(o.kmFinal&&o.kmInicial&&o.kmFinal<o.kmInicial){fpMessage('O KM final não pode ser menor que o KM inicial.',$('#tripForm [name=kmFinal]'));return}if(editingTrip){let i=db.viagens.findIndex(x=>x.id===editingTrip);if(i>=0){for(const key of ['encerramento','adiantamento']){if(Object.prototype.hasOwnProperty.call(db.viagens[i],key))o[key]=db.viagens[i][key];}db.viagens[i]=o;}else db.viagens.push(o)}else db.viagens.push(o);autoRegister(o);o.despesas.forEach(e=>autoRegister({categoria:e.categoria,fornecedor:e.descricao}));persist();closeModal();render();notify('Viagem salva! Totais recalculados.')}
 function addMasterRecord(collection,field,value){let val=String(value??'').trim();if(!val)return;let normalized=val.toLocaleLowerCase('pt-BR');if(!db[collection].some(x=>String(x[field]||'').trim().toLocaleLowerCase('pt-BR')===normalized))db[collection].push({id:crypto.randomUUID(),[field]:collection==='veiculos'&&field==='placa'?val.toLocaleUpperCase('pt-BR'):val})}
 function autoRegister(o={}){
@@ -5910,7 +5931,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.9.3 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.9.4 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5940,7 +5961,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.9.3';
+  const APP_VERSION = '3.9.4';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
