@@ -4463,6 +4463,23 @@ html[data-mode="dark"] .tablewrap thead th:first-child,html[data-mode="dark"] .c
 }
 .cp-grid td:first-child > *{overflow:visible!important;text-overflow:clip!important}
 </style>
+<style id="fp-v3719-botao-veiculo">
+/* A identidade do veículo é um botão: sem corte, alinhada à esquerda e ocupando a célula */
+button.cp-vehicle-link,.cp-vehicle-link{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;overflow:visible!important;
+  text-align:left!important;justify-content:flex-start!important;align-items:flex-start!important;
+  white-space:normal!important;padding:0!important;margin:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:inherit!important;font:inherit!important;cursor:pointer;
+  transform:none!important;
+}
+button.cp-vehicle-link::before,button.cp-vehicle-link::after{content:none!important;display:none!important}
+button.cp-vehicle-link .cp-vehicle-plate,button.cp-vehicle-link .cp-vehicle-model{
+  display:block!important;text-align:left!important;overflow:visible!important;text-overflow:clip!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4480,7 +4497,7 @@ html[data-mode="dark"] .tablewrap thead th:first-child,html[data-mode="dark"] .c
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.18</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.19</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5579,7 +5596,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.18 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.19 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5609,7 +5626,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.18';
+  const APP_VERSION = '3.7.19';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 

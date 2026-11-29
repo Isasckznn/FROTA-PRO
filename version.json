@@ -1,7 +1,7 @@
 {
-  "version": "3.7.18",
+  "version": "3.7.19",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Tabela de Custos por veículo com nome e placa inteiros, sem corte na primeira coluna"
+    "Placa e modelo do veículo inteiros nas tabelas de custos (corrigido o corte do botão do veículo)"
   ]
 }
