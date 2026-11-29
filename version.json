@@ -1,7 +1,7 @@
 {
-  "version": "3.7.15",
+  "version": "3.7.17",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Linha vertical removida da primeira coluna das tabelas, sem cortar o texto"
+    "Nome do veículo e placa não são mais cortados nas tabelas de custos, em todas as abas"
   ]
 }

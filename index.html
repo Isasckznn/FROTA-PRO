@@ -4409,6 +4409,44 @@ table th:first-child::before,table th:first-child::after{content:none!important;
 table td[style*="sticky"],table th[style*="sticky"]{box-shadow:none!important}
 table td,table th{background-clip:padding-box}
 </style>
+<style id="fp-v3716-coluna-fixa">
+/* Primeira coluna fixa também nas linhas (igual ao cabeçalho), para o texto não ser cortado ao rolar */
+.cp-module .cp-grid tbody td:first-child{
+  position:sticky!important;left:0!important;z-index:2;
+  background:#f8fbfe!important;box-shadow:none!important;border-left:0!important;min-width:145px;
+  color:#17243a;
+}
+.cp-module .cp-grid tbody tr:nth-child(even) td:first-child{background:#f1f7fd!important}
+.cp-module .cp-grid tbody tr:hover td:first-child{background:#eaf3fd!important}
+html[data-mode="dark"] .cp-module .cp-grid tbody td:first-child{background:#0f1d31!important;color:#e3edf9}
+html[data-mode="dark"] .cp-module .cp-grid tbody tr:nth-child(even) td:first-child{background:#11223a!important}
+</style>
+<style id="fp-v3717-primeira-coluna-todas">
+/* Primeira coluna (veículo / placa) de TODAS as tabelas de custos e janelas: fixa, com fundo sólido e sem corte */
+.tablewrap th:first-child,.tablewrap td:first-child,
+.cp-grid th:first-child,.cp-grid td:first-child,
+.cp-overlay th:first-child,.cp-overlay td:first-child,
+.cp-dialog th:first-child,.cp-dialog td:first-child,
+.fp-win table th:first-child,.fp-win table td:first-child{
+  position:sticky!important;left:0!important;z-index:2!important;
+  box-shadow:none!important;border-left:0!important;
+  background-color:#ffffff!important;
+  white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+  min-width:150px!important;
+}
+.tablewrap thead th:first-child,.cp-grid thead th:first-child,
+.cp-overlay thead th:first-child,.cp-dialog thead th:first-child,
+.fp-win table thead th:first-child{z-index:4!important;background-color:#edf3f9!important;top:0!important}
+.tablewrap tbody tr:nth-child(even) > td:first-child,
+.cp-grid tbody tr:nth-child(even) > td:first-child,
+.cp-overlay tbody tr:nth-child(even) > td:first-child,
+.cp-dialog tbody tr:nth-child(even) > td:first-child,
+.fp-win table tbody tr:nth-child(even) > td:first-child{background-color:#f5f9fd!important}
+html[data-mode="dark"] .tablewrap td:first-child,html[data-mode="dark"] .cp-grid td:first-child,
+html[data-mode="dark"] .cp-overlay td:first-child,html[data-mode="dark"] .cp-dialog td:first-child,
+html[data-mode="dark"] .fp-win table td:first-child{background-color:#0f1d31!important;color:#e3edf9!important}
+html[data-mode="dark"] .tablewrap thead th:first-child,html[data-mode="dark"] .cp-grid thead th:first-child{background-color:#132238!important;color:#9fb3cc!important}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4426,7 +4464,7 @@ table td,table th{background-clip:padding-box}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.15</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.17</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5525,7 +5563,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.15 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.17 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5555,7 +5593,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.15';
+  const APP_VERSION = '3.7.17';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
