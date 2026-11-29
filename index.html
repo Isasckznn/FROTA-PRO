@@ -4752,7 +4752,7 @@ html[data-mode="dark"] .fpa-area select{background:#0b1626;color:#e3edf9;border-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.9.1</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.9.2</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5851,7 +5851,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.9.1 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.9.2 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5881,7 +5881,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.9.1';
+  const APP_VERSION = '3.9.2';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -6202,6 +6202,57 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-cfg-grid">
       <div class="fp-cfg-col">
       <div class="card fp-cfg-card">
+        <h3>Personalização e Experiência</h3>
+        <p class="muted" style="margin:0 0 12px">Ajuste a identificação exibida no topo do sistema e o comportamento da abertura.</p>
+        <div id="fpAparenciaSlot"></div>
+        <div class="fp-photo-block">
+          <div class="fp-avatar-prev">${cfg.photo?`<img src="${cfg.photo}" alt="Foto de perfil">`:esc(cfg.gestorSigla||'GP')}</div>
+          <div>
+            <div class="fp-theme-title" style="margin-top:0">Foto de perfil</div>
+            <label class="soft small fp-photo-btn">Escolher foto do computador<input type="file" accept="image/*" hidden onchange="fpPickPhoto(this)"></label>
+            ${cfg.photo?'<button type="button" class="danger small" onclick="fpSetPhoto(\'\')">Remover foto</button>':''}
+          </div>
+        </div>
+        <div class="grid" style="gap:11px">
+          <div class="field">
+            <label>Nome do perfil / operador no cabeçalho</label>
+            <input id="cfgGestorNome" type="text" value="${esc(cfg.gestorNome)}" placeholder="Ex: Gestão Frota">
+          </div>
+          <div class="field">
+            <label>Sigla do avatar (até 3 letras)</label>
+            <input id="cfgGestorSigla" type="text" maxlength="3" value="${esc(cfg.gestorSigla)}" placeholder="GP">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="fp-switch-row">
+            <div>
+              <b style="font-size:13px">Tela de abertura animada (App Desktop)</b>
+              <div class="muted" style="font-size:11.5px">Exibe a apresentação com a logo do FrotaPro ao abrir o programa instalado.</div>
+            </div>
+            <label class="fp-switch">
+              <input id="cfgSplashDesktop" type="checkbox" ${cfg.splashDesktop ? 'checked' : ''}>
+              <span class="fp-slider"></span>
+            </label>
+          </div>
+          <div class="fp-switch-row">
+            <div>
+              <b style="font-size:13px">Verificar atualizações automaticamente</b>
+              <div class="muted" style="font-size:11.5px">Notifica discretamente quando uma nova versão estiver disponível no GitHub.</div>
+            </div>
+            <label class="fp-switch">
+              <input id="cfgAutoCheck" type="checkbox" ${cfg.autoCheckUpdates ? 'checked' : ''}>
+              <span class="fp-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:14px">
+          <button class="primary" onclick="fpSaveSettingsForm()">Salvar preferências</button>
+          <button class="soft" onclick="fpPreviewSplash()">Visualizar abertura</button>
+        </div>
+      </div>
+      </div>
+      <div class="fp-cfg-col">
+      <div class="card fp-cfg-card">
         <h3>Atualizações do Aplicativo</h3>
         <p class="muted" style="margin:0 0 10px">As atualizações são baixadas em segundo plano sem interromper lançamentos em andamento.</p>
         <ul class="fp-cfg-list">
@@ -6249,57 +6300,6 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
             <li>Clique no ícone de instalação na barra de endereço ou no botão <b>Instalar App</b> no topo.</li>
             <li>O sistema passará a abrir como aplicativo nativo com a abertura animada FrotaPro.</li>
           </ul>
-        </div>
-      </div>
-      </div>
-      <div class="fp-cfg-col">
-      <div class="card fp-cfg-card">
-        <h3>Personalização e Experiência</h3>
-        <p class="muted" style="margin:0 0 12px">Ajuste a identificação exibida no topo do sistema e o comportamento da abertura.</p>
-        <div id="fpAparenciaSlot"></div>
-        <div class="fp-photo-block">
-          <div class="fp-avatar-prev">${cfg.photo?`<img src="${cfg.photo}" alt="Foto de perfil">`:esc(cfg.gestorSigla||'GP')}</div>
-          <div>
-            <div class="fp-theme-title" style="margin-top:0">Foto de perfil</div>
-            <label class="soft small fp-photo-btn">Escolher foto do computador<input type="file" accept="image/*" hidden onchange="fpPickPhoto(this)"></label>
-            ${cfg.photo?'<button type="button" class="danger small" onclick="fpSetPhoto(\'\')">Remover foto</button>':''}
-          </div>
-        </div>
-        <div class="grid" style="gap:11px">
-          <div class="field">
-            <label>Nome do perfil / operador no cabeçalho</label>
-            <input id="cfgGestorNome" type="text" value="${esc(cfg.gestorNome)}" placeholder="Ex: Gestão Frota">
-          </div>
-          <div class="field">
-            <label>Sigla do avatar (até 3 letras)</label>
-            <input id="cfgGestorSigla" type="text" maxlength="3" value="${esc(cfg.gestorSigla)}" placeholder="GP">
-          </div>
-        </div>
-        <div style="margin-top:12px">
-          <div class="fp-switch-row">
-            <div>
-              <b style="font-size:13px">Tela de abertura animada (App Desktop)</b>
-              <div class="muted" style="font-size:11.5px">Exibe a apresentação com a logo do FrotaPro ao abrir o programa instalado.</div>
-            </div>
-            <label class="fp-switch">
-              <input id="cfgSplashDesktop" type="checkbox" ${cfg.splashDesktop ? 'checked' : ''}>
-              <span class="fp-slider"></span>
-            </label>
-          </div>
-          <div class="fp-switch-row">
-            <div>
-              <b style="font-size:13px">Verificar atualizações automaticamente</b>
-              <div class="muted" style="font-size:11.5px">Notifica discretamente quando uma nova versão estiver disponível no GitHub.</div>
-            </div>
-            <label class="fp-switch">
-              <input id="cfgAutoCheck" type="checkbox" ${cfg.autoCheckUpdates ? 'checked' : ''}>
-              <span class="fp-slider"></span>
-            </label>
-          </div>
-        </div>
-        <div class="actions" style="margin-top:14px">
-          <button class="primary" onclick="fpSaveSettingsForm()">Salvar preferências</button>
-          <button class="soft" onclick="fpPreviewSplash()">Visualizar abertura</button>
         </div>
       </div>
       </div>
