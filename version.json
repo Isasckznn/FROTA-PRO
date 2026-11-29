@@ -1,7 +1,8 @@
 {
-  "version": "3.7.19",
+  "version": "3.7.20",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Placa e modelo do veículo inteiros nas tabelas de custos (corrigido o corte do botão do veículo)"
+    "Data e hora em um único lugar: painel de relógio no topo, com data completa e horas com segundos",
+    "Cartão de saudação sem repetir a data"
   ]
 }

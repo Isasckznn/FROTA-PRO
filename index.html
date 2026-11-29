@@ -4480,6 +4480,20 @@ button.cp-vehicle-link .cp-vehicle-plate,button.cp-vehicle-link .cp-vehicle-mode
   white-space:normal!important;overflow-wrap:anywhere!important;
 }
 </style>
+<style id="fp-v3720-relogio">
+/* Data e hora em um único lugar: painel fixo no topo */
+.fp-greet-date{display:none!important}
+.fp-clock{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 8px;margin-right:14px;border-radius:16px;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--fp-a) 9%,#ffffff));border:1px solid color-mix(in srgb,var(--fp-a) 18%,#e6edf6);box-shadow:inset 0 1px 0 #ffffff,0 8px 18px -12px rgba(16,35,63,.4);white-space:nowrap;flex:none}
+.fp-clock-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--fp-a),var(--fp-a2));color:#fff;box-shadow:0 8px 16px -8px color-mix(in srgb,var(--fp-a) 85%,transparent)}
+.fp-clock-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fp-clock-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.fp-clock-date{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5d7089}
+.fp-clock-time{font-size:18px;font-weight:800;letter-spacing:.6px;font-variant-numeric:tabular-nums;color:#10233f}
+html[data-mode="dark"] .fp-clock{background:linear-gradient(135deg,#132742,#0f1d31);border-color:#24385a;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-mode="dark"] .fp-clock-date{color:#9fb3cc}
+html[data-mode="dark"] .fp-clock-time{color:#eaf2ff}
+@media (max-width:1100px){.fp-clock-date{display:none}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4497,7 +4511,7 @@ button.cp-vehicle-link .cp-vehicle-plate,button.cp-vehicle-link .cp-vehicle-mode
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.19</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.20</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5596,7 +5610,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.19 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.20 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5626,7 +5640,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.19';
+  const APP_VERSION = '3.7.20';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7506,6 +7520,43 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   function end(){ if(drag){ drag.m.classList.remove('fp-ctx-drag'); drag=null; } }
   document.addEventListener('pointerup',end);
   document.addEventListener('pointercancel',end);
+})();
+</script>
+<script id="fp-v3720-relogio-js">
+(function(){
+  'use strict';
+  var DATE_RE=/\d{1,2}\s+de\s+[^\d]+\s+de\s+\d{4}/i;
+  // Remove a data antiga do topo (fica só o painel de relógio)
+  function removeOldDate(top){
+    [].slice.call(top.querySelectorAll('*')).forEach(function(el){
+      if(el.id==='fpClock' || el.closest('#fpClock') || el.closest('#fpTools')) return;
+      if(el.children.length===0 && DATE_RE.test(el.textContent||'')) el.remove();
+    });
+  }
+  function ensureClock(){
+    var top=document.querySelector('.top');
+    if(!top) return;
+    removeOldDate(top);
+    if(document.getElementById('fpClock')) return;
+    var box=document.createElement('div');
+    box.id='fpClock'; box.className='fp-clock';
+    box.innerHTML='<span class="fp-clock-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>'+
+      '<span class="fp-clock-txt"><span class="fp-clock-date" id="fpClockDate"></span><span class="fp-clock-time" id="fpClockTime"></span></span>';
+    var user=top.querySelector('.user');
+    top.insertBefore(box, user||null);
+    tick();
+  }
+  function tick(){
+    var d=new Date();
+    var dt=document.getElementById('fpClockDate'), tm=document.getElementById('fpClockTime');
+    if(dt) dt.textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    if(tm) tm.textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }
+  function refresh(){ try{ ensureClock(); }catch(e){} }
+  refresh();
+  try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  setInterval(tick,1000);
+  setInterval(refresh,1500);
 })();
 </script>
 </body>
