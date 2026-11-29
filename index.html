@@ -4247,6 +4247,30 @@ html body.fp-compare-on .fp-var.flat{--glow:rgba(100,116,139,.35)}
 .fp-info-foot .soft{background:rgba(255,255,255,.07)!important;color:#dbe7f7!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important}
 @media (max-width:560px){.fp-info-grid{grid-template-columns:1fr}}
 </style>
+<style id="fp-v372-menu-organizado">
+.fp-ctx{position:fixed;z-index:10000;width:284px;padding:10px;border-radius:18px;background:linear-gradient(170deg,rgba(18,34,58,.96),rgba(10,20,36,.96));backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px -20px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.07);color:#e6eef9;font-size:13px;animation:fpCtxIn .2s cubic-bezier(.22,1,.36,1) both;overflow:hidden}
+.fp-ctx::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--fp-a),transparent)}
+.fp-ctx-head{display:flex;align-items:center;gap:12px;padding:8px 8px 12px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fp-ctx-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--fp-a),var(--fp-a2));box-shadow:0 8px 18px -8px color-mix(in srgb,var(--fp-a) 80%,transparent);flex:none}
+.fp-ctx-markico{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fp-ctx-head b{display:block;font-size:14px;letter-spacing:.4px;color:#fff}
+.fp-ctx-head span{display:block;font-size:11px;color:rgba(190,208,230,.62);margin-top:2px}
+.fp-ctx-group{padding:6px 0 4px}
+.fp-ctx-label{padding:4px 10px 6px;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(170,192,220,.55);display:flex;align-items:center;gap:8px}
+.fp-ctx-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent)}
+html body .fp-ctx button.fp-ctx-item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;column-gap:11px;width:100%;padding:8px 10px;border-radius:12px;cursor:pointer;text-align:left;color:#e6eef9;background:transparent;box-shadow:none;border:0;transition:background .18s ease,transform .18s ease;animation:fpItemIn .38s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+html body .fp-ctx button.fp-ctx-item:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--fp-a) 24%,transparent),rgba(255,255,255,.02));transform:translateX(3px)}
+html body .fp-ctx button.fp-ctx-item:hover .fp-ctx-ico{background:linear-gradient(135deg,var(--fp-a),var(--fp-a2));color:#fff;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--fp-a) 80%,transparent)}
+.fp-ctx-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);color:color-mix(in srgb,var(--fp-a) 60%,#dbe7f7);transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.fp-ctx-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fp-ctx-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.fp-ctx-txt b{font-size:13px;font-weight:600;color:#f1f6fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-ctx-txt small{font-size:11px;color:rgba(190,208,230,.6);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-ctx kbd{font:inherit;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.07);color:#cfe0f5;border:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.fp-ctx-foot{margin-top:6px;padding:9px 10px 2px;border-top:1px solid rgba(255,255,255,.06);font-size:10.5px;color:rgba(190,208,230,.5);display:flex;justify-content:center}
+@keyframes fpItemIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.fp-ctx,html body .fp-ctx button.fp-ctx-item{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4264,7 +4288,7 @@ html body.fp-compare-on .fp-var.flat{--glow:rgba(100,116,139,.35)}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.1</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.2</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5363,7 +5387,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.1 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.2 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5393,7 +5417,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.1';
+  const APP_VERSION = '3.7.2';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -6884,19 +6908,26 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     });
   }
 
+  var I={
+    reload:'<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg>',
+    update:'<svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg>',
+    info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',
+    search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    config:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
+    mode:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    full:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+  };
   var items=[
-    {label:'Recarregar página', hint:'Atualiza a tela (F5)', icon:'↻', fn:function(){ location.reload(); }},
-    {label:'Atualizar programa', hint:'Verifica nova versão agora', icon:'⬆', fn:function(){ if(typeof window.fpCheckForUpdates==='function') window.fpCheckForUpdates(true); }},
-    {sep:true},
-    {label:'Buscar telas', hint:'Ir para qualquer tela (Ctrl+K)', icon:'⌕', fn:function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true})); }},
-    {label:'Modo escuro ou claro', hint:'Alterna a aparência', icon:'◐', fn:function(){ var b=document.getElementById('fpModeBtn'); if(b) b.click(); }},
-    {label:'Configurações', hint:'Tema, foto e atualização', icon:'⚙', fn:function(){ navClick('configur'); }},
-    {label:'Tela cheia', hint:'Expande o programa na tela', icon:'⛶', fn:function(){
+    {group:'Sistema', label:'Recarregar página', hint:'Atualiza a tela', key:'F5', icon:I.reload, fn:function(){ location.reload(); }},
+    {group:'Sistema', label:'Atualizar programa', hint:'Verifica nova versão agora', icon:I.update, fn:function(){ if(typeof window.fpCheckForUpdates==='function') window.fpCheckForUpdates(true); }},
+    {group:'Sistema', label:'Informações do programa', hint:'Versão, status e atalhos', icon:I.info, fn:openInfo},
+    {group:'Navegação', label:'Buscar telas', hint:'Ir para qualquer tela', key:'Ctrl K', icon:I.search, fn:function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true})); }},
+    {group:'Navegação', label:'Configurações', hint:'Tema, foto e atualização', icon:I.config, fn:function(){ navClick('configur'); }},
+    {group:'Exibição', label:'Modo escuro ou claro', hint:'Alterna a aparência', icon:I.mode, fn:function(){ var b=document.getElementById('fpModeBtn'); if(b) b.click(); }},
+    {group:'Exibição', label:'Tela cheia', hint:'Expande o programa', key:'F11', icon:I.full, fn:function(){
       if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
       else if(document.exitFullscreen){ document.exitFullscreen(); }
-    }},
-    {sep:true},
-    {label:'Informações do programa', hint:'Versão, status e atalhos', icon:'ⓘ', fn:openInfo}
+    }}
   ];
 
   function openMenu(x,y){
@@ -6904,22 +6935,33 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     menu=document.createElement('div');
     menu.className='fp-ctx';
     menu.setAttribute('role','menu');
-    menu.innerHTML='<div class="fp-ctx-head"><b>FrotaPro</b><span>v'+appVer()+'</span></div>'+
-      items.map(function(it,i){
-        if(it.sep) return '<div class="fp-ctx-sep"></div>';
-        return '<button type="button" class="fp-ctx-item" role="menuitem" data-i="'+i+'">'+
-                 '<span class="fp-ctx-ico">'+it.icon+'</span>'+
-                 '<span class="fp-ctx-txt"><b>'+it.label+'</b><small>'+it.hint+'</small></span>'+
-               '</button>';
-      }).join('');
+    var groups=['Sistema','Navegação','Exibição'];
+    var n=0;
+    var head='<div class="fp-ctx-head"><div class="fp-ctx-mark">'+I.info.replace('<svg','<svg class="fp-ctx-markico"')+'</div><div><b>FrotaPro</b><span>Enterprise · v'+appVer()+'</span></div></div>';
+    var html=head;
+    groups.forEach(function(g){
+      html+='<div class="fp-ctx-group"><div class="fp-ctx-label">'+g+'</div>';
+      items.forEach(function(it,i){
+        if(it.group!==g) return;
+        html+='<button type="button" class="fp-ctx-item" role="menuitem" data-i="'+i+'" style="--d:'+(n*45)+'ms">'+
+                '<span class="fp-ctx-ico">'+it.icon+'</span>'+
+                '<span class="fp-ctx-txt"><b>'+it.label+'</b><small>'+it.hint+'</small></span>'+
+                (it.key?'<kbd>'+it.key+'</kbd>':'<span></span>')+
+              '</button>';
+        n++;
+      });
+      html+='</div>';
+    });
+    html+='<div class="fp-ctx-foot"><span>Esc fecha o menu</span></div>';
+    menu.innerHTML=html;
     document.body.appendChild(menu);
     var r=menu.getBoundingClientRect();
     var nx=Math.min(x, window.innerWidth-r.width-8), ny=Math.min(y, window.innerHeight-r.height-8);
     menu.style.left=Math.max(8,nx)+'px';
     menu.style.top=Math.max(8,ny)+'px';
     menu.addEventListener('click',function(e){
-      var b=e.target.closest('.fp-ctx-item'); if(!b) return;
-      var it=items[+b.getAttribute('data-i')];
+      var btn=e.target.closest('.fp-ctx-item'); if(!btn) return;
+      var it=items[+btn.getAttribute('data-i')];
       closeMenu();
       try{ it.fn(); }catch(err){}
     });

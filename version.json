@@ -1,7 +1,7 @@
 {
-  "version": "3.7.1",
+  "version": "3.7.2",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Corrigido o menu do botão direito e a janela de informações, que não abriam"
+    "Menu do botão direito organizado em grupos, com atalhos e visual refinado"
   ]
 }
