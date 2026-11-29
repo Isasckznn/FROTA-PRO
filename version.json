@@ -1,7 +1,8 @@
 {
-  "version": "3.9.0",
-  "releaseDate": "2026-11-27",
+  "version": "3.9.1",
+  "releaseDate": "2026-11-29",
   "notes": [
+    "Configurações: o card de Atualizações não estica mais, acabou o vão em branco ao lado de Personalização e Experiência",
     "Nova Aparência nas Configurações: modo claro, escuro ou automático para o sistema inteiro",
     "Cor de destaque, modelos prontos e cores por área",
     "Tamanho, caixa e fonte dos textos, cantos e espaçamento",
