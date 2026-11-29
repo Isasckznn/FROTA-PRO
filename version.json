@@ -1,8 +1,7 @@
 {
-  "version": "3.7.0",
+  "version": "3.7.1",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Menu rápido com o botão direito: recarregar, atualizar, buscar, modo escuro, configurações e tela cheia",
-    "Janela de informações do programa com versão, status e atalhos"
+    "Corrigido o menu do botão direito e a janela de informações, que não abriam"
   ]
 }
