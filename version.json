@@ -1,7 +1,7 @@
 {
-  "version": "3.7.17",
+  "version": "3.7.18",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Nome do veículo e placa não são mais cortados nas tabelas de custos, em todas as abas"
+    "Tabela de Custos por veículo com nome e placa inteiros, sem corte na primeira coluna"
   ]
 }
