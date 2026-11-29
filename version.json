@@ -1,8 +1,7 @@
 {
-  "version": "3.7.10",
+  "version": "3.7.12",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Janelas do Custo por veículo, inclusive no modo apresentação, podem ser movidas para qualquer lugar da tela",
-    "Conteúdo das janelas rola até o fim, com cabeçalho e rodapé fixos"
+    "Canto de redimensionar das janelas fica fixo no canto ao rolar o conteúdo"
   ]
 }
