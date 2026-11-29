@@ -4298,6 +4298,25 @@ html[data-mode="dark"] .fp-si-ico{background:rgba(255,255,255,.06)}
 .modalback,.fp-info-back,.fp-search-back{overscroll-behavior:contain}
 html.fp-lock,html.fp-lock body{overflow:hidden!important;overscroll-behavior:none!important}
 </style>
+<style id="fp-v377-janela-rolagem">
+/* Fundo atrás das janelas: só desfoque, sem cinza */
+.modalback,.fp-info-back,.fp-search-back{background:transparent!important;backdrop-filter:blur(7px) saturate(115%)!important;-webkit-backdrop-filter:blur(7px) saturate(115%)!important}
+/* Janela: nunca mais alta que a tela; o miolo rola e o cabeçalho/rodapé ficam fixos */
+.modalback{overflow:hidden!important}
+.modal{max-height:calc(100vh - 36px)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.modal > *{flex:none}
+.modal > :nth-child(2){flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain}
+</style>
+<style id="fp-v378-padrao-janelas">
+/* ===== Padrão único para TODAS as janelas do sistema ===== */
+/* Fundo: só desfoque, sem tom cinza */
+.modalback,.cp-overlay,.fp-info-back,.fp-search-back,.fp-auto-overlay{background:transparent!important;backdrop-filter:blur(7px) saturate(115%)!important;-webkit-backdrop-filter:blur(7px) saturate(115%)!important;overflow:hidden!important;overscroll-behavior:contain}
+/* Janela: cabe na tela, cabeçalho e rodapé fixos, miolo rola */
+.modal,.cp-dialog,.cp-sheet,.fp-dash-dialog{max-height:calc(100vh - 36px)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.modal > .modalhead,.modal > .modalfoot,.cp-dialog > .cp-dialog-head,.cp-dialog > .cp-dialog-foot,.fp-dash-dialog > .modalhead,.fp-dash-dialog > .modalfoot{flex:none!important}
+.modalbody,.cp-dialog-body,.fp-dash-dialog > .modalbody{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain}
+.fp-auto-overlay > *{max-height:calc(100vh - 36px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4315,7 +4334,7 @@ html.fp-lock,html.fp-lock body{overflow:hidden!important;overscroll-behavior:non
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.6</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.7.8</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5414,7 +5433,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.6 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.7.8 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5444,7 +5463,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.7.6';
+  const APP_VERSION = '3.7.8';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7024,7 +7043,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
 <script id="fp-v375-trava-rolagem-js">
 (function(){
   'use strict';
-  var OVERLAY='.modalback,.fp-info-back,.fp-search-back';
+  var OVERLAY='.modalback,.cp-overlay,.fp-info-back,.fp-search-back,.fp-auto-overlay';
   // Só conta a janela se ela estiver realmente visível na tela
   function isVisible(el){
     var cs=getComputedStyle(el);
@@ -7042,9 +7061,10 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   // Acha o elemento rolável dentro da janela que está sob o ponteiro
   function scrollableInside(target, overlay){
     var el=target;
-    while(el && el!==overlay && el.nodeType===1){
+    while(el && el.nodeType===1){
       var st=getComputedStyle(el);
       if((st.overflowY==='auto'||st.overflowY==='scroll') && el.scrollHeight>el.clientHeight+1) return el;
+      if(el===overlay) break;
       el=el.parentElement;
     }
     return null;
@@ -7085,7 +7105,23 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
       e.preventDefault();
     }
   },true);
-  function refresh(){ try{ sync(); }catch(e){} }
+  // Detecta qualquer janela em tela cheia criada de outro jeito (estilo direto), e aplica o mesmo padrão
+  var SKIP={fpDesktopSplash:1,fpUpdateBanner:1};
+  function markAuto(){
+    [].slice.call(document.body.children).forEach(function(el){
+      var cs=getComputedStyle(el);
+      var r=el.getBoundingClientRect();
+      var full = cs.position==='fixed' && r.width>=window.innerWidth-2 && r.height>=window.innerHeight-2;
+      var show = cs.display!=='none' && cs.visibility!=='hidden' && cs.pointerEvents!=='none' && parseFloat(cs.opacity)>0;
+      var skip = SKIP[el.id] || el.classList.contains('fp-info-back') || el.classList.contains('fp-search-back') || el.classList.contains('modalback') || el.classList.contains('cp-overlay');
+      if(!skip && full && show && el.children.length && parseInt(cs.zIndex||'0',10)>=10){
+        el.classList.add('fp-auto-overlay');
+      } else {
+        el.classList.remove('fp-auto-overlay');
+      }
+    });
+  }
+  function refresh(){ try{ markAuto(); sync(); }catch(e){} }
   refresh();
   try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(refresh,400);

@@ -1,7 +1,7 @@
 {
-  "version": "3.7.6",
+  "version": "3.7.8",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Trava de rolagem só ativa quando uma janela está aberta e visível"
+    "Todas as janelas seguem o mesmo padrão: só desfoque, cabem na tela e o conteúdo rola dentro delas"
   ]
 }
