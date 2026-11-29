@@ -1,7 +1,10 @@
 {
-  "version": "3.8.5",
+  "version": "3.9.0",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Lista de feriados ocupa toda a altura do calendário, sem espaço vazio"
+    "Nova Aparência nas Configurações: modo claro, escuro ou automático para o sistema inteiro",
+    "Cor de destaque, modelos prontos e cores por área",
+    "Tamanho, caixa e fonte dos textos, cantos e espaçamento",
+    "Tema antigo de bolinhas removido"
   ]
 }

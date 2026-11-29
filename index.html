@@ -4629,6 +4629,99 @@ html[data-mode="dark"] .fp-clock-time{color:#eaf2ff}
 #fpIpHol .fp-hol-list{flex:1 1 0!important;min-height:0!important;max-height:none!important;height:auto}
 #fpIpHol .fp-dd{min-height:0}
 </style>
+<style id="fp-v390-aparencia">
+/* ===== Modo escuro do sistema inteiro ===== */
+html[data-mode="dark"]{color-scheme:dark}
+html[data-mode="dark"] body{background-color:#0a1322!important;color:#d6e2f2!important}
+html[data-mode="dark"] .top{background:#0f1d31!important;border-bottom-color:#1d2d44!important}
+html[data-mode="dark"] .card,html[data-mode="dark"] .stat-card,html[data-mode="dark"] .fp-kpi,html[data-mode="dark"] .fp-panel,html[data-mode="dark"] .dash-panel,html[data-mode="dark"] article,html[data-mode="dark"] .master-card{background:#0f1d31!important;border-color:#1d2d44!important;color:#d6e2f2!important;box-shadow:0 10px 28px -18px rgba(0,0,0,.6)!important}
+html[data-mode="dark"] h1,html[data-mode="dark"] h2,html[data-mode="dark"] h3,html[data-mode="dark"] h4,html[data-mode="dark"] b,html[data-mode="dark"] strong{color:#eaf2ff}
+html[data-mode="dark"] p,html[data-mode="dark"] small,html[data-mode="dark"] .muted,html[data-mode="dark"] label,html[data-mode="dark"] .head p{color:#9fb3cc!important}
+html[data-mode="dark"] th{background:#132238!important;color:#9fb3cc!important;border-color:#1b2c44!important}
+html[data-mode="dark"] td{background:#0f1d31!important;color:#d6e2f2!important;border-color:#1b2c44!important}
+html[data-mode="dark"] tr:nth-child(even) td{background:#111f34!important}
+html[data-mode="dark"] .tablewrap{background:#0f1d31!important;border-color:#1d2d44!important}
+html[data-mode="dark"] input:not([type="checkbox"]):not([type="radio"]),html[data-mode="dark"] select,html[data-mode="dark"] textarea{background:#0b1626!important;color:#e3edf9!important;border-color:#24385a!important}
+html[data-mode="dark"] .soft{background:#17283f!important;color:#c9d9ee!important;box-shadow:inset 0 0 0 1px #24385a!important}
+html[data-mode="dark"] .notice,html[data-mode="dark"] .empty{background:#132238!important;color:#c9d9ee!important;border-color:#24385a!important}
+html[data-mode="dark"] .modal,html[data-mode="dark"] .modalhead,html[data-mode="dark"] .modalfoot,html[data-mode="dark"] .cp-dialog,html[data-mode="dark"] .cp-sheet{background:#0f1d31!important;color:#d6e2f2!important;border-color:#1d2d44!important}
+html[data-mode="dark"] .fp-tool{background:#17283f!important;color:#c9d9ee!important;box-shadow:inset 0 0 0 1px #24385a!important}
+
+/* ===== Áreas: cada uma pode ser clara, escura ou na cor de destaque ===== */
+html[data-a-side="claro"] .side{background:linear-gradient(170deg,#ffffff,#eef3fa)!important;color:#2b4166!important}
+html[data-a-side="claro"] .side .nav button{color:#2b4166!important}
+html[data-a-side="claro"] .side .nav button:hover{background:rgba(16,35,63,.05)!important;color:#10233f!important}
+html[data-a-side="claro"] .side .nav button.active{color:#ffffff!important;background:linear-gradient(90deg,var(--fp-a),var(--fp-a2))!important}
+html[data-a-side="claro"] .side .brand b,html[data-a-side="claro"] .side .brand small,html[data-a-side="claro"] .side .navlabel,html[data-a-side="claro"] .side .fp-version-card *{color:#2b4166!important}
+html[data-a-side="escuro"] .side{background:linear-gradient(170deg,#132742,#0a1628)!important}
+html[data-a-side="cor"] .side{background:linear-gradient(170deg,var(--fp-a),var(--fp-a2))!important}
+
+html[data-a-header="claro"] .top{background:#ffffff!important;color:#17243a!important}
+html[data-a-header="escuro"] .top{background:#0f1d31!important;color:#e6eefb!important}
+html[data-a-header="escuro"] .top b{color:#eaf2ff!important}
+html[data-a-header="cor"] .top{background:linear-gradient(90deg,color-mix(in srgb,var(--fp-a) 22%,#ffffff),#ffffff)!important}
+
+html[data-a-cards="claro"] .card,html[data-a-cards="claro"] .stat-card{background:#ffffff!important;color:#17243a!important;border-color:#e6edf6!important}
+html[data-a-cards="escuro"] .card,html[data-a-cards="escuro"] .stat-card{background:#0f1d31!important;color:#d6e2f2!important;border-color:#1d2d44!important}
+html[data-a-cards="cor"] .card,html[data-a-cards="cor"] .stat-card{background:linear-gradient(160deg,color-mix(in srgb,var(--fp-a) 14%,#ffffff),#ffffff)!important;border-color:color-mix(in srgb,var(--fp-a) 20%,#e6edf6)!important}
+
+html[data-a-panels="claro"] .fp-panel,html[data-a-panels="claro"] .dash-panel,html[data-a-panels="claro"] .fp-kpi{background:#ffffff!important;color:#17243a!important}
+html[data-a-panels="escuro"] .fp-panel,html[data-a-panels="escuro"] .dash-panel,html[data-a-panels="escuro"] .fp-kpi{background:#0f1d31!important;color:#d6e2f2!important}
+html[data-a-panels="cor"] .fp-panel,html[data-a-panels="cor"] .dash-panel{background:linear-gradient(160deg,color-mix(in srgb,var(--fp-a) 12%,#ffffff),#ffffff)!important}
+
+html[data-a-tables="claro"] .tablewrap{background:#ffffff!important}
+html[data-a-tables="claro"] th{background:#edf3f9!important;color:#49647e!important}
+html[data-a-tables="claro"] td{background:#ffffff!important;color:#17243a!important}
+html[data-a-tables="escuro"] .tablewrap{background:#0f1d31!important}
+html[data-a-tables="escuro"] th{background:#132238!important;color:#9fb3cc!important}
+html[data-a-tables="escuro"] td{background:#0f1d31!important;color:#d6e2f2!important}
+html[data-a-tables="cor"] th{background:color-mix(in srgb,var(--fp-a) 22%,#ffffff)!important;color:#10233f!important}
+
+html[data-a-alerts="claro"] .notice,html[data-a-alerts="claro"] .toast{background:#f1f6fd!important;color:#2b4166!important;border-color:#dbe6f2!important}
+html[data-a-alerts="escuro"] .notice,html[data-a-alerts="escuro"] .toast{background:#0e1828!important;color:#e6eefb!important;border-color:#24385a!important}
+html[data-a-alerts="cor"] .notice,html[data-a-alerts="cor"] .toast{background:color-mix(in srgb,var(--fp-a) 16%,#0e1828)!important;color:#ffffff!important}
+
+/* ===== Textos: tamanho, caixa e fonte (sem quebrar linhas) ===== */
+html[data-size="p"] #view,html[data-size="p"] .fp-win{zoom:.94}
+html[data-size="g"] #view,html[data-size="g"] .fp-win{zoom:1.07}
+html[data-case="upper"] .head h1,html[data-case="upper"] .card h3,html[data-case="upper"] .nav button,html[data-case="upper"] th,html[data-case="upper"] label,html[data-case="upper"] .section{text-transform:uppercase!important;letter-spacing:.6px}
+html[data-font="arredondada"] body,html[data-font="arredondada"] button,html[data-font="arredondada"] input,html[data-font="arredondada"] select,html[data-font="arredondada"] td,html[data-font="arredondada"] th{font-family:"Nunito","Trebuchet MS","Segoe UI",Verdana,sans-serif!important}
+html[data-font="serif"] h1,html[data-font="serif"] h2,html[data-font="serif"] h3,html[data-font="serif"] .head h1{font-family:Georgia,"Times New Roman",serif!important}
+
+/* ===== Formato ===== */
+html[data-radius="reto"] .card,html[data-radius="reto"] .modal,html[data-radius="reto"] .tablewrap,html[data-radius="reto"] button,html[data-radius="reto"] input,html[data-radius="reto"] select{border-radius:4px!important}
+html[data-density="compacto"] td,html[data-density="compacto"] th{padding-top:6px!important;padding-bottom:6px!important}
+html[data-density="compacto"] .card{padding:12px!important}
+
+/* ===== Painel de Aparência dentro de Configurações ===== */
+.fpa{display:flex;flex-direction:column;gap:16px;margin:4px 0 18px}
+.fpa-block{border:1px solid #e6edf6;border-radius:16px;padding:14px 16px;background:#ffffff}
+.fpa-title{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#4a5f7a;margin:0 0 10px}
+.fpa-seg{display:inline-flex;background:#f1f5fa;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.fpa-seg button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:700;color:#4a5f7a;cursor:pointer}
+.fpa-seg button.on{background:#ffffff;color:#10233f;box-shadow:0 2px 8px -4px rgba(16,35,63,.35)}
+.fpa-swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fpa-sw{width:28px;height:28px;border-radius:9px;border:2px solid #ffffff;box-shadow:0 0 0 1px #d6e1ee;cursor:pointer;padding:0}
+.fpa-sw.on{box-shadow:0 0 0 2px var(--fpa-c,#2866d8)}
+.fpa-color{width:36px;height:28px;border:0;background:transparent;padding:0;cursor:pointer}
+.fpa-presets{display:flex;gap:8px;flex-wrap:wrap}
+.fpa-presets button{border:1px solid #dfe7f1;background:#f8fbff;border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:700;color:#2b4166;cursor:pointer}
+.fpa-presets button:hover{border-color:#b9cbe0;background:#eef5fd}
+.fpa-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 14px}
+.fpa-area{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#f8fbff;border:1px solid #edf2f8}
+.fpa-area span{font-size:12.5px;font-weight:700;color:#2b4166}
+.fpa-area select{border:1px solid #dfe7f1;border-radius:9px;padding:6px 8px;font-size:12px;background:#fff;color:#17243a;min-width:120px}
+.fpa-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fpa-row>span{font-size:12.5px;font-weight:700;color:#2b4166}
+.fpa-reset{border:1px solid #f1c7cd;background:#fff5f6;color:#b42333;border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer}
+html[data-mode="dark"] .fpa-block{background:#0f1d31;border-color:#1d2d44}
+html[data-mode="dark"] .fpa-title,html[data-mode="dark"] .fpa-row>span,html[data-mode="dark"] .fpa-area span{color:#c9d9ee}
+html[data-mode="dark"] .fpa-seg{background:#132238}
+html[data-mode="dark"] .fpa-seg button{color:#9fb3cc}
+html[data-mode="dark"] .fpa-seg button.on{background:#1d3352;color:#ffffff}
+html[data-mode="dark"] .fpa-presets button,html[data-mode="dark"] .fpa-area{background:#132238;border-color:#24385a;color:#d6e2f2}
+html[data-mode="dark"] .fpa-area select{background:#0b1626;color:#e3edf9;border-color:#24385a}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4646,7 +4739,7 @@ html[data-mode="dark"] .fp-clock-time{color:#eaf2ff}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.8.5</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.9.0</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5745,7 +5838,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.8.5 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.9.0 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5775,7 +5868,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.8.5';
+  const APP_VERSION = '3.9.0';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -6120,8 +6213,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
       <div class="card fp-cfg-card">
         <h3>Personalização e Experiência</h3>
         <p class="muted" style="margin:0 0 12px">Ajuste a identificação exibida no topo do sistema e o comportamento da abertura.</p>
-        <div class="fp-theme-title">Tema visual</div>
-        <div class="fp-theme-grid">${(window.FP_THEMES||[]).map(t=>`<button type="button" class="fp-theme-chip${cfg.theme===t.id||(!cfg.theme&&t.id==='azul')?' on':''}" onclick="fpSetTheme('${t.id}')"><span class="fp-theme-sw" style="background:linear-gradient(135deg,${t.a},${t.a2})"></span><span>${t.name}</span></button>`).join('')}</div>
+        <div id="fpAparenciaSlot"></div>
         <div class="fp-photo-block">
           <div class="fp-avatar-prev">${cfg.photo?`<img src="${cfg.photo}" alt="Foto de perfil">`:esc(cfg.gestorSigla||'GP')}</div>
           <div>
@@ -7084,7 +7176,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   document.addEventListener('click',function(e){
     var t=e.target;
     if(!t || !t.closest) return;
-    if(t.closest('#fpModeBtn')){ toggleMode(); return; }
+    if(t.closest('#fpModeBtn')){ if(window.fpSetMode){ window.fpSetMode(document.documentElement.getAttribute('data-mode')==='dark'?'claro':'escuro'); } else { toggleMode(); } return; }
     if(t.closest('#fpSearchBtn')){ openSearch(); return; }
     if(t.closest('#fpBellBtn')){
       var st=document.getElementById('fpSideStatus');
@@ -7936,6 +8028,102 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(err){}
   setInterval(tick,1000);
   setInterval(function(){ loadWeather(false); },WX_TTL);
+})();
+</script>
+<script id="fp-v390-aparencia-js">
+(function(){
+  'use strict';
+  var KEY='fp_look';
+  var DEF={mode:'claro',accent:'#2866d8',side:'padrao',cards:'padrao',panels:'padrao',tables:'padrao',alerts:'padrao',header:'padrao',size:'m',caps:'normal',font:'padrao',radius:'arred',density:'confortavel'};
+  var AREAS=[['side','Barra lateral'],['cards','Cards'],['panels','Painéis do painel'],['tables','Tabelas'],['alerts','Avisos e balões'],['header','Cabeçalho']];
+  var OPT=[['padrao','Automático'],['claro','Claro'],['escuro','Escuro'],['cor','Cor de destaque']];
+  var SWATCHES=['#2866d8','#0ea5e9','#10b981','#14b8a6','#8b5cf6','#e11d48','#f97316','#f59e0b','#475569'];
+  var PRESETS={
+    executivo:{mode:'claro',accent:'#2866d8',side:'padrao',cards:'padrao',panels:'padrao',tables:'padrao',alerts:'padrao',header:'padrao',size:'m',caps:'normal',font:'padrao',radius:'arred',density:'confortavel'},
+    noite:{mode:'escuro',accent:'#38bdf8',side:'padrao',cards:'padrao',panels:'padrao',tables:'padrao',alerts:'padrao',header:'padrao',size:'m',caps:'normal',font:'padrao',radius:'arred',density:'confortavel'},
+    grafite:{mode:'escuro',accent:'#94a3b8',side:'escuro',cards:'escuro',panels:'escuro',tables:'escuro',alerts:'padrao',header:'escuro',size:'m',caps:'normal',font:'padrao',radius:'reto',density:'compacto'},
+    verde:{mode:'claro',accent:'#10b981',side:'cor',cards:'padrao',panels:'padrao',tables:'padrao',alerts:'padrao',header:'padrao',size:'m',caps:'normal',font:'padrao',radius:'arred',density:'confortavel'}
+  };
+  function load(){ try{ return Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY))||{}); }catch(e){ return Object.assign({},DEF); } }
+  function save(L){ try{ localStorage.setItem(KEY,JSON.stringify(L)); }catch(e){} }
+  function apply(L){
+    var h=document.documentElement;
+    var dark = L.mode==='escuro' || (L.mode==='auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if(dark) h.setAttribute('data-mode','dark'); else h.removeAttribute('data-mode');
+    h.style.setProperty('--fp-a',L.accent);
+    h.style.setProperty('--fp-a2','color-mix(in srgb, '+L.accent+' 72%, #000000)');
+    AREAS.forEach(function(a){ h.setAttribute('data-a-'+a[0], L[a[0]]); });
+    h.setAttribute('data-size',L.size); h.setAttribute('data-case',L.caps); h.setAttribute('data-font',L.font);
+    h.setAttribute('data-radius',L.radius); h.setAttribute('data-density',L.density);
+  }
+  function panelHTML(L){
+    function seg(key,opts){
+      return '<div class="fpa-seg">'+opts.map(function(o){
+        return '<button type="button" data-fa="'+key+'" data-fv="'+o[0]+'" class="'+(L[key]===o[0]?'on':'')+'">'+o[1]+'</button>';
+      }).join('')+'</div>';
+    }
+    var sw=SWATCHES.map(function(c){
+      return '<button type="button" class="fpa-sw'+(L.accent.toLowerCase()===c?' on':'')+'" data-fa="accent" data-fv="'+c+'" style="background:'+c+';--fpa-c:'+c+'" aria-label="Cor '+c+'"></button>';
+    }).join('');
+    var areas=AREAS.map(function(a){
+      return '<div class="fpa-area"><span>'+a[1]+'</span><select data-fk="'+a[0]+'">'+OPT.map(function(o){
+        return '<option value="'+o[0]+'"'+(L[a[0]]===o[0]?' selected':'')+'>'+o[1]+'</option>';
+      }).join('')+'</select></div>';
+    }).join('');
+    return '<div class="fpa">'+
+      '<div class="fpa-block"><p class="fpa-title">Modo geral</p>'+
+        seg('mode',[['claro','Claro'],['escuro','Escuro'],['auto','Automático']])+'</div>'+
+      '<div class="fpa-block"><p class="fpa-title">Cor de destaque</p><div class="fpa-swatches">'+sw+
+        '<input type="color" class="fpa-color" data-fa-color="1" value="'+L.accent+'" aria-label="Escolher outra cor"></div></div>'+
+      '<div class="fpa-block"><p class="fpa-title">Modelos prontos</p><div class="fpa-presets">'+
+        '<button type="button" data-fa="preset" data-fv="executivo">Executivo</button>'+
+        '<button type="button" data-fa="preset" data-fv="noite">Noite</button>'+
+        '<button type="button" data-fa="preset" data-fv="grafite">Grafite</button>'+
+        '<button type="button" data-fa="preset" data-fv="verde">Verde</button></div></div>'+
+      '<div class="fpa-block"><p class="fpa-title">Áreas do sistema</p><div class="fpa-areas">'+areas+'</div></div>'+
+      '<div class="fpa-block"><p class="fpa-title">Textos</p>'+
+        '<div class="fpa-row"><span>Tamanho</span>'+seg('size',[['p','Pequeno'],['m','Médio'],['g','Grande']])+'</div>'+
+        '<div class="fpa-row" style="margin-top:10px"><span>Caixa das letras</span>'+seg('caps',[['normal','Normal'],['upper','MAIÚSCULAS']])+'</div>'+
+        '<div class="fpa-row" style="margin-top:10px"><span>Fonte</span>'+seg('font',[['padrao','Padrão'],['arredondada','Arredondada'],['serif','Serifa nos títulos']])+'</div></div>'+
+      '<div class="fpa-block"><p class="fpa-title">Formato</p>'+
+        '<div class="fpa-row"><span>Cantos</span>'+seg('radius',[['arred','Arredondados'],['reto','Retos']])+'</div>'+
+        '<div class="fpa-row" style="margin-top:10px"><span>Espaçamento</span>'+seg('density',[['confortavel','Confortável'],['compacto','Compacto']])+'</div></div>'+
+      '<div class="fpa-row"><span style="font-size:11.5px;color:#64748b;font-weight:600">As mudanças valem na hora e ficam salvas neste computador.</span>'+
+        '<button type="button" class="fpa-reset" data-fa="reset">Restaurar padrão</button></div>'+
+    '</div>';
+  }
+  function renderSlot(){
+    var slot=document.getElementById('fpAparenciaSlot');
+    if(!slot || slot.getAttribute('data-ready')==='1') return;
+    slot.innerHTML='<div class="fp-theme-title" style="margin-top:0">Aparência</div>'+panelHTML(load());
+    slot.setAttribute('data-ready','1');
+  }
+  function commit(L){ save(L); apply(L); var slot=document.getElementById('fpAparenciaSlot'); if(slot){ slot.removeAttribute('data-ready'); renderSlot(); } }
+
+  window.fpSetMode=function(m){ var L=load(); L.mode=m; commit(L); };
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('[data-fa]'); if(!b) return;
+    var k=b.getAttribute('data-fa'), v=b.getAttribute('data-fv');
+    var L=load();
+    if(k==='reset'){ L=Object.assign({},DEF); }
+    else if(k==='preset'){ L=Object.assign({},PRESETS[v]); }
+    else { L[k]=v; }
+    commit(L);
+  });
+  document.addEventListener('change',function(e){
+    var sel=e.target.closest && e.target.closest('[data-fk]'); if(!sel) return;
+    var L=load(); L[sel.getAttribute('data-fk')]=sel.value; commit(L);
+  });
+  document.addEventListener('input',function(e){
+    var c=e.target.closest && e.target.closest('[data-fa-color]'); if(!c) return;
+    var L=load(); L.accent=c.value; save(L); apply(L);
+  });
+
+  function refresh(){ try{ apply(load()); renderSlot(); }catch(err){} }
+  refresh();
+  try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(err){}
+  setInterval(refresh,1200);
 })();
 </script>
 </body>
