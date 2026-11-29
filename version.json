@@ -1,7 +1,8 @@
 {
-  "version": "3.7.2",
+  "version": "3.7.3",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Menu do botão direito organizado em grupos, com atalhos e visual refinado"
+    "Busca de telas com nomes em maiúsculas, ícones e visual renovado",
+    "Novo caminhão de carroceria aberta nas Últimas viagens e em Viagens faturadas"
   ]
 }
