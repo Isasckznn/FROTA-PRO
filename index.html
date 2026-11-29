@@ -920,16 +920,74 @@ button{border-radius:9px;transition:box-shadow .16s,background .16s,filter .16s}
 </style>
 <style id="frotapro-dialogos-internos">
 @media screen {
-.fp-dialog-layer{position:fixed;inset:0;z-index:1000;background:rgba(8,27,49,.16);isolation:isolate}
-.fp-dialog{position:fixed;box-sizing:border-box;width:380px;padding:22px;overflow:auto;border:1px solid #ffffffed;border-radius:16px;background:linear-gradient(140deg,#fffffffa,#e9f3fff2);box-shadow:0 18px 60px #102d5140,inset 0 1px 0 white;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#1e3c5c}
-.fp-dialog h2{font-size:17px;line-height:1.3;font-weight:750;letter-spacing:-.3px;margin:0 0 11px}
-.fp-dialog p{font-size:14px;line-height:1.65;margin:0;overflow-wrap:anywhere;color:#4b6580}
-.fp-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
-.fp-dialog-actions button{min-height:42px;font-size:13px;padding:10px 17px}
-.fp-dialog-actions .danger{background:linear-gradient(135deg,#da5d69,#b73748);border:1px solid #b94252;box-shadow:0 5px 13px #b7374826,inset 0 1px 0 #ffffff4a;color:white}
-.fp-dialog-actions .danger:hover{background:linear-gradient(135deg,#e56c77,#c14353)}
-.fp-dialog-actions button:focus-visible{outline:3px solid #4e91e6;outline-offset:3px}
-@media(max-width:440px){.fp-dialog{padding:18px}.fp-dialog-actions button{flex:1}}
+.fp-dialog-layer{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;overflow:hidden;box-sizing:border-box;
+  background:rgba(8,18,34,.52)!important;backdrop-filter:blur(6px) saturate(115%)!important;-webkit-backdrop-filter:blur(6px) saturate(115%)!important;
+  animation:fpDlgFade .18s ease-out both}
+.fp-dialog-layer.is-closing{animation:fpDlgFadeOut .14s ease-in both;pointer-events:none}
+
+.fp-dialog{--d-bg:#ffffff;--d-bg2:#f3f7fd;--d-fg:#13233b;--d-muted:#566a84;--d-line:#e0e8f3;
+  --d-btn-bg:#ffffff;--d-btn-fg:#27415f;--d-btn-line:#cddaea;--d-btn-hover:#f0f5fc;
+  --d-shadow:0 34px 80px -24px rgba(8,22,46,.55),0 10px 28px -10px rgba(8,22,46,.28);
+  --d-tone:#d83a4d;--d-tone2:#b32a3b;--d-soft:rgba(216,58,77,.11);
+  position:relative;box-sizing:border-box;width:min(420px,100%);max-height:calc(100vh - 40px);overflow-x:hidden;overflow-y:auto;
+  padding:34px 28px 24px;text-align:center;border-radius:24px;border:1px solid var(--d-line);
+  background:linear-gradient(180deg,var(--d-bg),var(--d-bg2));color:var(--d-fg);box-shadow:var(--d-shadow);
+  animation:fpDlgIn .28s cubic-bezier(.2,.9,.3,1.15) both;outline:none}
+.fp-dialog::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--d-tone),var(--d-tone2))}
+.fp-dialog[data-tone="warning"]{--d-tone:#e08a0b;--d-tone2:#b86a04;--d-soft:rgba(224,138,11,.13)}
+.fp-dialog[data-tone="info"]{--d-tone:var(--fp-a,#2866d8);--d-tone2:var(--fp-a2,#1d4fae);--d-soft:color-mix(in srgb,var(--fp-a,#2866d8) 13%,transparent)}
+
+/* Tema: segue o modo escuro e a opção "Avisos e balões" das Configurações */
+html[data-mode="dark"] .fp-dialog,html[data-a-alerts="escuro"] .fp-dialog{--d-bg:#14233d;--d-bg2:#0e1a30;--d-fg:#eaf2ff;--d-muted:#9fb4d1;--d-line:#2a4570;
+  --d-btn-bg:#1b2f50;--d-btn-fg:#dce9fc;--d-btn-line:#325080;--d-btn-hover:#233a60;--d-shadow:0 34px 80px -24px rgba(0,0,0,.85),0 10px 28px -10px rgba(0,0,0,.55)}
+html[data-a-alerts="claro"] .fp-dialog{--d-bg:#ffffff;--d-bg2:#f3f7fd;--d-fg:#13233b;--d-muted:#566a84;--d-line:#e0e8f3;
+  --d-btn-bg:#ffffff;--d-btn-fg:#27415f;--d-btn-line:#cddaea;--d-btn-hover:#f0f5fc;--d-shadow:0 34px 80px -24px rgba(8,22,46,.55),0 10px 28px -10px rgba(8,22,46,.28)}
+html[data-a-alerts="cor"] .fp-dialog{--d-bg:color-mix(in srgb,var(--fp-a,#2866d8) 20%,#0e1828);--d-bg2:color-mix(in srgb,var(--fp-a,#2866d8) 10%,#0a1322);--d-fg:#ffffff;--d-muted:#c4d3ea;
+  --d-line:color-mix(in srgb,var(--fp-a,#2866d8) 45%,#0e1828);--d-btn-bg:rgba(255,255,255,.08);--d-btn-fg:#ffffff;--d-btn-line:rgba(255,255,255,.22);--d-btn-hover:rgba(255,255,255,.16);
+  --d-shadow:0 34px 80px -24px rgba(0,0,0,.85),0 10px 28px -10px rgba(0,0,0,.55)}
+
+.fp-dlg-icon{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;color:var(--d-tone);background:var(--d-soft);
+  box-shadow:0 0 0 9px color-mix(in srgb,var(--d-tone) 7%,transparent);animation:fpDlgPop .5s .08s cubic-bezier(.2,1.4,.4,1) both}
+.fp-dlg-icon svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+html body .fp-dialog .fp-dlg-title{margin:0 0 9px!important;padding:0!important;background:none!important;border:0!important;font-size:20px!important;line-height:1.3!important;
+  font-weight:800!important;letter-spacing:-.25px!important;text-transform:none!important;text-align:center!important;color:var(--d-fg)!important}
+html body .fp-dialog .fp-dlg-text{margin:0!important;font-size:14.5px!important;line-height:1.6!important;overflow-wrap:anywhere;color:var(--d-muted)!important;text-transform:none!important}
+.fp-dlg-note{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.2;color:var(--d-tone);background:var(--d-soft)}
+.fp-dlg-note::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+html[data-mode="dark"] .fp-dialog .fp-dlg-note,html[data-mode="dark"] .fp-dialog .fp-dlg-icon,html[data-a-alerts="escuro"] .fp-dialog .fp-dlg-note,html[data-a-alerts="escuro"] .fp-dialog .fp-dlg-icon,html[data-a-alerts="cor"] .fp-dialog .fp-dlg-note,html[data-a-alerts="cor"] .fp-dialog .fp-dlg-icon{color:color-mix(in srgb,var(--d-tone) 62%,#ffffff)}
+html[data-a-alerts="claro"] .fp-dialog .fp-dlg-note,html[data-a-alerts="claro"] .fp-dialog .fp-dlg-icon{color:var(--d-tone)}
+
+.fp-dialog-actions{display:flex;gap:12px;margin-top:26px}
+html body .fp-dialog .fp-dlg-btn{flex:1 1 0;min-height:46px;padding:11px 18px!important;border-radius:14px!important;border:1px solid var(--d-btn-line)!important;
+  background:var(--d-btn-bg)!important;color:var(--d-btn-fg)!important;font-size:14px!important;font-weight:750!important;letter-spacing:0!important;text-transform:none!important;
+  box-shadow:0 1px 2px rgba(10,25,50,.07)!important;cursor:pointer;transform:none;transition:transform .12s ease,box-shadow .18s ease,background .18s ease,filter .18s ease}
+html body .fp-dialog .fp-dlg-btn:hover{background:var(--d-btn-hover)!important}
+html body .fp-dialog .fp-dlg-btn.confirm{border-color:transparent!important;color:#ffffff!important;background:linear-gradient(135deg,var(--d-tone),var(--d-tone2))!important;
+  box-shadow:0 10px 22px -8px color-mix(in srgb,var(--d-tone) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important}
+html body .fp-dialog .fp-dlg-btn.confirm:hover{filter:brightness(1.08);transform:translateY(-1px)}
+html body .fp-dialog .fp-dlg-btn.confirm.neutral{background:linear-gradient(135deg,var(--fp-a,#2866d8),var(--fp-a2,#1d4fae))!important;
+  box-shadow:0 10px 22px -8px color-mix(in srgb,var(--fp-a,#2866d8) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.28)!important}
+html body .fp-dialog .fp-dlg-btn:active{transform:translateY(0) scale(.98)}
+html body .fp-dialog .fp-dlg-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--fp-a,#2866d8) 75%,transparent)!important;outline-offset:2px!important}
+html body .fp-dialog .fp-dlg-btn.confirm:focus-visible{outline-color:color-mix(in srgb,var(--d-tone) 80%,transparent)!important}
+html body .fp-dialog .fp-dlg-btn:disabled{opacity:.6;cursor:default;transform:none}
+
+html[data-radius="reto"] .fp-dialog{border-radius:8px}
+html[data-radius="reto"] .fp-dialog .fp-dlg-btn{border-radius:6px!important}
+html[data-radius="reto"] .fp-dlg-icon{border-radius:14px}
+html[data-radius="reto"] .fp-dlg-note{border-radius:6px}
+html[data-density="compacto"] .fp-dialog{padding:26px 24px 20px}
+html[data-density="compacto"] .fp-dialog-actions{margin-top:20px}
+
+@media(max-width:440px){.fp-dialog{padding:30px 20px 20px;border-radius:20px}.fp-dlg-icon{width:60px;height:60px}}
+@media(max-width:360px){.fp-dialog-actions{flex-direction:column-reverse}}
+
+@keyframes fpDlgFade{from{opacity:0}to{opacity:1}}
+@keyframes fpDlgFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes fpDlgIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes fpDlgPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fp-dialog-layer,.fp-dialog,.fp-dlg-icon{animation:none!important}.fp-dlg-btn{transition:none!important}}
 }
 @media print{.fp-dialog-layer{display:none!important}}
 </style>
@@ -4752,7 +4810,7 @@ html[data-mode="dark"] .fpa-area select{background:#0b1626;color:#e3edf9;border-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.9.2</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.9.3</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -4763,39 +4821,40 @@ html[data-mode="dark"] .fpa-area select{background:#0b1626;color:#e3edf9;border-
 let fpDialog=null,fpLastAnchor=null,fpLastAnchorAt=0,fpRestoreBusy=false;
 document.addEventListener('click',ev=>{if(!fpDialog){fpLastAnchor=ev.target.closest?.('button,input,select,a')||null;fpLastAnchorAt=Date.now();}},true);
 function fpGetAnchor(){return Date.now()-fpLastAnchorAt<1500&&fpLastAnchor?.isConnected?fpLastAnchor:(document.activeElement!==document.body?document.activeElement:null)}
-function fpDialogOpen(message,{title='Confirmação',confirmText='Sim, excluir',cancelText='Não',anchor=fpGetAnchor(),notice=false}={}){
+function fpDialogOpen(message,{title='Confirmação',confirmText='Sim, excluir',cancelText='Não',anchor=fpGetAnchor(),notice=false,tone}={}){
  if(fpDialog)return Promise.resolve(false);
  return new Promise(resolve=>{
+  const kind=tone||(notice?'warning':(/exclu|apag|remov|descart/i.test(title+' '+confirmText)?'danger':'warning'));
+  const ICONS={
+   danger:'<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+   warning:'<svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+   info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+  };
   const layer=document.createElement('div');layer.className='fp-dialog-layer';
-  const panel=document.createElement('section');panel.className='fp-dialog';panel.setAttribute('role','alertdialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','fp-dialog-title');panel.setAttribute('aria-describedby','fp-dialog-message');panel.tabIndex=-1;
-  const heading=document.createElement('h2');heading.id='fp-dialog-title';heading.textContent=title;
-  const text=document.createElement('p');text.id='fp-dialog-message';text.textContent=message;
+  const panel=document.createElement('section');panel.className='fp-dialog';panel.dataset.tone=kind;panel.setAttribute('role','alertdialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','fp-dialog-title');panel.setAttribute('aria-describedby','fp-dialog-message');panel.tabIndex=-1;
+  const icon=document.createElement('div');icon.className='fp-dlg-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=ICONS[kind]||ICONS.info;
+  const heading=document.createElement('h2');heading.id='fp-dialog-title';heading.className='fp-dlg-title';heading.textContent=title;
+  let main=String(message==null?'':message),note='';
+  const mm=main.match(/^([\s\S]*?)\s*(Esta ação não pode ser desfeita\.)\s*$/);if(mm&&mm[1].trim()){main=mm[1].trim();note=mm[2];}
+  const body=document.createElement('div');body.id='fp-dialog-message';
+  const text=document.createElement('p');text.className='fp-dlg-text';text.textContent=main;body.append(text);
+  if(note){const n=document.createElement('div');n.className='fp-dlg-note';n.textContent=note;body.append(n);}
   const actions=document.createElement('div');actions.className='fp-dialog-actions';
-  const no=document.createElement('button');no.type='button';no.className='soft';no.textContent=cancelText;
-  const yes=document.createElement('button');yes.type='button';yes.className=notice?'primary':'danger';yes.textContent=notice?'Entendi':confirmText;
-  if(!notice)actions.append(no);actions.append(yes);panel.append(heading,text,actions);layer.append(panel);
+  const no=document.createElement('button');no.type='button';no.className='fp-dlg-btn cancel';no.textContent=cancelText;
+  const yes=document.createElement('button');yes.type='button';yes.className='fp-dlg-btn confirm'+(notice?' neutral':'');yes.textContent=notice?'Entendi':confirmText;
+  if(!notice)actions.append(no);actions.append(yes);panel.append(icon,heading,body,actions);layer.append(panel);
   const inertStates=[...document.body.children].map(el=>[el,el.inert]);for(const [el] of inertStates)el.inert=true;
   document.body.append(layer);
   let settled=false;
-  const position=()=>{
-   const viewport=window.visualViewport;const left=viewport?.offsetLeft||0,top=viewport?.offsetTop||0,w=viewport?.width||window.innerWidth,h=viewport?.height||window.innerHeight;
-   panel.style.width=Math.min(380,w-24)+'px';panel.style.maxHeight=Math.max(80,h-24)+'px';
-   const box=panel.getBoundingClientRect(),a=anchor?.isConnected?anchor.getBoundingClientRect():null;
-   const usable=a&&a.bottom>top&&a.top<top+h&&a.right>left&&a.left<left+w;
-   let x=left+(w-box.width)/2,y=top+(h-box.height)/2;
-   if(usable){x=a.right-box.width;y=a.bottom+10;if(y+box.height>top+h-12)y=a.top-box.height-10;}
-   panel.style.left=Math.max(left+12,Math.min(x,left+w-box.width-12))+'px';panel.style.top=Math.max(top+12,Math.min(y,top+h-box.height-12))+'px';
-  };
   const finish=value=>{
    if(settled)return;settled=true;yes.disabled=true;no.disabled=true;
-   window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);window.visualViewport?.removeEventListener('resize',position);window.visualViewport?.removeEventListener('scroll',position);
-   layer.remove();for(const [el,was] of inertStates)el.inert=was;fpDialog=null;resolve(value);
+   layer.classList.add('is-closing');setTimeout(()=>layer.remove(),150);
+   for(const [el,was] of inertStates)el.inert=was;fpDialog=null;resolve(value);
    setTimeout(()=>{if(fpDialog)return;const fallback=document.querySelector('#modal.show .modalhead button')||document.querySelector('#view .head button')||document.querySelector('.nav button.active');const target=anchor?.isConnected&&!anchor.disabled?anchor:fallback;target?.focus({preventScroll:true});},0);
   };
   no.addEventListener('click',()=>finish(false));yes.addEventListener('click',()=>finish(true));layer.addEventListener('click',ev=>{if(ev.target===layer)finish(false)});
   fpDialog={panel,finish,buttons:notice?[yes]:[no,yes]};
-  window.addEventListener('resize',position);window.addEventListener('scroll',position,true);window.visualViewport?.addEventListener('resize',position);window.visualViewport?.addEventListener('scroll',position);
-  position();(notice?yes:no).focus();
+  (notice?yes:no).focus({preventScroll:true});
  });
 }
 function fpConfirm(message,options={}){return fpDialogOpen(message,options)}
@@ -5851,7 +5910,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.9.2 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.9.3 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5881,7 +5940,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.9.2';
+  const APP_VERSION = '3.9.3';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7463,7 +7522,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
 <script id="fp-v375-trava-rolagem-js">
 (function(){
   'use strict';
-  var OVERLAY='.modalback,.cp-overlay,.fp-info-back,.fp-search-back,.fp-auto-overlay';
+  var OVERLAY='.modalback,.cp-overlay,.fp-info-back,.fp-search-back,.fp-auto-overlay,.fp-dialog-layer';
   // Só conta a janela se ela estiver realmente visível na tela
   function isVisible(el){
     var cs=getComputedStyle(el);
@@ -7533,7 +7592,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
       var r=el.getBoundingClientRect();
       var full = cs.position==='fixed' && r.width>=window.innerWidth-2 && r.height>=window.innerHeight-2;
       var show = cs.display!=='none' && cs.visibility!=='hidden' && cs.pointerEvents!=='none' && parseFloat(cs.opacity)>0;
-      var skip = SKIP[el.id] || el.classList.contains('fp-info-back') || el.classList.contains('fp-search-back') || el.classList.contains('modalback') || el.classList.contains('cp-overlay');
+      var skip = SKIP[el.id] || el.classList.contains('fp-info-back') || el.classList.contains('fp-search-back') || el.classList.contains('modalback') || el.classList.contains('cp-overlay') || el.classList.contains('fp-dialog-layer');
       if(!skip && full && show && el.children.length && parseInt(cs.zIndex||'0',10)>=10){
         el.classList.add('fp-auto-overlay');
       } else {
@@ -7662,7 +7721,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     overlays().forEach(function(ov){
       var d=dialogOf(ov);
       if(!d) return;
-      if(d.classList.contains('fp-search') || d.classList.contains('fp-ctx')) return;
+      if(d.classList.contains('fp-search') || d.classList.contains('fp-ctx') || d.classList.contains('fp-dialog') || ov.classList.contains('fp-dialog-layer')) return;
       setup(d);
     });
     // Mantém as janelas dentro da tela ao mudar o tamanho da janela do programa
