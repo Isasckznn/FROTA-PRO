@@ -1,7 +1,7 @@
 {
-  "version": "3.8.3",
+  "version": "3.8.5",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Botão Mês atual no calendário da ilha, para voltar ao mês de hoje"
+    "Lista de feriados ocupa toda a altura do calendário, sem espaço vazio"
   ]
 }
