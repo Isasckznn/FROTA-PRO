@@ -1,14 +1,10 @@
 {
-  "version": "3.9.4",
-  "releaseDate": "2026-11-29",
+  "version": "3.10.0",
+  "releaseDate": "2026-11-27",
   "notes": [
-    "Nova viagem: o Resumo da viagem voltou a acompanhar a rolagem enquanto as despesas são lançadas",
-    "Novo visual dos balões de confirmação e aviso (excluir, restaurar, recalcular, avisos): ícone, cores por tipo, tema claro/escuro e animação",
-    "Configurações: Personalização e Experiência agora fica à esquerda e Atualizações à direita",
-    "Configurações: o card de Atualizações não estica mais, acabou o vão em branco ao lado de Personalização e Experiência",
-    "Nova Aparência nas Configurações: modo claro, escuro ou automático para o sistema inteiro",
-    "Cor de destaque, modelos prontos e cores por área",
-    "Tamanho, caixa e fonte dos textos, cantos e espaçamento",
-    "Tema antigo de bolinhas removido"
+    "Padrão visual unificado: cabeçalhos, blocos, filtros e tabelas com o mesmo layout em todas as abas",
+    "Modo apresentação do painel: passa os blocos sozinho, com pausa, setas, barra de progresso e Esc para sair",
+    "Modo escuro revisado: textos legíveis e cores dos indicadores preservadas",
+    "Tabelas com cabeçalho fixo e números alinhados"
   ]
 }
