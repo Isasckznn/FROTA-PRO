@@ -1,7 +1,7 @@
 {
-  "version": "3.10.1",
+  "version": "3.10.2",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Modo apresentação do painel corrigido: encontra todos os blocos (indicadores, painéis e tabelas)"
+    "Telão do painel em tela cheia, sem desfoque, com controles legíveis e ícones no tamanho certo"
   ]
 }

@@ -4789,6 +4789,19 @@ html[data-mode="dark"] .pill.info{background:color-mix(in srgb,var(--fp-a) 22%,t
 .fp-pres-top{pointer-events:auto}
 .fp-pres-stage>*{pointer-events:none}
 </style>
+<style id="fp-v3102-telao">
+/* Telão em tela cheia, sem desfoque e sem limite de tamanho */
+.fp-pres{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-height:none!important;background:radial-gradient(900px 520px at 85% -10%,color-mix(in srgb,var(--fp-a) 30%,transparent),transparent 60%),#070f1d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;z-index:20000!important;transform:none!important}
+.fp-pres *{box-sizing:border-box}
+.fp-pres-top{padding:18px 26px!important}
+.fp-pres-ctrl button{height:36px!important;min-width:40px!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.08)!important;color:#eaf2ff!important;font-weight:700!important;font-size:14px!important;line-height:1!important;box-shadow:none!important;transform:none!important;overflow:visible!important;width:auto!important}
+.fp-pres-ctrl button:hover{background:rgba(255,255,255,.17)!important}
+.fp-pres-ctrl button.exit{background:rgba(244,63,94,.22)!important;color:#fecdd3!important}
+.fp-pres-stage{display:block!important;overflow:auto!important;padding:24px 26px 28px!important;max-height:none!important}
+.fp-pres-stage>*{width:min(1100px,100%)!important;max-width:100%!important;max-height:none!important;margin:0 auto!important;overflow:visible!important}
+.fp-pres .fp-kpi svg,.fp-pres .fp-kpi-top svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important}
+.fp-pres .fp-kpi{min-height:0!important}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4806,7 +4819,7 @@ html[data-mode="dark"] .pill.info{background:color-mix(in srgb,var(--fp-a) 22%,t
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.10.1</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.10.2</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5905,7 +5918,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.10.1 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.10.2 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5935,7 +5948,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.10.1';
+  const APP_VERSION = '3.10.2';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7577,7 +7590,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     }
   },true);
   // Detecta qualquer janela em tela cheia criada de outro jeito (estilo direto), e aplica o mesmo padrão
-  var SKIP={fpDesktopSplash:1,fpUpdateBanner:1};
+  var SKIP={fpDesktopSplash:1,fpUpdateBanner:1,fpPres:1};
   function markAuto(){
     [].slice.call(document.body.children).forEach(function(el){
       var cs=getComputedStyle(el);
