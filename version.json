@@ -1,7 +1,9 @@
 {
-  "version": "4.0.0",
+  "version": "4.1.3",
   "releaseDate": "2026-11-29",
   "notes": [
+    "Modo escuro corrigido em todas as telas (detecção automática de áreas claras) e cartões do Dashboard mantêm as cores",
+    "Modo painel renovado: 6 telas animadas com indicadores, gráficos, rankings e faixa de destaques",
     "Visual profissional: novo fundo, padrão único de cartões/tabelas/campos, modo escuro completo e Modo painel automático no Dashboard",
     "Nova viagem: o Resumo da viagem voltou a acompanhar a rolagem enquanto as despesas são lançadas",
     "Novo visual dos balões de confirmação e aviso (excluir, restaurar, recalcular, avisos): ícone, cores por tipo, tema claro/escuro e animação",
