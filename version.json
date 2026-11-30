@@ -1,7 +1,8 @@
 {
-  "version": "3.9.4",
+  "version": "4.0.0",
   "releaseDate": "2026-11-29",
   "notes": [
+    "Visual profissional: novo fundo, padrão único de cartões/tabelas/campos, modo escuro completo e Modo painel automático no Dashboard",
     "Nova viagem: o Resumo da viagem voltou a acompanhar a rolagem enquanto as despesas são lançadas",
     "Novo visual dos balões de confirmação e aviso (excluir, restaurar, recalcular, avisos): ícone, cores por tipo, tema claro/escuro e animação",
     "Configurações: Personalização e Experiência agora fica à esquerda e Atualizações à direita",
