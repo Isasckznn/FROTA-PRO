@@ -4783,6 +4783,12 @@ html[data-mode="dark"] .pill.info{background:color-mix(in srgb,var(--fp-a) 22%,t
 .card,.stat-card,.fp-kpi{animation:fpRise .5s cubic-bezier(.22,1,.36,1) both}
 @media (prefers-reduced-motion: reduce){.card,.stat-card,.fp-kpi,.fp-pres,.fp-pres-stage>*{animation:none!important}}
 </style>
+<style id="fp-v3101-apresentacao-ok">
+/* Conteúdo do telão só mostra; os botões de controle continuam funcionando */
+.fp-pres-stage{pointer-events:none}
+.fp-pres-top{pointer-events:auto}
+.fp-pres-stage>*{pointer-events:none}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4800,7 +4806,7 @@ html[data-mode="dark"] .pill.info{background:color-mix(in srgb,var(--fp-a) 22%,t
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.10.0</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v3.10.1</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5899,7 +5905,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.10.0 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v3.10.1 • Edição Desktop</div>
   </div>
 </div>
 
@@ -5929,7 +5935,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '3.10.0';
+  const APP_VERSION = '3.10.1';
   const APP_BUILD_DATE = '27/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -8195,14 +8201,19 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
 
   function isDash(){ var h=document.querySelector('.head h1'); return !!(h && /Painel/i.test(h.textContent||'')); }
   function visible(n){ var r=n.getBoundingClientRect(); return r.width>50 && r.height>50; }
+  var BLOCK='.fp-kpi, .fp-panel, article, .card';
   function collect(){
     var view=document.getElementById('view'); if(!view) return [];
-    return [].slice.call(view.querySelectorAll('.fp-kpi, .card')).filter(function(n){
+    var found=[].slice.call(view.querySelectorAll(BLOCK)).filter(function(n){
       if(!visible(n)) return false;
-      if(n.parentElement && n.parentElement.closest('.fp-kpi, .card')) return false;
-      if(n.closest('.fp-greet,.fp-hero,.modalback,.cp-overlay,.fp-info-back,.fp-search-back')) return false;
+      if(n.closest('.fp-greet,.fp-hero,.modalback,.cp-overlay,.fp-info-back,.fp-search-back,.fp-island')) return false;
+      if(n.parentElement && n.parentElement.closest(BLOCK)) return false;
       return true;
     });
+    if(!found.length){
+      found=[].slice.call(view.children).filter(visible);
+    }
+    return found;
   }
   function titleOf(n){
     var t=n.querySelector('h3,.fp-kpi-top span,.fp-kpi span,span');
@@ -8227,7 +8238,10 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   }
   function start(){
     slides=collect();
-    if(!slides.length) return;
+    if(!slides.length){
+      if(typeof notify==='function') notify('Nenhum bloco encontrado para apresentar nesta tela.');
+      return;
+    }
     ov=document.createElement('div'); ov.id='fpPres'; ov.className='fp-pres';
     ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Modo apresentação');
     ov.innerHTML='<div class="fp-pres-top"><div class="fp-pres-title"><span class="fp-pres-tag">Painel</span><b id="fpPresName"></b><span id="fpPresCount"></span></div>'+

@@ -1,10 +1,7 @@
 {
-  "version": "3.10.0",
+  "version": "3.10.1",
   "releaseDate": "2026-11-27",
   "notes": [
-    "Padrão visual unificado: cabeçalhos, blocos, filtros e tabelas com o mesmo layout em todas as abas",
-    "Modo apresentação do painel: passa os blocos sozinho, com pausa, setas, barra de progresso e Esc para sair",
-    "Modo escuro revisado: textos legíveis e cores dos indicadores preservadas",
-    "Tabelas com cabeçalho fixo e números alinhados"
+    "Modo apresentação do painel corrigido: encontra todos os blocos (indicadores, painéis e tabelas)"
   ]
 }
