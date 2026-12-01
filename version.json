@@ -1,21 +1,10 @@
 {
-  "version": "4.1.5",
+  "version": "4.1.7",
   "releaseDate": "2026-11-30",
   "notes": [
-    "Modo painel: piscar corrigido em botões, cartões, tabelas e seleção de motoristas",
-    "Modo painel: variações acima de 999% mostram a diferença em reais ou em viagens",
-    "Modo painel: rodapé de destaques com ícones desenhados no lugar dos emojis",
-    "Service worker restaurado (o arquivo estava vazio)",
-    "Modo escuro corrigido em todas as telas (detecção automática de áreas claras) e cartões do Dashboard mantêm as cores",
-    "Modo painel renovado: 6 telas animadas com indicadores, gráficos, rankings e faixa de destaques",
-    "Visual profissional: novo fundo, padrão único de cartões/tabelas/campos, modo escuro completo e Modo painel automático no Dashboard",
-    "Nova viagem: o Resumo da viagem voltou a acompanhar a rolagem enquanto as despesas são lançadas",
-    "Novo visual dos balões de confirmação e aviso (excluir, restaurar, recalcular, avisos): ícone, cores por tipo, tema claro/escuro e animação",
-    "Configurações: Personalização e Experiência agora fica à esquerda e Atualizações à direita",
-    "Configurações: o card de Atualizações não estica mais, acabou o vão em branco ao lado de Personalização e Experiência",
-    "Nova Aparência nas Configurações: modo claro, escuro ou automático para o sistema inteiro",
-    "Cor de destaque, modelos prontos e cores por área",
-    "Tamanho, caixa e fonte dos textos, cantos e espaçamento",
-    "Tema antigo de bolinhas removido"
+    "Análise financeira no modo escuro: centro da rosca e percentual legíveis",
+    "Modo painel: nomes dos destinos aparecem inteiros, sem reticências",
+    "Modo painel: emojis trocados por ícones desenhados (rodapé e slides)",
+    "Piscar reduzido: a varredura de cores do modo escuro roda menos vezes"
   ]
 }

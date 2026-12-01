@@ -1,4 +1,4 @@
-const CACHE_NAME = 'frotapro-pwa-v4.1.5';
+const CACHE_NAME = 'frotapro-pwa-v4.1.7';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icons/frotapro-icon-180.png','./icons/frotapro-icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
