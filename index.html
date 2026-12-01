@@ -4945,6 +4945,28 @@ html[data-mode="dark"] .fp-donut:before{background:#0f1d31!important}
 html[data-mode="dark"] .fp-donut b{color:#f2f7ff!important}
 html[data-mode="dark"] .fp-donut small{color:#a9bcd3!important}
 </style>
+<style id="fp-v418-sem-flash">
+/* Modo escuro: sem transições de cor (evita botões e linhas brancas que aparecem e somem) */
+html[data-mode="dark"] *,html[data-mode="dark"] *::before,html[data-mode="dark"] *::after{transition:none!important}
+html[data-mode="dark"] button:hover,html[data-mode="dark"] button:focus,html[data-mode="dark"] button:active{transition:none!important}
+</style>
+<style id="fp-v419-destinos-relatorio">
+/* Destinos mais frequentes: nome completo da cidade, sem reticências */
+div[style*="7em 1fr 3em"]{grid-template-columns:auto minmax(0,1fr) 3em!important}
+div[style*="7em 1fr 3em"] > span{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.2!important;min-width:0}
+div[style*="7em 1fr 3em"] > div{min-width:0!important}
+/* Prévia do relatório: escura só na tela (modo escuro); na impressão sai normal */
+@media screen{
+  html[data-mode="dark"] .manager-report{background:#0f1d31!important;color:#d6e2f2!important;border-color:#1d2d44!important}
+  html[data-mode="dark"] .manager-report *{color:inherit}
+  html[data-mode="dark"] .manager-report th{background:#132238!important;color:#9fb3cc!important;border-color:#1d2d44!important}
+  html[data-mode="dark"] .manager-report td{background:#0f1d31!important;color:#d6e2f2!important;border-color:#1d2d44!important}
+  html[data-mode="dark"] .manager-report .mr-foot{background:#132238!important;border-color:#1d2d44!important;color:#9fb3cc!important}
+}
+@media print{
+  .manager-report,.manager-report *{background-color:revert!important;color:revert!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -4962,7 +4984,7 @@ html[data-mode="dark"] .fp-donut small{color:#a9bcd3!important}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.7</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.10</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6068,7 +6090,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.7 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.10 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6098,7 +6120,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.7';
+  const APP_VERSION = '4.1.10';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -8362,7 +8384,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
 <script id="frotapro-v410-js">
 (function(){
 /* ===== MODO ESCURO: detecta áreas claras e corrige contraste ===== */
-var R=document.documentElement,tm=null,SKIP='#generalPrint,.vehicle-report-page,[class*=report-page],.fp-kpi-grid,.fp-dialog-layer,#fpPn';
+var R=document.documentElement,tm=null,SKIP='#generalPrint,.vehicle-report-page,[class*=report-page],.fp-kpi-grid,.fp-dialog-layer,#fpPn,[class*=presentation],[class*=apresent],.cp-pres,.fp-pres';
 function rgb(s){if(!s)return null;var m=s.match(/color\(srgb ([^)]+)\)/);if(m){var q=m[1].split(/[ \/]+/).map(parseFloat);return{r:q[0]*255,g:q[1]*255,b:q[2]*255,a:q.length>3?q[3]:1}}
 m=s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}}
 function lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
@@ -8497,6 +8519,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   refresh();
   setInterval(refresh,1500);
+})();
+</script>
+<script id="fp-ajuste-nomes">
+(function(){
+  'use strict';
+  // Nome em uma linha só: a fonte diminui até caber no espaço (sem quebrar, sem reticências)
+  function fit(){
+    document.querySelectorAll('div[style*="7em 1fr 3em"] > span').forEach(function(sp){
+      sp.style.fontSize='';
+      var size=parseFloat(getComputedStyle(sp).fontSize)||14, min=size*0.6, guard=0;
+      while(sp.scrollWidth>sp.clientWidth+1 && size>min && guard<30){
+        size-=0.5; sp.style.fontSize=size+'px'; guard++;
+      }
+    });
+  }
+  setInterval(fit,1500);
+  fit();
 })();
 </script>
 </body>

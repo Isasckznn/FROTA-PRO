@@ -1,10 +1,7 @@
 {
-  "version": "4.1.7",
+  "version": "4.1.10",
   "releaseDate": "2026-11-30",
   "notes": [
-    "Análise financeira no modo escuro: centro da rosca e percentual legíveis",
-    "Modo painel: nomes dos destinos aparecem inteiros, sem reticências",
-    "Modo painel: emojis trocados por ícones desenhados (rodapé e slides)",
-    "Piscar reduzido: a varredura de cores do modo escuro roda menos vezes"
+    "Destinos mais frequentes: nome da cidade em uma linha, diminuindo a letra para caber"
   ]
 }
