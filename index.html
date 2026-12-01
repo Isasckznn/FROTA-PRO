@@ -5016,6 +5016,51 @@ div[style*="7em 1fr 3em"] > div{min-width:0!important}
   html[data-mode="dark"] [class*="report"] :is(small,label,[class*="muted"]){color:#a9bcd3!important}
 }
 </style>
+<style id="fp-v4113-central-analise">
+/* ===== Central de análise (janelas que abrem ao clicar nos cartões do Dashboard) ===== */
+/* Formato comum (claro e escuro): abas em pílula e lista de placas em cartões arredondados */
+.fp-dash-tabs{gap:8px!important;padding:14px 27px!important;border-bottom:1px solid transparent}
+.fp-dash-tab{min-height:0!important;padding:9px 18px!important;border-radius:999px!important;font-size:12px!important;font-weight:750!important;letter-spacing:.2px!important;box-shadow:none!important;transition:background .15s,color .15s,border-color .15s!important}
+.fp-dash-tab[aria-selected="true"]{box-shadow:none!important}
+.fp-dash-close{display:grid!important;place-items:center;min-height:0!important;padding:0!important;font-size:22px!important;line-height:1!important;border-radius:12px!important}
+.fp-dash-bars{display:grid!important;gap:10px!important;padding:0!important;border-radius:0!important}
+.fp-dash-barrow{grid-template-columns:132px minmax(0,1fr) 128px!important;gap:16px!important;align-items:center!important;padding:12px 16px!important;border-radius:14px!important;border:1px solid transparent}
+.fp-dash-barrow>span:first-child{justify-self:start;padding:5px 13px;border-radius:999px;font-size:11px!important;font-weight:800!important;letter-spacing:.7px;font-variant-numeric:tabular-nums}
+.fp-dash-track{height:10px!important;border-radius:999px!important;overflow:hidden}
+.fp-dash-fill{height:100%!important;border-radius:999px!important}
+.fp-dash-barrow>b{text-align:right;font-size:11px!important;font-weight:800!important;white-space:nowrap}
+.fp-dash-body>div[style*="overflow:auto"]{border-radius:14px!important}
+@media(max-width:760px){.fp-dash-tabs{padding:12px 14px!important;overflow-x:auto}.fp-dash-tab{white-space:nowrap}.fp-dash-barrow{grid-template-columns:104px minmax(0,1fr) 96px!important;gap:10px!important;padding:10px 12px!important}}
+@media(max-width:460px){.fp-dash-barrow{grid-template-columns:1fr auto!important;row-gap:9px!important}.fp-dash-barrow>span:first-child{grid-column:1!important}.fp-dash-barrow>b{grid-column:2}.fp-dash-track{grid-column:1/-1;grid-row:2}}
+
+/* Modo claro */
+html:not([data-mode="dark"]) .fp-dash-tabs{background:#fff;border-bottom-color:#e1e8ef}
+html:not([data-mode="dark"]) .fp-dash-tab{background:#f1f5f9;border:1px solid #e1e8ef;color:#5f7790}
+html:not([data-mode="dark"]) .fp-dash-tab[aria-selected="true"]{background:#e3eefa;border-color:#b9d3ec;color:#1f5a8c}
+html:not([data-mode="dark"]) .fp-dash-barrow{background:#fff;border-color:#e1e8ef}
+html:not([data-mode="dark"]) .fp-dash-barrow>span:first-child{background:#eef4fa;border:1px solid #d8e5f1;color:#244766}
+html:not([data-mode="dark"]) .fp-dash-track{background:#e8eff6}
+html:not([data-mode="dark"]) .fp-dash-fill{background:linear-gradient(90deg,#2e70a7,#7bb0d6)}
+
+/* Modo escuro */
+@media screen{
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-tabs{background:#0f1d31!important;background-color:#0f1d31!important;border-bottom:1px solid #1d2d44!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-tab{background:#132238!important;border:1px solid #243a5a!important;color:#a9bcd3!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-tab:hover{background:#18304d!important;color:#e3edf9!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-tab[aria-selected="true"]{background:#1d4f91!important;border-color:#3b7fd0!important;color:#fff!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-close{background:#ffffff14!important;border:1px solid #ffffff2e!important;color:#fff!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-bars{background:transparent!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-barrow{background:#132238!important;border-color:#1d2d44!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-barrow:hover{background:#16294400!important;background:#162a45!important;border-color:#2a4468!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-barrow>span:first-child{background:#0c1829!important;border:1px solid #2a4468;color:#e3edf9!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-track{background:#0c1829!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-fill{background-color:#3b8ad9!important;background-image:linear-gradient(90deg,#2a6db3,#6fb6f2)!important;box-shadow:0 0 10px #3b8ad955}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-barrow>b{color:#f2f7ff!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-body>div[style*="overflow:auto"]{background:#0f1d31!important;border-color:#1d2d44!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-empty{background:#132238!important;border-color:#2a4468!important;color:#a9bcd3!important}
+  html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-kpi{background:#132238!important;border-color:#1d2d44!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5033,7 +5078,7 @@ div[style*="7em 1fr 3em"] > div{min-width:0!important}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.12</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.13</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6139,7 +6184,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.12 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.13 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6169,7 +6214,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.12';
+  const APP_VERSION = '4.1.13';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
