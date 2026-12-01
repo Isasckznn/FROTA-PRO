@@ -1,8 +1,8 @@
 {
-  "version": "4.1.11",
+  "version": "4.1.12",
   "releaseDate": "2026-11-30",
   "notes": [
-    "Central de análise no modo escuro segue o padrão do sistema",
-    "Relatório por veículo no modo escuro na tela; na impressão sai normal"
+    "Central de análise: todas as células escuras e legíveis no modo escuro",
+    "Relatórios: cartões e tabelas no padrão escuro na tela; impressão normal"
   ]
 }

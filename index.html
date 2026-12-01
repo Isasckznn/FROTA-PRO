@@ -4993,6 +4993,29 @@ div[style*="7em 1fr 3em"] > div{min-width:0!important}
   html[data-mode="dark"] .vehicle-report-page tr:nth-child(even) td{background:#111f34!important}
 }
 </style>
+<style id="fp-v4112-escuro-final">
+@media screen{
+  /* Central de análise: todas as células (inclusive a primeira coluna) escuras e legíveis */
+  html[data-mode="dark"] .fp-dash-dialog table td,
+  html[data-mode="dark"] .fp-dash-dialog table td:first-child,
+  html[data-mode="dark"] .fp-dash-dialog table tbody tr td,
+  html[data-mode="dark"] .fp-dash-dialog table tbody tr:nth-child(even) td,
+  html[data-mode="dark"] .fp-dash-dialog table tbody tr:nth-child(even) td:first-child{background-color:#0f1d31!important;color:#e3edf9!important}
+  html[data-mode="dark"] .fp-dash-dialog table tbody tr:nth-child(even) td{background-color:#111f34!important}
+  html[data-mode="dark"] .fp-dash-dialog table thead th,
+  html[data-mode="dark"] .fp-dash-dialog table th:first-child{background-color:#132238!important;color:#b6c7dc!important}
+
+  /* Relatórios (prévia na tela): cartões, tabelas e textos no padrão escuro */
+  html[data-mode="dark"] [class*="report"],
+  html[data-mode="dark"] #generalPrint{background-color:#0f1d31!important;color:#d6e2f2!important}
+  html[data-mode="dark"] [class*="report"] :is(div,section,article,header,main,span,p,li){background-color:transparent!important;background-image:none!important;color:#d6e2f2!important}
+  html[data-mode="dark"] [class*="report"] :is([class*="card"],[class*="kpi"],[class*="stat"],[class*="box"],[class*="tile"],[class*="panel"]){background-color:#132238!important;border-color:#1d2d44!important}
+  html[data-mode="dark"] [class*="report"] :is(table,thead,tbody,tr,td,th){background-color:#0f1d31!important;color:#e3edf9!important;border-color:#1b2c44!important}
+  html[data-mode="dark"] [class*="report"] :is(th,thead th){background-color:#132238!important;color:#b6c7dc!important}
+  html[data-mode="dark"] [class*="report"] :is(b,strong,h1,h2,h3,h4){color:#f2f7ff!important}
+  html[data-mode="dark"] [class*="report"] :is(small,label,[class*="muted"]){color:#a9bcd3!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5010,7 +5033,7 @@ div[style*="7em 1fr 3em"] > div{min-width:0!important}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.11</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.12</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6116,7 +6139,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.11 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.12 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6146,7 +6169,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.11';
+  const APP_VERSION = '4.1.12';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
