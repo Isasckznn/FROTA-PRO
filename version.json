@@ -1,11 +1,11 @@
 {
   "version": "4.1.4",
-  "releaseDate": "2026-11-29",
+  "releaseDate": "2026-11-30",
   "notes": [
-    "Repaginação visual e modo escuro revisados em todas as abas",
-    "Modo apresentação do painel em tela cheia, com blocos passando sozinhos",
-    "Correção do piscar em botões, cards, tabelas e seleção de motoristas",
-    "Emojis substituídos por ícones desenhados no painel e nas telas",
+    "Modo painel: piscar corrigido em botões, cartões, tabelas e seleção de motoristas",
+    "Modo painel: variações acima de 999% mostram a diferença em reais ou em viagens",
+    "Modo painel: rodapé de destaques com ícones desenhados no lugar dos emojis",
+    "Service worker restaurado (o arquivo estava vazio)",
     "Modo escuro corrigido em todas as telas (detecção automática de áreas claras) e cartões do Dashboard mantêm as cores",
     "Modo painel renovado: 6 telas animadas com indicadores, gráficos, rankings e faixa de destaques",
     "Visual profissional: novo fundo, padrão único de cartões/tabelas/campos, modo escuro completo e Modo painel automático no Dashboard",

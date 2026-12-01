@@ -5,14 +5,14 @@
 <script id="fp-guarda-observadores">
 (function(){
   var NativeMO=window.MutationObserver; if(!NativeMO) return;
-  function ours(n){ var el=n&&n.nodeType===3?n.parentNode:n; return !!(el && el.closest && el.closest('#fpIsland,#fpPres,#fpSearch,.fp-ctx,.fp-info-back,.fp-pres,#fpPresStage')); }
+  function ours(n){ var el=n&&n.nodeType===3?n.parentNode:n; return !!(el && el.closest && el.closest('#fpIsland,#fpPn,#fpPres,#fpSearch,.fp-ctx,.fp-info-back')); }
   function Guarded(cb){
     var pending=false;
     var obs=new NativeMO(function(muts){
-      var real=muts.filter(function(m){ return !ours(m.target) && !(m.addedNodes && m.addedNodes.length && ours(m.addedNodes[0])); });
+      var real=muts.filter(function(m){ return !ours(m.target); });
       if(!real.length || pending) return;
       pending=true;
-      setTimeout(function(){ pending=false; try{ cb(real,obs); }catch(e){} },350);
+      setTimeout(function(){ pending=false; try{ cb(real,obs); }catch(e){} },400);
     });
     return obs;
   }
@@ -20,6 +20,7 @@
   window.MutationObserver=Guarded;
 })();
 </script>
+
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta name="theme-color" content="#11283f"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -4919,94 +4920,16 @@ html[data-mode="dark"] #view .fp-kpi :where(small,.fp-kpi-note){color:rgba(255,2
 }
 @media print{#fpPn{display:none!important}}
 </style>
-<style id="fp-v3100-repaginacao">
-/* ===================== PADRÃO ÚNICO DE LAYOUT ===================== */
-.head{align-items:flex-end!important;gap:14px 18px!important;flex-wrap:wrap}
-.head h1{font-size:28px!important;letter-spacing:-.7px!important}
-.head p{margin-top:4px!important}
-.card{border-radius:18px!important}
-.card h3{font-size:15px!important;font-weight:800!important;letter-spacing:-.2px!important}
-.filters,.filter-bar,.fp-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#ffffff;border:1px solid #e6edf6;border-radius:16px;padding:10px 12px;box-shadow:0 1px 2px rgba(16,35,63,.04)}
-
-/* Tabelas: cabeçalho fixo, números alinhados, linhas confortáveis */
-.tablewrap{overflow:auto!important;border-radius:16px!important;background:#ffffff;border:1px solid #e6edf6!important;box-shadow:0 1px 2px rgba(16,35,63,.04),0 12px 28px -20px rgba(16,35,63,.3)!important}
-.tablewrap th{position:sticky;top:0;z-index:3}
-.tablewrap td{font-variant-numeric:tabular-nums;transition:background .15s ease}
-
-/* Botão de apresentação do painel */
-.fp-pres-open{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:12px;border:1px solid #dfe7f1;background:#ffffff;color:#10233f;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 1px 2px rgba(16,35,63,.05)}
-.fp-pres-open:hover{border-color:color-mix(in srgb,var(--fp-a) 35%,#dfe7f1);color:color-mix(in srgb,var(--fp-a) 75%,#10233f)}
-.fp-pres-open i{width:8px;height:8px;border-radius:50%;background:var(--fp-a);box-shadow:0 0 0 3px color-mix(in srgb,var(--fp-a) 20%,transparent)}
-
-/* ===================== MODO APRESENTAÇÃO (telão) ===================== */
-.fp-pres{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;color:#eaf2ff;background:radial-gradient(900px 520px at 85% -10%,color-mix(in srgb,var(--fp-a) 30%,transparent),transparent 60%),radial-gradient(700px 480px at 0% 110%,rgba(52,211,153,.12),transparent 60%),#070f1d;animation:fpPresIn .4s ease both}
-@keyframes fpPresIn{from{opacity:0}to{opacity:1}}
-.fp-pres-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 26px;flex-wrap:wrap}
-.fp-pres-title{display:flex;align-items:center;gap:12px;min-width:0}
-.fp-pres-tag{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--fp-a) 28%,transparent);color:#ffffff}
-.fp-pres-title b{font-size:17px;font-weight:800;color:#ffffff}
-#fpPresCount{font-size:12px;color:#a9bcd3;font-variant-numeric:tabular-nums}
-.fp-pres-ctrl{display:flex;gap:8px;flex-wrap:wrap}
-.fp-pres-ctrl button{height:36px;min-width:40px;padding:0 14px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#eaf2ff;font-weight:700;font-size:13px;cursor:pointer}
-.fp-pres-ctrl button:hover{background:rgba(255,255,255,.17)}
-.fp-pres-ctrl button.exit{background:rgba(244,63,94,.18);color:#fecdd3}
-.fp-pres-bar{height:3px;background:rgba(255,255,255,.08);margin:0 26px;border-radius:3px;overflow:hidden}
-.fp-pres-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fp-a),#34d399)}
-.fp-pres-stage{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:24px 26px 28px;overflow:auto;overscroll-behavior:contain}
-.fp-pres-stage>*{width:min(1100px,100%);animation:fpSlideIn .6s cubic-bezier(.22,1,.36,1) both;margin:0 auto}
-@keyframes fpSlideIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.fp-pres .fp-kpi{min-height:150px}
-
-/* ===================== MODO ESCURO DO SISTEMA ===================== */
-html[data-mode="dark"]{--fp-ink:#e8effa;--fp-muted:#a9bcd3;--fp-line:#1d2d44;--fp-card:#0f1d31;--fp-card2:#132744}
-html[data-mode="dark"] body{color:var(--fp-ink)!important}
-html[data-mode="dark"] .card,html[data-mode="dark"] .stat-card,html[data-mode="dark"] article{background:var(--fp-card)!important;border-color:var(--fp-line)!important}
-html[data-mode="dark"] .card h3,html[data-mode="dark"] .card h2{color:#f2f7ff!important}
-html[data-mode="dark"] .card p,html[data-mode="dark"] .muted,html[data-mode="dark"] .head p,html[data-mode="dark"] small,html[data-mode="dark"] label{color:var(--fp-muted)!important}
-html[data-mode="dark"] .head h1{color:#f2f7ff!important}
-html[data-mode="dark"] .filters,html[data-mode="dark"] .filter-bar,html[data-mode="dark"] .fp-filters{background:var(--fp-card)!important;border-color:var(--fp-line)!important}
-html[data-mode="dark"] .tablewrap{background:var(--fp-card)!important;border-color:var(--fp-line)!important}
-html[data-mode="dark"] .tablewrap th{background:var(--fp-card2)!important;color:#b6c7dc!important;border-color:var(--fp-line)!important}
-html[data-mode="dark"] .tablewrap td{color:#e3edf9!important;border-color:#1b2c44!important}
-html[data-mode="dark"] .fp-pres-open{background:var(--fp-card2);border-color:var(--fp-line);color:#eaf2ff}
-html[data-mode="dark"] svg text{fill:#b9c8db}
-html[data-mode="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 18px 40px -28px rgba(0,0,0,.85)!important}
-html[data-mode="dark"] .pill.ok{background:rgba(16,185,129,.18)!important;color:#6ee7b7!important}
-html[data-mode="dark"] .pill.bad{background:rgba(244,63,94,.18)!important;color:#fda4af!important}
-html[data-mode="dark"] .pill.warn{background:rgba(245,158,11,.18)!important;color:#fcd34d!important}
-html[data-mode="dark"] .pill.info{background:color-mix(in srgb,var(--fp-a) 22%,transparent)!important;color:#dbeafe!important}
-
-/* ===================== MOVIMENTO ===================== */
-.card,.stat-card,.fp-kpi{animation:fpRise .5s cubic-bezier(.22,1,.36,1) both}
-@media (prefers-reduced-motion: reduce){.card,.stat-card,.fp-kpi,.fp-pres,.fp-pres-stage>*{animation:none!important}}
-</style><style id="fp-v3101-apresentacao-ok">
-/* Conteúdo do telão só mostra; os botões de controle continuam funcionando */
-.fp-pres-stage{pointer-events:none}
-.fp-pres-top{pointer-events:auto}
-.fp-pres-stage>*{pointer-events:none}
-</style><style id="fp-v3102-telao">
-/* Telão em tela cheia, sem desfoque e sem limite de tamanho */
-.fp-pres{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-height:none!important;background:radial-gradient(900px 520px at 85% -10%,color-mix(in srgb,var(--fp-a) 30%,transparent),transparent 60%),#070f1d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;z-index:20000!important;transform:none!important}
-.fp-pres *{box-sizing:border-box}
-.fp-pres-top{padding:18px 26px!important}
-.fp-pres-ctrl button{height:36px!important;min-width:40px!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.08)!important;color:#eaf2ff!important;font-weight:700!important;font-size:14px!important;line-height:1!important;box-shadow:none!important;transform:none!important;overflow:visible!important;width:auto!important}
-.fp-pres-ctrl button:hover{background:rgba(255,255,255,.17)!important}
-.fp-pres-ctrl button.exit{background:rgba(244,63,94,.22)!important;color:#fecdd3!important}
-.fp-pres-stage{display:block!important;overflow:auto!important;padding:24px 26px 28px!important;max-height:none!important}
-.fp-pres-stage>*{width:min(1100px,100%)!important;max-width:100%!important;max-height:none!important;margin:0 auto!important;overflow:visible!important}
-.fp-pres .fp-kpi svg,.fp-pres .fp-kpi-top svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important}
-.fp-pres .fp-kpi{min-height:0!important}
-</style><style id="fp-v3103-sem-piscar">
-/* Nada se repete em loop na tela (exceto splash e telão) */
-*:not(#fpDesktopSplash):not(#fpDesktopSplash *):not(#fpPres):not(#fpPres *){animation-iteration-count:1!important}
-button,.fp-var,.fp-var::after,.card,.stat-card,.fp-kpi,.fp-panel,#view>*,.fp-pulse,.fp-glow{animation-name:none!important}
+<style id="fp-v414-sem-piscar">
+/* Animações tocam uma vez (sem loop). Splash e Modo painel mantêm o movimento próprio. */
+*:not(#fpDesktopSplash):not(#fpDesktopSplash *):not(#fpPn):not(#fpPn *){animation-iteration-count:1!important}
+button,.card,.stat-card,.fp-kpi,.fp-panel,.tablewrap,td,th,input,select{animation-name:none!important}
 button{transition-property:background-color,color,border-color,opacity!important;transition-duration:.15s!important}
-/* Botões sem estilo próprio no escuro não aparecem brancos ao redesenhar */
-html[data-mode="dark"] button:not([class]){background:#17283f!important;color:#dbe7f7!important;border:1px solid #24385a!important}
-/* Ícones desenhados no lugar dos emojis */
-.fp-ico{display:inline-grid;place-items:center;width:18px;height:18px;vertical-align:-4px;margin-right:4px;color:var(--fp-a)}
+.fp-nav-badge{animation:none!important}
+.fp-ico{display:inline-grid;place-items:center;width:18px;height:18px;vertical-align:-4px;margin-right:5px;color:var(--fp-a,#2866d8)}
 .fp-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-</style></head>
+</style>
+</head>
 <body>
 <div class="layout">
 <aside class="side"><span class="side-bevel" aria-hidden="true"></span><div class="brand"><div class="brandicon" aria-label="FrotaPro"><svg aria-hidden="true" viewBox="0 0 64 52"><path d="M4 34h34V11H4zM38 20h11l10 11v3H38z"/><path d="M13 42a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm36 0a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M10 18h17M10 25h22M4 47h55"/><path d="M44 7h12M50 2v10"/></svg></div><div class="brandcopy"><b><span>FROTA</span><i>PRO</i></b><small>GESTÃO INTELIGENTE DE FROTAS</small><em>CONTROLE • DESEMPENHO • RESULTADOS</em></div></div>
@@ -7804,7 +7727,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     }
   },true);
   // Detecta qualquer janela em tela cheia criada de outro jeito (estilo direto), e aplica o mesmo padrão
-  var SKIP={fpDesktopSplash:1,fpUpdateBanner:1,fpPres:1};
+  var SKIP={fpDesktopSplash:1,fpUpdateBanner:1};
   function markAuto(){
     [].slice.call(document.body.children).forEach(function(el){
       var cs=getComputedStyle(el);
@@ -8460,7 +8383,7 @@ function ml(k){var p=k.split('-');return MON[+p[1]-1]+'/'+p[0].slice(2)}
 function sh(k,n){var p=k.split('-'),d=new Date(+p[0],+p[1]-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function chg(a,b){return b?(a-b)/b*100:null}
-function chip(v){if(v===null)return'<span class="pn-chip">novo</span>';var t=Math.abs(v)>999?'>999':N1.format(Math.abs(v));return'<span class="pn-chip'+(v<0?' dn':'')+'">'+(v<0?'▼ ':'▲ ')+t+'% vs mês anterior</span>'}
+function chip(v,dif,mon){if(v===null)return'<span class="pn-chip">novo</span>';var big=Math.abs(v)>999; var t=big?'':N1.format(Math.abs(v)); if(big){ t=(dif>0?'+':'')+(mon?NF.format(dif):N0.format(dif)+' viagens'); }return'<span class="pn-chip'+(v<0?' dn':'')+'">'+(v<0?'▼ ':'▲ ')+t+(big?'':'%')+' vs mês anterior</span>'}
 function grp(arr,fn){var m={};arr.forEach(function(x){var k=fn(x)||'—';(m[k]=m[k]||[]).push(x)});return m}
 function D(){var T=db.viagens||[],inp=document.querySelector('#view input[type=month]'),sel=inp&&inp.value,has=function(k){return T.some(function(t){return mk(t)===k})};
 var all=T.map(mk).filter(Boolean).sort(),cur=sel&&has(sel)?sel:(all.length?all[all.length-1]:new Date().toISOString().slice(0,7));
@@ -8482,7 +8405,7 @@ var CC=['#4aa0ff','#ff7b8b','#34d399','#fbbf24','#a78bfa','#2dd4bf','#fb923c','#
 function K(cls,t,v,f,sub,d){return'<div class="pn-c pn-k '+cls+' pn-up" style="--d:'+d+'s"><small>'+t+'</small><b class="pn-n" data-v="'+v+'" data-f="'+f+'">0</b>'+sub+'</div>'}
 var SL=[
 {t:'Visão geral do período',f:function(d){var cc=d.cst?d.cst/Math.max(d.rec,1)*100:0;return'<div class="pn-g" style="grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr">'+
-K('pn-k1','Viagens faturadas',d.A.length,'i',chip(chg(d.A.length,d.pn))+'<span class="pn-sub">Viagens no período selecionado</span>',0)+K('pn-k2','Receita faturada',d.rec,'m',chip(chg(d.rec,d.prec))+'<span class="pn-sub">Valor total das viagens</span>',.1)+K('pn-k3','Despesas vinculadas',d.cst,'m',chip(chg(d.cst,d.pcst))+'<span class="pn-sub">'+d.nl+' lançamento(s)</span>',.2)+K('pn-k4','Resultado do período',d.res,'m','<span class="pn-chip'+(d.res<0?' dn':'')+'">Margem '+N1.format(d.mar)+'%</span><span class="pn-sub">Receita acima das despesas</span>',.3)+
+K('pn-k1','Viagens faturadas',d.A.length,'i',chip(chg(d.A.length,d.pn),(d.A.length)-(d.pn),false)+'<span class="pn-sub">Viagens no período selecionado</span>',0)+K('pn-k2','Receita faturada',d.rec,'m',chip(chg(d.rec,d.prec),(d.rec)-(d.prec),true)+'<span class="pn-sub">Valor total das viagens</span>',.1)+K('pn-k3','Despesas vinculadas',d.cst,'m',chip(chg(d.cst,d.pcst),(d.cst)-(d.pcst),true)+'<span class="pn-sub">'+d.nl+' lançamento(s)</span>',.2)+K('pn-k4','Resultado do período',d.res,'m','<span class="pn-chip'+(d.res<0?' dn':'')+'">Margem '+N1.format(d.mar)+'%</span><span class="pn-sub">Receita acima das despesas</span>',.3)+
 '<div class="pn-c pn-up" style="grid-column:span 2;--d:.4s"><h3>Análise financeira <em>distribuição dos valores</em></h3><div style="display:grid;grid-template-columns:1fr 1.2fr;gap:1.2em;flex:1;min-height:0">'+donut([{v:Math.max(d.cst,0),c:'#ff7b8b'},{v:Math.max(d.res,0),c:'#34d399'}],'<b>'+N1.format(d.mar)+'%</b><small>Margem</small>',.5)+'<div style="display:flex;flex-direction:column;justify-content:center"><div class="pn-row"><span class="pn-leg"><i style="background:#4aa0ff"></i>Receita</span><b>'+NF.format(d.rec)+'</b></div><div class="pn-row"><span class="pn-leg"><i style="background:#ff7b8b"></i>Despesas</span><b>'+NF.format(d.cst)+'</b></div><div class="pn-row"><span class="pn-leg"><i style="background:#34d399"></i>Resultado</span><b>'+NF.format(d.res)+'</b></div><div class="pn-row"><span class="pn-lbl">Receita média por viagem</span><b>'+NF.format(d.A.length?d.rec/d.A.length:0)+'</b></div></div></div></div>'+
 '<div class="pn-c pn-up" style="grid-column:span 2;--d:.5s"><h3>Consumo e custos <em>eficiência operacional</em></h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:.9em;flex:1;min-height:0"><div class="pn-c"><span class="pn-lbl">Média de consumo</span><span class="pn-big">'+(d.avg?N2.format(d.avg):'—')+'<small style="font-size:.4em;color:#9db6dc"> km/L</small></span></div><div class="pn-c"><span class="pn-lbl">Custo por KM</span><span class="pn-big">'+(d.km?NF.format(d.cst/d.km):'—')+'</span></div><div class="pn-c"><span class="pn-lbl">Quilometragem total</span><span class="pn-big">'+N0.format(d.km)+'<small style="font-size:.4em;color:#9db6dc"> km</small></span></div><div class="pn-c"><span class="pn-lbl">Custo médio por viagem</span><span class="pn-big">'+NF.format(d.A.length?d.cst/d.A.length:0)+'</span></div></div></div></div>'}},
 {t:'Evolução mensal',f:function(d){var mx=Math.max.apply(null,d.months.map(function(m){return Math.max(m.r,m.d)}).concat([1]));return'<div class="pn-g" style="grid-template-columns:2.2fr 1fr"><div class="pn-c pn-up"><h3>Receita × Despesas <em>últimos 6 meses</em><span class="pn-leg"><i style="background:#4aa0ff"></i>Receita <i style="background:#ff7b8b;margin-left:.8em"></i>Despesas</span></h3><div class="pn-cols">'+d.months.map(function(m,i){return'<div class="pn-col"><div class="pn-pair"><i class="pn-r" style="height:'+(m.r/mx*88).toFixed(1)+'%;--d:'+(i*.12)+'s">'+(m.r?'<u>'+N0.format(m.r/1000)+'k</u>':'')+'</i><i class="pn-d" style="height:'+(m.d/mx*88).toFixed(1)+'%;--d:'+(i*.12+.06)+'s">'+(m.d?'<u>'+N0.format(m.d/1000)+'k</u>':'')+'</i></div><small>'+ml(m.k)+'</small></div>'}).join('')+'</div></div><div class="pn-c pn-up" style="--d:.2s"><h3>Resultado por mês</h3>'+d.months.slice().reverse().map(function(m){var r=m.r-m.d;return'<div class="pn-row"><span><b>'+ml(m.k)+'</b><br><small class="pn-lbl">'+m.n+' viagem(ns)</small></span><b style="color:'+(r<0?'#ff8f9d':'#4ade80')+'">'+NF.format(r)+'</b></div>'}).join('')+'</div></div>'}},
@@ -8491,7 +8414,7 @@ K('pn-k1','Viagens faturadas',d.A.length,'i',chip(chg(d.A.length,d.pn))+'<span c
 {t:'Operação recente',f:function(d){var dm=d.dst.length?d.dst[0].v:1;return'<div class="pn-g" style="grid-template-columns:1.6fr 1fr"><div class="pn-c pn-up"><h3>Últimas viagens <em>faturadas em '+ml(d.cur)+'</em></h3>'+(d.last.slice(0,7).map(function(t){var r=(+t.receita||0)-cost(t);return'<div class="pn-row"><span style="min-width:0"><b>'+esc(t.placa)+'</b> · '+esc(t.motorista)+'<br><small class="pn-lbl">'+esc(t.origem)+' → '+esc(t.destino)+' · '+esc(t.cliente||'')+'</small></span><span style="text-align:right"><b>'+NF.format(+t.receita||0)+'</b><br><small style="color:'+(r<0?'#ff8f9d':'#4ade80')+'">resultado '+NF.format(r)+'</small></span></div>'}).join('')||'<div class="pn-lbl">Nenhuma viagem neste período.</div>')+'</div><div class="pn-c pn-up" style="--d:.2s"><h3>Destinos mais frequentes</h3>'+(d.dst.slice(0,6).map(function(x,i){return'<div style="display:grid;grid-template-columns:7em 1fr 3em;gap:.7em;align-items:center;padding:.5em 0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(x.n)+'</span><div class="pn-bar"><i style="width:'+(x.v/dm*100).toFixed(1)+'%;background:'+CC[i%8]+';--d:'+(i*.1)+'s"></i></div><b>'+x.v+'</b></div>'}).join('')||'<div class="pn-lbl">Sem dados.</div>')+'</div></div>'}},
 {t:'Frota e cadastros',f:function(d){function B(t,v,c,dl){return'<div class="pn-c pn-up" style="--d:'+dl+'s;justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,'+c+',rgba(255,255,255,.02))"><span class="pn-lbl">'+t+'</span><b class="pn-n" style="font-size:4em;font-weight:800" data-v="'+v+'" data-f="i">0</b></div>'}
 return'<div class="pn-g" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">'+B('Veículos',(db.veiculos||[]).length,'rgba(47,134,238,.35)',0)+B('Motoristas',(db.motoristas||[]).length,'rgba(52,211,153,.3)',.1)+B('Fornecedores',(db.fornecedores||[]).length,'rgba(251,191,36,.28)',.2)+B('Clientes',(db.clientes||[]).length,'rgba(167,139,250,.32)',.3)+B('Destinos cadastrados',(db.destinos||[]).length,'rgba(251,113,133,.3)',.4)+B('Categorias de despesas',(db.categorias||[]).length,'rgba(45,212,191,.3)',.5)+'</div>'}}];
-function ticker(d){var it=[];if(d.veh[0])it.push('🏆 Veículo destaque: <b>'+esc(d.veh[0].n)+'</b> com '+NF.format(d.veh[0].r));if(d.catL[0])it.push('⛽ Maior despesa: <b>'+esc(d.catL[0].n)+'</b> ('+N1.format(d.catL[0].v/(d.cst||1)*100)+'% dos gastos)');if(d.dst[0])it.push('📍 Destino mais frequente: <b>'+esc(d.dst[0].n)+'</b> ('+d.dst[0].v+' viagens)');if(d.drv[0])it.push('👤 Motorista com mais viagens: <b>'+esc(d.drv[0].n)+'</b>');it.push('💰 Receita média por viagem: <b>'+NF.format(d.A.length?d.rec/d.A.length:0)+'</b>');if(d.km)it.push('🛣️ Quilometragem do período: <b>'+N0.format(d.km)+' km</b>');it.push('📅 Competência: <b>'+ml(d.cur)+'</b> · '+d.A.length+' viagem(ns) e '+d.nl+' despesas');return it.map(function(x){return'<span>'+x+'</span>'}).join('')}
+function ticker(d){var it=[];if(d.veh[0])it.push('<span class="fp-ico"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></span>'+' Veículo destaque: <b>'+esc(d.veh[0].n)+'</b> com '+NF.format(d.veh[0].r));if(d.catL[0])it.push('<span class="fp-ico"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M4 21h11"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h5"/></svg></span>'+' Maior despesa: <b>'+esc(d.catL[0].n)+'</b> ('+N1.format(d.catL[0].v/(d.cst||1)*100)+'% dos gastos)');if(d.dst[0])it.push('📍 Destino mais frequente: <b>'+esc(d.dst[0].n)+'</b> ('+d.dst[0].v+' viagens)');if(d.drv[0])it.push('👤 Motorista com mais viagens: <b>'+esc(d.drv[0].n)+'</b>');it.push('💰 Receita média por viagem: <b>'+NF.format(d.A.length?d.rec/d.A.length:0)+'</b>');if(d.km)it.push('🛣️ Quilometragem do período: <b>'+N0.format(d.km)+' km</b>');it.push('📅 Competência: <b>'+ml(d.cur)+'</b> · '+d.A.length+' viagem(ns) e '+d.nl+' despesas');return it.map(function(x){return'<span>'+x+'</span>'}).join('')}
 var on=false,i=0,tm2=null,ck=null,paused=false,root,d0;
 function countUp(){root.querySelectorAll('.pn-n').forEach(function(el){var v=+el.dataset.v,f=el.dataset.f,t0=performance.now();function st(t){var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3),x=v*e;el.textContent=f==='m'?NF.format(x):f==='p'?N1.format(x)+'%':N0.format(x);if(p<1&&on)requestAnimationFrame(st)}requestAnimationFrame(st)})}
 function show(n){i=(n+SL.length)%SL.length;d0=D();var s=SL[i];root.querySelector('.pn-title h1').textContent=s.t;root.querySelector('.pn-title span').textContent='Competência '+ml(d0.cur);
@@ -8511,139 +8434,7 @@ var v=document.getElementById('view');if(v)new MutationObserver(inject).observe(
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script id="fp-v3100-apresentacao-js">
-(function(){
-  'use strict';
-  var SLIDE_MS=15000, TICK=100;
-  var slides=[], cur=0, elapsed=0, paused=false, ov=null, timer=null;
-
-  function isDash(){ var h=document.querySelector('.head h1'); return !!(h && /Painel/i.test(h.textContent||'')); }
-  function visible(n){ var r=n.getBoundingClientRect(); return r.width>50 && r.height>50; }
-  var BLOCK='.fp-kpi, .fp-panel, article, .card';
-  function collect(){
-    var view=document.getElementById('view'); if(!view) return [];
-    var found=[].slice.call(view.querySelectorAll(BLOCK)).filter(function(n){
-      if(!visible(n)) return false;
-      if(n.closest('.fp-greet,.fp-hero,.modalback,.cp-overlay,.fp-info-back,.fp-search-back,.fp-island')) return false;
-      if(n.parentElement && n.parentElement.closest(BLOCK)) return false;
-      return true;
-    });
-    if(!found.length){
-      found=[].slice.call(view.children).filter(visible);
-    }
-    return found;
-  }
-  function titleOf(n){
-    var t=n.querySelector('h3,.fp-kpi-top span,.fp-kpi span,span');
-    return (t && t.textContent ? t.textContent.trim() : 'Bloco').slice(0,60);
-  }
-  function show(i){
-    if(!slides.length) return;
-    cur=(i+slides.length)%slides.length; elapsed=0;
-    var stage=document.getElementById('fpPresStage');
-    stage.innerHTML='';
-    stage.appendChild(slides[cur].cloneNode(true));
-    document.getElementById('fpPresName').textContent=titleOf(slides[cur]);
-    document.getElementById('fpPresCount').textContent=(cur+1)+' de '+slides.length;
-    document.getElementById('fpPresBar').style.width='0%';
-    stage.scrollTop=0;
-  }
-  function next(){ show(cur+1); }
-  function prev(){ show(cur-1); }
-  function togglePause(){
-    paused=!paused;
-    var b=document.querySelector('#fpPres [data-p="pause"]'); if(b) b.textContent = paused ? '▶' : '❚❚';
-  }
-  function start(){
-    slides=collect();
-    if(!slides.length){
-      if(typeof notify==='function') notify('Nenhum bloco encontrado para apresentar nesta tela.');
-      return;
-    }
-    ov=document.createElement('div'); ov.id='fpPres'; ov.className='fp-pres';
-    ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Modo apresentação');
-    ov.innerHTML='<div class="fp-pres-top"><div class="fp-pres-title"><span class="fp-pres-tag">Painel</span><b id="fpPresName"></b><span id="fpPresCount"></span></div>'+
-      '<div class="fp-pres-ctrl"><button type="button" data-p="prev" aria-label="Anterior">‹</button><button type="button" data-p="pause" aria-label="Pausar">❚❚</button><button type="button" data-p="next" aria-label="Próximo">›</button><button type="button" class="exit" data-p="exit">Sair</button></div></div>'+
-      '<div class="fp-pres-bar"><i id="fpPresBar"></i></div><div class="fp-pres-stage" id="fpPresStage"></div>';
-    document.body.appendChild(ov);
-    paused=false;
-    show(0);
-    try{ if(document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen(); }catch(e){}
-    timer=setInterval(function(){
-      if(!ov || paused) return;
-      elapsed+=TICK;
-      var bar=document.getElementById('fpPresBar');
-      if(bar) bar.style.width=Math.min(100,elapsed/SLIDE_MS*100)+'%';
-      if(elapsed>=SLIDE_MS) next();
-    },TICK);
-  }
-  function stop(){
-    if(ov){ ov.remove(); ov=null; }
-    if(timer){ clearInterval(timer); timer=null; }
-    if(document.fullscreenElement && document.exitFullscreen){ try{ document.exitFullscreen(); }catch(e){} }
-  }
-
-  document.addEventListener('click',function(e){
-    var t=e.target;
-    if(t.closest && t.closest('#fpPresBtn')){ start(); return; }
-    if(!ov) return;
-    var b=t.closest && t.closest('[data-p]'); if(!b) return;
-    var a=b.getAttribute('data-p');
-    if(a==='next') next(); else if(a==='prev') prev(); else if(a==='pause') togglePause(); else if(a==='exit') stop();
-  });
-  document.addEventListener('keydown',function(e){
-    if(!ov) return;
-    if(e.key==='Escape') stop();
-    else if(e.key==='ArrowRight') next();
-    else if(e.key==='ArrowLeft') prev();
-    else if(e.key===' '){ e.preventDefault(); togglePause(); }
-  });
-
-  function ensureButton(){
-    if(!isDash()) return;
-    if(document.getElementById('fpPresBtn')) return;
-    var head=document.querySelector('#view .head'); if(!head) return;
-    var b=document.createElement('button');
-    b.type='button'; b.id='fpPresBtn'; b.className='fp-pres-open';
-    b.innerHTML='<i></i>Apresentar painel';
-    b.setAttribute('title','Modo apresentação: passa os blocos sozinho');
-    head.appendChild(b);
-  }
-  function refresh(){ try{ ensureButton(); }catch(e){} }
-  refresh();
-  try{ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true}); }catch(e){}
-  setInterval(refresh,1500);
-})();
-</script><script id="fp-v3103-icones-js">
-(function(){
-  'use strict';
-  var ICONS={
-    '⛽':'<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M4 21h11"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h5"/></svg>',
-    '🏆':'<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>',
-    '🚚':'<svg viewBox="0 0 24 24"><path d="M2 6h12v10H2z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
-    '📍':'<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
-  };
-  var RE=/[⛽🏆🚚📍]/g;
-  function swap(root){
-    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
-    var targets=[]; var n;
-    while((n=walker.nextNode())){ if(RE.test(n.nodeValue||'')){ targets.push(n); } RE.lastIndex=0; }
-    targets.forEach(function(t){
-      if(!t.parentNode || (t.parentNode.closest && t.parentNode.closest('.fp-ico'))) return;
-      var parts=t.nodeValue.split(/([⛽🏆🚚📍])/);
-      var frag=document.createDocumentFragment();
-      parts.forEach(function(part){
-        if(ICONS[part]){ var sp=document.createElement('span'); sp.className='fp-ico'; sp.setAttribute('aria-hidden','true'); sp.innerHTML=ICONS[part]; frag.appendChild(sp); }
-        else if(part){ frag.appendChild(document.createTextNode(part)); }
-      });
-      t.parentNode.replaceChild(frag,t);
-    });
-  }
-  function refresh(){ var v=document.getElementById('view'); if(v) try{ swap(v); }catch(e){} }
-  refresh();
-  setInterval(refresh,2000);
-})();
-</script></body>
+</body>
 </html>
 
 <!-- FrotaPro mobile navigation rebuild: drawer, full-width content, touch-first controls -->
