@@ -5061,6 +5061,31 @@ html:not([data-mode="dark"]) .fp-dash-fill{background:linear-gradient(90deg,#2e7
   html[data-mode="dark"] .fp-dash-modal .fp-dash-dialog .fp-dash-kpi{background:#132238!important;border-color:#1d2d44!important}
 }
 </style>
+<style id="fp-v4114-janela-e-relatorios">
+/* ===== Central de análise: cabeçalho e abas fixos, só o conteúdo rola ===== */
+/* (o recurso de janela arrastável fazia a janela inteira rolar com o cabeçalho transparente por cima dos dados) */
+.fp-win.fp-dash-dialog{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.fp-win.fp-dash-dialog>.fp-dash-head{position:relative!important;top:auto!important;flex:none!important;z-index:2}
+.fp-win.fp-dash-dialog>.fp-dash-tabs{flex:none!important;overflow:visible!important;position:relative;z-index:2}
+.fp-win.fp-dash-dialog>.fp-dash-body{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain}
+@media(max-width:760px){.fp-win.fp-dash-dialog>.fp-dash-tabs{overflow-x:auto!important;overflow-y:hidden!important}}
+@media screen{
+  html[data-mode="dark"] .fp-win.fp-dash-dialog>.fp-dash-head,
+  html[data-mode="dark"] .fp-win.fp-dash-dialog>.fp-dash-tabs{background-color:#0f1d31!important}
+
+  /* ===== Relatórios (prévia na tela, modo escuro): cabeçalhos das tabelas escuros ===== */
+  html[data-mode="dark"] #generalPrint .manager-report th,
+  html[data-mode="dark"] #generalPrint .fleet-manager-report th,
+  html[data-mode="dark"] #generalPrint .manager-report thead th,
+  html[data-mode="dark"] #generalPrint .fleet-manager-report thead th,
+  html[data-mode="dark"] #generalPrint .tablewrap th,
+  html[data-mode="dark"] #generalPrint .tablewrap th:first-child,
+  html[data-mode="dark"] #generalPrint .tablewrap thead th:first-child,
+  html[data-mode="dark"] #generalPrint table thead th{background:#132238!important;background-image:none!important;color:#b6c7dc!important;border-color:#1d2d44!important}
+  html[data-mode="dark"] #generalPrint thead,
+  html[data-mode="dark"] #generalPrint thead tr{background:#132238!important;background-image:none!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5078,7 +5103,7 @@ html:not([data-mode="dark"]) .fp-dash-fill{background:linear-gradient(90deg,#2e7
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.13</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.14</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6184,7 +6209,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.13 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.14 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6214,7 +6239,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.13';
+  const APP_VERSION = '4.1.14';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
