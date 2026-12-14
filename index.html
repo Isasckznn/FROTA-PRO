@@ -5350,6 +5350,47 @@ html[data-mode="dark"] .cp-module .cp-seg button,html[data-mode="dark"] .cp-modu
 html[data-mode="dark"] .cp-module button:not(.primary):hover{background:#1a3157!important;color:#ffffff!important;border-color:color-mix(in srgb,var(--fp-a,#4c9aff) 45%,transparent)!important}
 }
 </style>
+<style id="fp-apresentacao-camada">
+/* Apresentação do Custo por veículo: camada própria sobre o sistema, sem esconder barra lateral nem topo */
+#cp-presentation{position:fixed!important;inset:0!important;z-index:20000!important;overflow:auto!important;background:#f4f6fa!important;color:#17243a!important}
+body.cp-presenting{overflow:auto!important}
+</style>
+<style id="fp-barra-lateral-premium">
+@media screen{
+/* ===== Barra lateral: acabamento refinado ===== */
+.side{background:radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--fp-a,#4c9aff) 16%,transparent),transparent 55%),linear-gradient(180deg,#0f2440 0%,#0a1a2f 100%)!important;border-right:1px solid rgba(255,255,255,.06)!important;transition:width .32s cubic-bezier(.22,1,.36,1)}
+.side .navlabel{font-size:10px!important;letter-spacing:2.2px!important;color:rgba(170,192,220,.55)!important;font-weight:700!important}
+.side .nav button{border-radius:12px!important;transition:background-color .2s ease,color .2s ease!important}
+.side .nav button:hover{background:rgba(255,255,255,.045)!important}
+
+/* ===== Status no rodapé (indicador discreto, sem animação em loop) ===== */
+.side .fp-version-card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;padding:11px 13px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+.side .fp-version-card .fp-ver-dot,.side .fp-version-card [class*="dot"]{box-shadow:0 0 0 3px rgba(16,185,129,.18)!important;animation:none!important}
+.side .fp-version-card .fp-ver-meta{font-family:ui-monospace,Consolas,monospace;font-size:10.5px!important;letter-spacing:.2px;color:#93a7c4!important}
+
+/* ===== Modo recolhido: só ícones, nome ao passar o mouse ===== */
+html.fp-side-collapsed .side{width:78px!important;padding-left:11px!important;padding-right:11px!important}
+html.fp-side-collapsed .main{margin-left:78px!important;width:calc(100% - 78px)!important}
+html.fp-side-collapsed .side .brand>div:last-child,
+html.fp-side-collapsed .side .navlabel,
+html.fp-side-collapsed .side .nav button{font-size:0!important;color:transparent!important;letter-spacing:0!important}
+html.fp-side-collapsed .side .nav button .ico{font-size:initial!important;color:#dbe8f8!important}
+html.fp-side-collapsed .side .nav button .fp-sub,html.fp-side-collapsed .side .nav button .fp-nav-badge{display:none!important}
+html.fp-side-collapsed .side .nav button{justify-content:center!important;grid-template-columns:34px!important}
+html.fp-side-collapsed .side .nav button .ico{grid-column:1!important}
+html.fp-side-collapsed .side .navlabel{height:10px;padding:0!important;margin:14px 0 8px!important;overflow:hidden}
+html.fp-side-collapsed .side .navlabel::after{display:none}
+html.fp-side-collapsed .side .fp-version-card{padding:10px 0!important;text-align:center}
+html.fp-side-collapsed .side .fp-version-card :is(b,span,small,div){display:none!important}
+html.fp-side-collapsed .side .fp-version-card .fp-ver-dot,html.fp-side-collapsed .side .fp-version-card [class*="dot"]{display:inline-block!important}
+html.fp-side-collapsed .side .nav button:hover::after{display:block!important;content:attr(data-tip);position:fixed;left:86px;transform:translateY(-50%);background:#0c1b30;color:#eaf2ff;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 12px 28px -10px rgba(0,0,0,.7);pointer-events:none;z-index:9000}
+#fpSideToggle{position:absolute;top:18px;right:-14px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:#0f2440;color:#cfe0f4;display:grid;place-items:center;cursor:pointer;z-index:5;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);transition:transform .25s ease,background .2s ease}
+#fpSideToggle:hover{background:#17345c}
+#fpSideToggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html.fp-side-collapsed #fpSideToggle{transform:rotate(180deg)}
+.side{position:fixed}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5367,7 +5408,7 @@ html[data-mode="dark"] .cp-module button:not(.primary):hover{background:#1a3157!
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.28</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.30</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6320,7 +6361,7 @@ function cpPresentRelayout(){const p=cpPresentation;if(!p)return;const anchor=p.
 let cpPresentResizeTimer;
 function cpPresentResize(){if(!cpPresentation)return;clearTimeout(cpPresentResizeTimer);cpPresentResizeTimer=setTimeout(()=>cpPresentRelayout(),100)}
 function cpPresentBackdrop(event){if(event.target!==event.currentTarget)return;event.stopPropagation();cpPresentCloseDetail()}
-function cpPresentStart(){if(cpPresentation)return;const sources=cpPresentSources(),data=cpPresentSlides(sources);if(!data.slides.length)return;cpPresentation={...data,sources,index:Math.max(0,data.slides.findIndex(x=>x.topic===cpTopic)),detail:null,scrollX:window.scrollX||0,scrollY:window.scrollY||0,gridScroll:document.querySelector('.cp-active-panel .cp-grid')?.scrollTop||0,gridLeft:document.querySelector('.cp-active-panel .cp-grid')?.scrollLeft||0,origin:{topic:cpTopic,cost:cpCostView,totals:cpTotalsViewTab,month:cpMonth,plate:cpPlate,detail:cpDetailPlate},full:false};document.body.classList.add('cp-presenting');render();const el=document.querySelector('#cp-presentation');el?.focus();cpPresentRelayout();try{const request=el?.requestFullscreen?.();if(request?.catch)request.catch(()=>{/* Viewport fallback already active. */})}catch(e){/* Viewport fallback already active. */}}
+function cpPresentStart(){if(cpPresentation)return;const sources=cpPresentSources(),data=cpPresentSlides(sources);if(!data.slides.length)return;cpPresentation={...data,sources,index:Math.max(0,data.slides.findIndex(x=>x.topic===cpTopic)),detail:null,scrollX:window.scrollX||0,scrollY:window.scrollY||0,gridScroll:document.querySelector('.cp-active-panel .cp-grid')?.scrollTop||0,gridLeft:document.querySelector('.cp-active-panel .cp-grid')?.scrollLeft||0,origin:{topic:cpTopic,cost:cpCostView,totals:cpTotalsViewTab,month:cpMonth,plate:cpPlate,detail:cpDetailPlate},full:false};render();const el=document.querySelector('#cp-presentation');el?.focus();cpPresentRelayout();try{const request=el?.requestFullscreen?.();if(request?.catch)request.catch(()=>{/* Viewport fallback already active. */})}catch(e){/* Viewport fallback already active. */}}
 function cpPresentPaint(){const el=document.querySelector('#cp-presentation');if(el){el.innerHTML=cpPresentInner();cpPresentFill();cpPresentEnableResize()}}
 function cpPresentMove(delta){if(!cpPresentation||cpPresentation.detail!==null)return;cpPresentation.index=Math.max(0,Math.min(cpPresentation.slides.length-1,cpPresentation.index+delta));cpPresentPaint()}
 function cpPresentTopic(topic){if(!cpPresentation)return;const i=cpPresentation.slides.findIndex(s=>s.topic===topic);if(i>=0){cpPresentation.index=i;cpPresentation.detail=null;cpPresentPaint()}}
@@ -6473,7 +6514,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.28 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.30 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6503,7 +6544,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.28';
+  const APP_VERSION = '4.1.30';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -8991,6 +9032,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   window.addEventListener('focus',restaurar);
   setInterval(restaurar,700);
   restaurar();
+})();
+</script>
+<script id="fp-barra-recolher">
+(function(){
+  'use strict';
+  var KEY='fp_side_collapsed';
+  function aplicar(v){ document.documentElement.classList.toggle('fp-side-collapsed',!!v); }
+  function lerEstado(){ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
+  function garantirBotao(){
+    var side=document.querySelector('aside.side'); if(!side || document.getElementById('fpSideToggle')) return;
+    var b=document.createElement('button');
+    b.type='button'; b.id='fpSideToggle'; b.setAttribute('aria-label','Recolher ou expandir a barra lateral');
+    b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
+    side.appendChild(b);
+  }
+  function marcarDicas(){
+    document.querySelectorAll('aside.side .nav button').forEach(function(btn){
+      if(btn.getAttribute('data-tip')) return;
+      var clone=btn.cloneNode(true);
+      [].slice.call(clone.querySelectorAll('.ico,.fp-sub,.fp-nav-badge')).forEach(function(n){ n.remove(); });
+      var t=(clone.textContent||'').trim().replace(/\s+/g,' ');
+      if(t) btn.setAttribute('data-tip',t);
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('#fpSideToggle'); if(!b) return;
+    var novo=!document.documentElement.classList.contains('fp-side-collapsed');
+    aplicar(novo);
+    try{ localStorage.setItem(KEY,novo?'1':'0'); }catch(err){}
+  });
+  aplicar(lerEstado());
+  function refresh(){ try{ garantirBotao(); marcarDicas(); }catch(e){} }
+  refresh();
+  setInterval(refresh,1500);
 })();
 </script>
 </body>

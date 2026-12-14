@@ -1,7 +1,12 @@
 {
-  "version": "4.1.28",
+  "version": "4.1.30",
   "releaseDate": "2026-12-02",
   "notes": [
+    "Barra lateral com acabamento refinado",
+    "Status de atualização no rodapé da barra, discreto",
+    "Modo recolhido: só ícones, com o nome ao passar o mouse; a escolha fica salva",
+    "Modo apresentação do Custo por veículo não esconde mais a barra lateral nem o topo",
+    "Ao sair da apresentação, o sistema volta ao normal",
     "Ao sair do modo apresentação, a barra lateral e o topo voltam ao normal (sem travar o sistema)",
     "Custo por veículo no modo escuro com estilo próprio: tabelas, botões e títulos sem fundos claros",
     "Modo escuro: campos de Lançamento e Edição de viagens e cadastros com estilo próprio, sem fundo branco",
