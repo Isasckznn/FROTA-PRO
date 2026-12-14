@@ -5292,6 +5292,42 @@ html[data-mode="dark"] [class*="present"] button{background-color:#ffffff!import
 html[data-mode="dark"] [class*="present"] :is([class*="head"],[class*="top"]){background-color:revert!important;color:revert!important}
 }
 </style>
+<style id="fp-noturno-estilo-proprio">
+@media screen{
+/* Modo escuro com estilo próprio: nada de camadas claras por cima das células */
+html[data-mode="dark"] table *::before,
+html[data-mode="dark"] table *::after,
+html[data-mode="dark"] table tr::before,
+html[data-mode="dark"] table tr::after{background:transparent!important;background-image:none!important;content:none!important}
+html[data-mode="dark"] body table td,
+html[data-mode="dark"] body table th,
+html[data-mode="dark"] body table tbody tr td:first-child,
+html[data-mode="dark"] body table tbody tr:nth-child(even) td:first-child,
+html[data-mode="dark"] body table tbody tr:nth-child(odd) td:first-child{background-color:#0f1d31!important;background-image:none!important;color:#e4edfa!important}
+html[data-mode="dark"] body table tbody tr:nth-child(even) td{background-color:#122239!important}
+}
+</style>
+<style id="fp-noturno-campos-formulario">
+@media screen{
+/* Campos de formulário no modo escuro (lançamento e edição de viagens e cadastros): estilo próprio do modo */
+html[data-mode="dark"] #modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-mode="dark"] #modal select,
+html[data-mode="dark"] #modal textarea,
+html[data-mode="dark"] #tripForm input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-mode="dark"] #tripForm select,
+html[data-mode="dark"] #tripForm textarea,
+html[data-mode="dark"] #tripForm .field input,
+html[data-mode="dark"] #tripForm .field select,
+html[data-mode="dark"] #tripForm .field textarea,
+html[data-mode="dark"] #simpleForm input,
+html[data-mode="dark"] #simpleForm select,
+html[data-mode="dark"] #categoryEditForm input{background-color:#0b1626!important;background-image:none!important;color:#eaf2ff!important;border:1px solid #2a4168!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)!important}
+html[data-mode="dark"] #modal input::placeholder,html[data-mode="dark"] #tripForm input::placeholder{color:#6f84a6!important}
+html[data-mode="dark"] #modal input:focus,html[data-mode="dark"] #modal select:focus,html[data-mode="dark"] #tripForm input:focus,html[data-mode="dark"] #tripForm select:focus{border-color:var(--fp-a,#4c9aff)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--fp-a,#4c9aff) 18%,transparent)!important}
+html[data-mode="dark"] #modal input[type="date"],html[data-mode="dark"] #modal input[type="month"],html[data-mode="dark"] #tripForm input[type="date"]{color-scheme:dark}
+html[data-mode="dark"] #modal input[type="date"]::-webkit-calendar-picker-indicator,html[data-mode="dark"] #tripForm input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.85)}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5309,7 +5345,7 @@ html[data-mode="dark"] [class*="present"] :is([class*="head"],[class*="top"]){ba
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.24</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.26</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6415,7 +6451,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.24 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.26 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6445,7 +6481,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.24';
+  const APP_VERSION = '4.1.26';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
