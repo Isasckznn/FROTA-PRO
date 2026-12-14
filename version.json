@@ -1,7 +1,8 @@
 {
-  "version": "4.1.27",
+  "version": "4.1.28",
   "releaseDate": "2026-12-02",
   "notes": [
+    "Ao sair do modo apresentação, a barra lateral e o topo voltam ao normal (sem travar o sistema)",
     "Custo por veículo no modo escuro com estilo próprio: tabelas, botões e títulos sem fundos claros",
     "Modo escuro: campos de Lançamento e Edição de viagens e cadastros com estilo próprio, sem fundo branco",
     "Modo escuro: células de tabela sem camadas claras por cima (primeira coluna de veículos)",
