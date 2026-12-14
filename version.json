@@ -1,7 +1,9 @@
 {
-  "version": "4.1.22",
+  "version": "4.1.23",
   "releaseDate": "2026-12-02",
   "notes": [
+    "Corrigido o piscar entre claro e escuro causado pela verificação de legibilidade",
+    "Legibilidade: textos corrigidos sem reescrever o estilo a cada passagem",
     "Legibilidade geral: todo texto é verificado contra o fundo e corrigido quando fica ilegível (claro e escuro)",
     "Impressão sai com as cores originais do documento",
     "Modo noturno: primeira coluna das tabelas de custos sem linhas claras",
