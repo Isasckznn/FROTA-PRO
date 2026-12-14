@@ -5209,6 +5209,30 @@ html[data-mode="dark"] [class*="btn"]:not(.primary):hover{
 html[data-mode="dark"] button:not(.primary):active{background-color:#0f1f38!important}
 }
 </style>
+<style id="fp-noturno-definitivo">
+@media screen{
+/* Todas as células de tabela no noturno: escuras e com texto legível (inclusive a primeira coluna fixa) */
+html[data-mode="dark"] table td,
+html[data-mode="dark"] table th,
+html[data-mode="dark"] .tablewrap td:first-child,
+html[data-mode="dark"] .tablewrap th:first-child,
+html[data-mode="dark"] .cp-grid td:first-child,
+html[data-mode="dark"] .cp-grid th:first-child,
+html[data-mode="dark"] td:first-child,
+html[data-mode="dark"] th:first-child{background-color:#0f1d31!important;color:#e4edfa!important}
+html[data-mode="dark"] table tbody tr:nth-child(even) td,
+html[data-mode="dark"] table tbody tr:nth-child(even) td:first-child{background-color:#122239!important}
+html[data-mode="dark"] table thead th,
+html[data-mode="dark"] table thead th:first-child{background-color:#16294a!important;color:#c3d4ee!important}
+/* Qualquer fundo branco definido direto no código vira escuro no noturno */
+html[data-mode="dark"] [style*="background:#fff"],
+html[data-mode="dark"] [style*="background: #fff"],
+html[data-mode="dark"] [style*="background-color:#fff"],
+html[data-mode="dark"] [style*="background-color: #fff"],
+html[data-mode="dark"] [style*="background:white"],
+html[data-mode="dark"] [style*="background-color:white"]{background-color:#0f1d31!important;background-image:none!important;color:#e4edfa!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5226,7 +5250,7 @@ html[data-mode="dark"] button:not(.primary):active{background-color:#0f1f38!impo
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.18</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.19</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6332,7 +6356,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.18 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.19 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6362,7 +6386,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.18';
+  const APP_VERSION = '4.1.19';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
