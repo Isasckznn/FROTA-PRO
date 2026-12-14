@@ -2,6 +2,10 @@
 
 <html lang="pt-BR">
 <head>
+<script id="fp-modo-inicial">
+(function(){try{var L=JSON.parse(localStorage.getItem('fp_look')||'{}');var m=L.mode;var d=(m==='escuro')||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.setAttribute('data-mode','dark');}}catch(e){}})();
+</script>
+
 <script id="fp-guarda-observadores">
 (function(){
   var NativeMO=window.MutationObserver; if(!NativeMO) return;
@@ -5199,7 +5203,7 @@ html[data-mode="dark"] ::selection{background:color-mix(in srgb,var(--fp-a,#4c9a
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.15</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.16</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6305,7 +6309,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.15 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.16 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6335,7 +6339,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.15';
+  const APP_VERSION = '4.1.16';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -8605,7 +8609,7 @@ m=s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[ ,\/]+/).filt
 function lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
 function bgL(cs){var im=cs.backgroundImage;if(im&&im.indexOf('gradient')>-1){var cols=(im.match(/(rgba?\([^)]+\)|color\(srgb[^)]+\))/g)||[]).map(rgb).filter(function(x){return x&&x.a>.5});if(cols.length)return cols.reduce(function(a,x){return a+lum(x)},0)/cols.length}
 var c=rgb(cs.backgroundColor);if(c&&c.a>.3)return lum(c);return null}
-function scan(){tm=null;if(R.getAttribute('data-mode')!=='dark')return;
+function scan(){ return;tm=null;if(R.getAttribute('data-mode')!=='dark')return;
 document.querySelectorAll('#view,.modalback').forEach(function(root){
 root.querySelectorAll('[data-dk-bg],[data-dk-fg]').forEach(function(e){e.removeAttribute('data-dk-bg');e.removeAttribute('data-dk-fg')});
 var els=root.querySelectorAll('*'),eff=new Map(),lvl=new Map(),col=new Map(),marks=[];

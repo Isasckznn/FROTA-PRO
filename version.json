@@ -1,7 +1,9 @@
 {
-  "version": "4.1.15",
+  "version": "4.1.16",
   "releaseDate": "2026-12-02",
   "notes": [
+    "Sem atraso ao trocar de aba: o modo escuro é aplicado antes da tela aparecer",
+    "Removido o efeito de tela branca que aparecia por instantes ao trocar de aba",
     "Tema noturno redesenhado: profundidade, cartões em vidro e brilho discreto na cor do tema",
     "Tabelas, campos, botões, avisos e janelas no novo visual noturno, sem alterar cálculos",
     "Service worker restaurado com cache da versão 4.1.15",
