@@ -5233,6 +5233,37 @@ html[data-mode="dark"] [style*="background:white"],
 html[data-mode="dark"] [style*="background-color:white"]{background-color:#0f1d31!important;background-image:none!important;color:#e4edfa!important}
 }
 </style>
+<style id="fp-noturno-tabelas-apresentacao">
+@media screen{
+/* 1) Tabelas no noturno: sem degradê claro, nem fundo de linha, nem célula azul clara */
+html[data-mode="dark"] table,
+html[data-mode="dark"] table tr,
+html[data-mode="dark"] table tbody,
+html[data-mode="dark"] table tfoot,
+html[data-mode="dark"] table td,
+html[data-mode="dark"] table td[style],
+html[data-mode="dark"] table td:first-child{background-image:none!important}
+html[data-mode="dark"] table tr{background-color:transparent!important}
+html[data-mode="dark"] table td,html[data-mode="dark"] table td:first-child,html[data-mode="dark"] table td[style]{background-color:#0f1d31!important;color:#e4edfa!important}
+html[data-mode="dark"] table tfoot td,html[data-mode="dark"] table tr.total td,html[data-mode="dark"] table tr:last-child td{background-color:#16294a!important;color:#f3f7ff!important;font-weight:700}
+html[data-mode="dark"] table tbody tr:nth-child(even) td{background-color:#122239!important}
+
+/* 2) Modo de apresentação: segue o tema claro, mesmo com o noturno ligado */
+html[data-mode="dark"] [class*="presentation"]:not([class*="head"]):not([class*="top"]),
+html[data-mode="dark"] [class*="presentation"]:not([class*="head"]):not([class*="top"]) :is(div,section,article,main,aside,span,p,li){background-color:#f4f6fa!important;background-image:none!important;color:#17243a!important;border-color:#dfe6f0!important;box-shadow:none!important}
+html[data-mode="dark"] [class*="presentation"] :is(table,tbody,tr,td){background-color:#ffffff!important;background-image:none!important;color:#17243a!important;border-color:#dfe6f0!important}
+html[data-mode="dark"] [class*="presentation"] :is(th,thead th){background-color:#eef2f8!important;color:#49647e!important}
+html[data-mode="dark"] [class*="presentation"] :is(h1,h2,h3,h4,b,strong){color:#10233f!important}
+html[data-mode="dark"] [class*="presentation"] :is(small,p,label){color:#4a5f7a!important}
+html[data-mode="dark"] [class*="presentation"] button{background-color:#ffffff!important;color:#17243a!important;border:1px solid #cfd9e6!important}
+
+/* 3) Troca de aba sem atraso: o conteúdo aparece direto, sem animação de entrada */
+html[data-mode="dark"] #view>*,
+html[data-mode="dark"] .card,
+html[data-mode="dark"] .fp-kpi,
+html[data-mode="dark"] .stat-card{animation:none!important;opacity:1!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5250,7 +5281,7 @@ html[data-mode="dark"] [style*="background-color:white"]{background-color:#0f1d3
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.19</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.20</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6356,7 +6387,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.19 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.20 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6386,7 +6417,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.19';
+  const APP_VERSION = '4.1.20';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 

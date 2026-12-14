@@ -1,7 +1,10 @@
 {
-  "version": "4.1.19",
+  "version": "4.1.20",
   "releaseDate": "2026-12-02",
   "notes": [
+    "Modo noturno: linhas de tabela sem degradê claro, inclusive na primeira coluna e no total",
+    "Modo de apresentação continua no tema claro, mesmo com o noturno ligado",
+    "Troca de abas sem atraso: o conteúdo aparece direto",
     "Modo noturno: células de tabela (incluindo a primeira coluna de veículos e placas) sempre escuras e legíveis",
     "Modo noturno: fundos brancos definidos no código viram escuros",
     "Modo noturno: superfícies em degradê também escurecem, sem blocos brancos com texto apagado",
