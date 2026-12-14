@@ -5086,6 +5086,102 @@ html:not([data-mode="dark"]) .fp-dash-fill{background:linear-gradient(90deg,#2e7
   html[data-mode="dark"] #generalPrint thead tr{background:#132238!important;background-image:none!important}
 }
 </style>
+<style id="fp-tema-noturno-v4115">
+@media screen{
+/* ===== Tema noturno FrotaPro: profundidade, vidro e brilho controlado ===== */
+html[data-mode="dark"]{
+  --nt-bg0:#050b16; --nt-bg1:#0a1526; --nt-surf:#0d1a2e; --nt-surf2:#11223b; --nt-surf3:#16294a;
+  --nt-line:rgba(140,172,230,.13); --nt-line2:rgba(140,172,230,.22);
+  --nt-text:#e8effb; --nt-muted:#94a8c7; --nt-soft:#6f84a6;
+  --nt-glow:0 0 0 1px var(--fp-a,#4c9aff),0 0 24px -6px color-mix(in srgb,var(--fp-a,#4c9aff) 55%,transparent);
+  color-scheme:dark;
+}
+html[data-mode="dark"] body{
+  color:var(--nt-text)!important;
+  background-color:var(--nt-bg0)!important;
+  background-image:
+    radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--fp-a,#4c9aff) 16%,transparent),transparent 62%),
+    radial-gradient(760px 480px at -6% 108%,rgba(45,212,191,.09),transparent 60%),
+    linear-gradient(180deg,var(--nt-bg1),var(--nt-bg0) 70%)!important;
+  background-attachment:fixed!important;
+}
+/* Topo em vidro */
+html[data-mode="dark"] .top{
+  background:linear-gradient(180deg,rgba(14,27,48,.92),rgba(10,20,36,.86))!important;
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--nt-line)!important;
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.8)!important;
+}
+/* Cartões e painéis em vidro escuro (os indicadores coloridos mantêm a identidade) */
+html[data-mode="dark"] .card,
+html[data-mode="dark"] .fp-panel,
+html[data-mode="dark"] .dash-panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008)),var(--nt-surf)!important;
+  border:1px solid var(--nt-line)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 2px rgba(0,0,0,.35),0 18px 40px -26px rgba(0,0,0,.85)!important;
+  transition:border-color .25s ease,box-shadow .25s ease!important;
+}
+html[data-mode="dark"] .card:hover,
+html[data-mode="dark"] .fp-panel:hover{border-color:color-mix(in srgb,var(--fp-a,#4c9aff) 30%,transparent)!important}
+html[data-mode="dark"] .card h3,
+html[data-mode="dark"] .fp-panel h3,
+html[data-mode="dark"] h2,html[data-mode="dark"] h3{color:#f3f7ff!important;letter-spacing:-.2px}
+html[data-mode="dark"] .head h1{color:#f5f8ff!important;text-shadow:0 1px 18px color-mix(in srgb,var(--fp-a,#4c9aff) 35%,transparent)}
+html[data-mode="dark"] .head p,html[data-mode="dark"] .muted,html[data-mode="dark"] small{color:var(--nt-muted)!important}
+/* Tabelas */
+html[data-mode="dark"] .tablewrap{
+  background:var(--nt-surf)!important;border:1px solid var(--nt-line)!important;border-radius:16px!important;
+  box-shadow:0 22px 44px -28px rgba(0,0,0,.9)!important;
+}
+html[data-mode="dark"] .tablewrap th{
+  background:linear-gradient(180deg,var(--nt-surf3),var(--nt-surf2))!important;color:#b9cbe6!important;
+  border-bottom:1px solid var(--nt-line2)!important;font-size:10.5px!important;letter-spacing:.7px!important;
+}
+html[data-mode="dark"] .tablewrap td{color:#e4edfa!important;border-bottom:1px solid rgba(140,172,230,.08)!important}
+html[data-mode="dark"] .tablewrap tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)!important}
+html[data-mode="dark"] .tablewrap tbody tr:hover td{background:color-mix(in srgb,var(--fp-a,#4c9aff) 9%,transparent)!important}
+/* Campos */
+html[data-mode="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-mode="dark"] select,html[data-mode="dark"] textarea{
+  background:rgba(5,11,22,.7)!important;color:#eaf2ff!important;border:1px solid var(--nt-line2)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.4)!important;border-radius:12px!important;
+}
+html[data-mode="dark"] input:focus,html[data-mode="dark"] select:focus,html[data-mode="dark"] textarea:focus{
+  border-color:var(--fp-a,#4c9aff)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--fp-a,#4c9aff) 18%,transparent)!important;outline:none!important;
+}
+/* Botões */
+html[data-mode="dark"] .soft,
+html[data-mode="dark"] button.soft{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;color:#dbe7f8!important;
+  border:1px solid var(--nt-line2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html[data-mode="dark"] .soft:hover{border-color:color-mix(in srgb,var(--fp-a,#4c9aff) 45%,transparent)!important;color:#fff!important}
+html[data-mode="dark"] .primary{
+  box-shadow:0 10px 26px -10px color-mix(in srgb,var(--fp-a,#4c9aff) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+/* Avisos e chips */
+html[data-mode="dark"] .notice,html[data-mode="dark"] .empty{
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01)),var(--nt-surf2)!important;
+  border:1px solid var(--nt-line)!important;color:#c7d6ec!important;
+}
+/* Barras de rolagem discretas */
+html[data-mode="dark"] *{scrollbar-color:rgba(148,172,210,.28) transparent}
+html[data-mode="dark"] ::-webkit-scrollbar{width:10px;height:10px}
+html[data-mode="dark"] ::-webkit-scrollbar-thumb{background:rgba(148,172,210,.22);border-radius:10px;border:2px solid transparent;background-clip:content-box}
+html[data-mode="dark"] ::-webkit-scrollbar-track{background:transparent}
+/* Janelas (modais, central de análise, relatórios) em vidro */
+html[data-mode="dark"] .modal,html[data-mode="dark"] .fp-dash-dialog,html[data-mode="dark"] .cp-dialog{
+  background:linear-gradient(180deg,rgba(18,34,60,.97),rgba(9,18,33,.97))!important;border:1px solid var(--nt-line2)!important;
+  box-shadow:0 40px 90px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)!important;
+}
+html[data-mode="dark"] .modalback{background:rgba(3,8,18,.5)!important;backdrop-filter:blur(8px)!important}
+/* Seleção de texto */
+html[data-mode="dark"] ::selection{background:color-mix(in srgb,var(--fp-a,#4c9aff) 40%,transparent);color:#fff}
+}
+@media print{
+  html[data-mode="dark"] body,html[data-mode="dark"] .card,html[data-mode="dark"] .tablewrap{background:#fff!important;color:#17243a!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5103,7 +5199,7 @@ html:not([data-mode="dark"]) .fp-dash-fill{background:linear-gradient(90deg,#2e7
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.14</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.15</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6209,7 +6305,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.14 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.15 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6239,7 +6335,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.14';
+  const APP_VERSION = '4.1.15';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
