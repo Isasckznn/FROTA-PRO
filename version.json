@@ -1,7 +1,11 @@
 {
-  "version": "4.1.20",
+  "version": "4.1.22",
   "releaseDate": "2026-12-02",
   "notes": [
+    "Legibilidade geral: todo texto é verificado contra o fundo e corrigido quando fica ilegível (claro e escuro)",
+    "Impressão sai com as cores originais do documento",
+    "Modo noturno: primeira coluna das tabelas de custos sem linhas claras",
+    "Modo de apresentação: tabela e células no tema claro, sem vazamento do noturno",
     "Modo noturno: linhas de tabela sem degradê claro, inclusive na primeira coluna e no total",
     "Modo de apresentação continua no tema claro, mesmo com o noturno ligado",
     "Troca de abas sem atraso: o conteúdo aparece direto",

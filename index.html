@@ -5264,6 +5264,34 @@ html[data-mode="dark"] .fp-kpi,
 html[data-mode="dark"] .stat-card{animation:none!important;opacity:1!important}
 }
 </style>
+<style id="fp-v4121-tabelas-apresentacao">
+@media screen{
+/* Primeira coluna (veículo/placa) no noturno: vence as regras antigas de cor clara */
+html[data-mode="dark"] .tablewrap tbody tr td:first-child,
+html[data-mode="dark"] .cp-grid tbody tr td:first-child,
+html[data-mode="dark"] .cp-grid tbody tr:nth-child(even) td:first-child,
+html[data-mode="dark"] .cp-grid td:first-child,
+html[data-mode="dark"] .cp-grid th:first-child{background-color:#0f1d31!important;background-image:none!important;color:#e4edfa!important;border-color:#1b2c44!important}
+html[data-mode="dark"] .tablewrap tbody tr:nth-child(even) td:first-child,
+html[data-mode="dark"] .cp-grid tbody tr:nth-child(even) td:first-child{background-color:#122239!important}
+html[data-mode="dark"] .cp-grid tbody tr td:first-child *{color:inherit!important}
+html[data-mode="dark"] .cp-grid tbody tr td:first-child small{color:#a9bcd3!important}
+
+/* Modo de apresentação: sempre no tema claro, inclusive as células e bordas */
+html[data-mode="dark"] [class*="present"],
+html[data-mode="dark"] [id*="present"]{background-color:#f4f6fa!important;background-image:none!important;color:#17243a!important}
+html[data-mode="dark"] [class*="present"] :is(div,section,article,main,aside,span,p,li,label){background-color:transparent!important;background-image:none!important;color:#17243a!important}
+html[data-mode="dark"] [class*="present"] :is(table,thead,tbody,tfoot,tr,td){background-color:#ffffff!important;background-image:none!important;color:#17243a!important;border-color:#dfe6f0!important;box-shadow:none!important}
+html[data-mode="dark"] [class*="present"] :is(th){background-color:#eef2f8!important;color:#49647e!important;border-color:#dfe6f0!important}
+html[data-mode="dark"] [class*="present"] :is(td,th,tr)[style],
+html[data-mode="dark"] [class*="present"] [class*="cell"],
+html[data-mode="dark"] [class*="present"] [class*="box"]{background-color:#ffffff!important;color:#17243a!important}
+html[data-mode="dark"] [class*="present"] :is(h1,h2,h3,h4,b,strong){color:#10233f!important}
+html[data-mode="dark"] [class*="present"] :is(small){color:#4a5f7a!important}
+html[data-mode="dark"] [class*="present"] button{background-color:#ffffff!important;color:#17243a!important;border:1px solid #cfd9e6!important}
+html[data-mode="dark"] [class*="present"] :is([class*="head"],[class*="top"]){background-color:revert!important;color:revert!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5281,7 +5309,7 @@ html[data-mode="dark"] .stat-card{animation:none!important;opacity:1!important}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.20</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.22</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6387,7 +6415,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.20 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.22 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6417,7 +6445,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.20';
+  const APP_VERSION = '4.1.22';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -8883,6 +8911,84 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   });
   modo.observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
   if(isDark()) markTree(document.body,6000);
+})();
+</script>
+<script id="fp-legibilidade-global">
+(function(){
+  'use strict';
+  // Verificação geral de contraste: todo texto precisa ser legível sobre o fundo onde está (padrão WCAG 4,5:1)
+  var SKIP='#fpPn,.fp-pres,#fpPres,[class*="cp-present"],[class*="presentation"],#fpIsland,.fp-ctx,#fpSearch,.fp-var,#generalPrint,.vehicle-report-page,[class*="report-page"],#fpSearch *';
+  var changed=new Set();
+  var printing=false;
+  function isDark(){ return document.documentElement.getAttribute('data-mode')==='dark'; }
+  function parse(c){
+    var m=c&&c.match(/rgba?\(([^)]+)\)/); if(!m) return null;
+    var p=m[1].split(',').map(function(x){return parseFloat(x);});
+    return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};
+  }
+  function lin(v){ v=v/255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+  function lum(c){ return 0.2126*lin(c.r)+0.7152*lin(c.g)+0.0722*lin(c.b); }
+  function ratio(a,b){ var x=lum(a), y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); }
+  // Cor de fundo real: a primeira superfície opaca acima do texto (padrão do noturno quando não há)
+  function bgOf(el){
+    var n=el;
+    while(n && n.nodeType===1){
+      var c=parse(getComputedStyle(n).backgroundColor);
+      if(c && c.a>=0.6) return c;
+      n=n.parentElement;
+    }
+    return isDark() ? {r:8,g:16,b:30,a:1} : {r:255,g:255,b:255,a:1};
+  }
+  function hasOwnText(el){
+    for(var i=0;i<el.childNodes.length;i++){
+      var nd=el.childNodes[i];
+      if(nd.nodeType===3 && nd.nodeValue.trim()) return true;
+    }
+    return false;
+  }
+  function fix(el){
+    if(!el || el.nodeType!==1) return;
+    if(el.closest && el.closest(SKIP)) return;
+    if(!hasOwnText(el)) return;
+    var fg=parse(getComputedStyle(el).color);
+    if(!fg || fg.a<0.5) return;
+    var bg=bgOf(el);
+    if(ratio(fg,bg)>=4.5){
+      if(el.hasAttribute('data-fp-ct')){ el.style.removeProperty('color'); el.removeAttribute('data-fp-ct'); changed.delete(el); }
+      return;
+    }
+    var claro = lum(bg)>0.4;
+    el.style.setProperty('color', claro ? '#17243a' : '#e4edfa', 'important');
+    el.setAttribute('data-fp-ct','1');
+    changed.add(el);
+  }
+  function clearAll(){
+    changed.forEach(function(el){ el.style.removeProperty('color'); el.removeAttribute('data-fp-ct'); });
+    changed.clear();
+  }
+  function walk(root,limit){
+    if(!isDark() || printing || !root || root.nodeType!==1) return;
+    fix(root);
+    var all=root.getElementsByTagName('*'), n=Math.min(all.length,limit);
+    for(var i=0;i<n;i++) fix(all[i]);
+  }
+  // Mudanças de conteúdo: corrige antes de a tela ser pintada (microtarefa do observador)
+  var mo=new MutationObserver(function(muts){
+    if(!isDark() || printing) return;
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) walk(nd,1500); });
+      if(m.type==='attributes' && m.target.nodeType===1) walk(m.target,300);
+    });
+  });
+  mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  // Troca de modo: corrige tudo ou devolve as cores originais
+  new MutationObserver(function(){
+    if(isDark()) walk(document.body,8000); else clearAll();
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+  // Impressão: sai com as cores originais do documento
+  window.addEventListener('beforeprint',function(){ printing=true; clearAll(); });
+  window.addEventListener('afterprint',function(){ printing=false; if(isDark()) walk(document.body,8000); });
+  if(isDark()) walk(document.body,8000);
 })();
 </script>
 </body>
