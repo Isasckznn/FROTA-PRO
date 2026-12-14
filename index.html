@@ -5186,6 +5186,18 @@ html[data-mode="dark"] ::selection{background:color-mix(in srgb,var(--fp-a,#4c9a
   html[data-mode="dark"] body,html[data-mode="dark"] .card,html[data-mode="dark"] .tablewrap{background:#fff!important;color:#17243a!important}
 }
 </style>
+<style id="fp-noturno-superficies">
+@media screen{
+/* Superfícies claras viram escuras no modo noturno (marcadas antes da pintura) */
+html[data-mode="dark"] [data-fp-dk]{background-color:#0f1d31!important;background-image:none!important;color:#e4edfa!important;border-color:#1d2d44!important;box-shadow:0 14px 32px -22px rgba(0,0,0,.85)!important}
+html[data-mode="dark"] [data-fp-dk] :is(span,p,small,b,strong,label,li,em,i,a,h1,h2,h3,h4,h5,td,th,div){color:inherit!important}
+html[data-mode="dark"] [data-fp-dk] small,html[data-mode="dark"] [data-fp-dk] p,html[data-mode="dark"] [data-fp-dk] label{color:#a9bcd3!important}
+html[data-mode="dark"] [data-fp-dk] :is(b,strong,h1,h2,h3,h4,h5){color:#f3f7ff!important}
+html[data-mode="dark"] [data-fp-dk] table th{background-color:#132238!important;color:#b9cbe6!important}
+html[data-mode="dark"] [data-fp-dk] table td{background-color:#0f1d31!important}
+html[data-mode="dark"] [data-fp-dk] input,html[data-mode="dark"] [data-fp-dk] select,html[data-mode="dark"] [data-fp-dk] textarea{background-color:rgba(5,11,22,.75)!important;color:#eaf2ff!important;border-color:#24385a!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5203,7 +5215,7 @@ html[data-mode="dark"] ::selection{background:color-mix(in srgb,var(--fp-a,#4c9a
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.16</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.17</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6309,7 +6321,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.16 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.17 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6339,7 +6351,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.16';
+  const APP_VERSION = '4.1.17';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -8755,6 +8767,46 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   setInterval(fit,1500);
   fit();
+})();
+</script>
+<script id="fp-noturno-marcador">
+(function(){
+  'use strict';
+  // Marca superfícies claras no modo noturno como microtarefa do observador: roda antes da pintura, sem piscar
+  var SKIP='#fpPn,#fpPres,.fp-pres,#fpIsland,#fpSearch,.fp-ctx,.fp-info-back,.fp-var,#generalPrint,.vehicle-report-page,[class*=report-page],[class*=presentation],.cp-pres';
+  function isDark(){ return document.documentElement.getAttribute('data-mode')==='dark'; }
+  function lumOf(c){
+    var m=c&&c.match(/rgba?\(([^)]+)\)/); if(!m) return null;
+    var p=m[1].split(',').map(function(x){return parseFloat(x);});
+    var a=p.length>3?p[3]:1; if(a<0.5) return null;
+    return 0.2126*(p[0]/255)+0.7152*(p[1]/255)+0.0722*(p[2]/255);
+  }
+  function mark(el){
+    if(!el||el.nodeType!==1||el.hasAttribute('data-fp-dk')) return;
+    if(el.closest&&el.closest(SKIP)) return;
+    var L=lumOf(getComputedStyle(el).backgroundColor);
+    if(L!==null && L>0.62) el.setAttribute('data-fp-dk','1');
+  }
+  function markTree(root,limit){
+    if(!isDark()||!root||root.nodeType!==1) return;
+    mark(root);
+    var all=root.getElementsByTagName('*'), n=Math.min(all.length,limit);
+    for(var i=0;i<n;i++) mark(all[i]);
+  }
+  var mo=new MutationObserver(function(muts){
+    if(!isDark()) return;
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(nd){ markTree(nd,900); });
+      if(m.type==='attributes') markTree(m.target,900);
+    });
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+  var modo=new MutationObserver(function(){
+    if(isDark()) markTree(document.body,6000);
+    else document.querySelectorAll('[data-fp-dk]').forEach(function(e){ e.removeAttribute('data-fp-dk'); });
+  });
+  modo.observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+  if(isDark()) markTree(document.body,6000);
 })();
 </script>
 </body>

@@ -1,7 +1,9 @@
 {
-  "version": "4.1.16",
+  "version": "4.1.17",
   "releaseDate": "2026-12-02",
   "notes": [
+    "Modo noturno: fundos claros viram escuros antes da tela aparecer, sem piscar",
+    "Textos legíveis em Análise financeira, Consumo e custos, Controle RH, Cadastros, Configurações e tabelas",
     "Sem atraso ao trocar de aba: o modo escuro é aplicado antes da tela aparecer",
     "Removido o efeito de tela branca que aparecia por instantes ao trocar de aba",
     "Tema noturno redesenhado: profundidade, cartões em vidro e brilho discreto na cor do tema",
