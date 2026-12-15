@@ -1,10 +1,8 @@
 {
-  "version": "4.1.32",
+  "version": "4.1.33",
   "releaseDate": "2026-12-03",
   "notes": [
-    "Fundo do tema claro agora cinza-azulado frio, sem o degradê antigo",
-    "Ao recolher, os ícones e os itens se movem em sequência, com animação mais viva",
-    "Após atualizar, aparece a janela \"O que mudou\" com as novidades da versão",
-    "Janela de novidades pode ser arrastada pelo topo"
+    "Janela de nova versão com entrada de destaque e botão Atualizar agora",
+    "Aviso de atualização volta depois de 30 minutos, se você escolher lembrar mais tarde"
   ]
 }
