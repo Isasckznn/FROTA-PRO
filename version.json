@@ -1,7 +1,8 @@
 {
-  "version": "4.1.39",
+  "version": "4.1.40",
   "releaseDate": "2026-12-03",
   "notes": [
+    "Janela de atualização corrigida: anel de destaque transparente e lista de mudanças sempre visível",
     "Painel de apresentação com novo visual, transições mais suaves e botão de saída que volta exatamente ao ponto em que você estava",
     "Custos por veículo: tabela mais legível, primeira coluna com placa e modelo inteiros, e cores de linhas mais equilibradas",
     "Barra lateral: recolher com animação em sequência, nome que some suavemente e ícones que se ajustam ao centro",
