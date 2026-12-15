@@ -5497,23 +5497,17 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <style id="fp-v53-rede-css">
 #fpDesktopSplash canvas.fp-net{position:absolute;inset:0;z-index:0;pointer-events:none;display:block}
 </style>
-<style id="fp-v54-decoracao-fixa">
-/* Decoração antiga da abertura (trajetos, anéis, cubos e bolinhas): fixa, sem movimento. A rede nova continua se movendo. */
-#fpDesktopSplash .fp-abs,
-#fpDesktopSplash .fp-abs *,
-#fpDesktopSplash .fp-route,
-#fpDesktopSplash .fp-route-b,
-#fpDesktopSplash .fp-route-c,
-#fpDesktopSplash .fp-ring,
-#fpDesktopSplash .fp-ring-b,
-#fpDesktopSplash .fp-ring-c,
-#fpDesktopSplash .fp-cube,
-#fpDesktopSplash .fp-cube-b,
-#fpDesktopSplash .fp-cube-c,
-#fpDesktopSplash .fp-dot,
-#fpDesktopSplash .fp-dot-b,
-#fpDesktopSplash .fp-dot-c,
-#fpDesktopSplash .fp-splash-grid{animation:none!important;transition:none!important}
+<style id="fp-v55-decoracao-estilo-novo">
+/* Decoração antiga da abertura: continua se movendo como antes, agora no visual da rede (linhas finas e pontos luminosos) */
+#fpDesktopSplash .fp-abs svg{opacity:.95}
+#fpDesktopSplash .fp-route{stroke:rgba(125,211,252,.42)!important;stroke-width:1.3!important;fill:none!important;filter:drop-shadow(0 0 4px rgba(56,189,248,.45))}
+#fpDesktopSplash .fp-route-b,#fpDesktopSplash .fp-route-c{stroke:rgba(147,197,253,.30)!important;stroke-width:1.1!important;fill:none!important;filter:drop-shadow(0 0 3px rgba(56,189,248,.35))}
+#fpDesktopSplash .fp-ring{fill:none!important;stroke:rgba(125,211,252,.24)!important;stroke-width:1!important}
+#fpDesktopSplash .fp-ring-b,#fpDesktopSplash .fp-ring-c{fill:none!important;stroke:rgba(147,197,253,.16)!important;stroke-width:1!important}
+#fpDesktopSplash .fp-cube{fill:rgba(56,189,248,.05)!important;stroke:rgba(125,211,252,.45)!important;stroke-width:1.2!important;filter:drop-shadow(0 0 5px rgba(56,189,248,.4))}
+#fpDesktopSplash .fp-cube-b,#fpDesktopSplash .fp-cube-c{fill:rgba(56,189,248,.04)!important;stroke:rgba(147,197,253,.35)!important;stroke-width:1.1!important}
+#fpDesktopSplash .fp-dot{fill:#7dd3fc!important;filter:drop-shadow(0 0 6px rgba(56,189,248,.95))}
+#fpDesktopSplash .fp-dot-b,#fpDesktopSplash .fp-dot-c{fill:#bae6fd!important;filter:drop-shadow(0 0 5px rgba(56,189,248,.85))}
 </style>
 </head>
 <body>
@@ -5532,7 +5526,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.54</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.55</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6638,7 +6632,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.54 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.55 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6668,7 +6662,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.54';
+  const APP_VERSION = '4.1.55';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
