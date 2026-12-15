@@ -5502,7 +5502,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.42</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.43</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6608,7 +6608,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.42 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.43 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6638,7 +6638,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.42';
+  const APP_VERSION = '4.1.43';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9699,7 +9699,7 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
 
 /* cartão */
 #fpxUpd .fpx-stage{position:relative;z-index:2;width:min(680px,100%);perspective:1400px}
-#fpxUpd .fpx-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+#fpxUpd .fpx-tilt{}
 #fpxUpd .fpx-card{
   position:relative;display:flex;flex-direction:column;max-height:calc(100vh - 40px);border-radius:30px;overflow:hidden;
   background:
@@ -10048,7 +10048,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
 <script id="fp-v4141-aviso-js">
 (function(){
   'use strict';
-  /* FrotaPro 4.1.42 · Central de avisos de versão
+  /* FrotaPro 4.1.43 · Central de avisos de versão
      - consulta o version.json publicado no GitHub a cada 30 s (e ao voltar para a aba / reconectar)
      - ao achar versão maior, abre sozinho uma janela cinematográfica no centro da tela
      - depois de atualizar, mostra "Atualização concluída" com o resumo das melhorias */
@@ -10133,7 +10133,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   /* ---------- janela ---------- */
   function close(){
     if(!el) return;
-    var e=el; el=null;
+    var e=el; el=null; if(e.__off) e.__off();
     if(fx){ fx.stop(); fx=null; }
     document.title=titleOrig;
     document.documentElement.classList.remove('fpx-lock');
@@ -10178,15 +10178,6 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
     fx=startFX(box.querySelector('.fpx-fx'),done?'#34d399':acc,done);
     if(!done){ document.title='🔔 Nova versão disponível · FrotaPro'; }
 
-    /* inclinação 3D suave seguindo o mouse */
-    var tilt=box.querySelector('.fpx-tilt');
-    if(!reduce){
-      box.addEventListener('pointermove',function(e){
-        var r=box.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-        tilt.style.setProperty('--ry',(x*7).toFixed(2)+'deg'); tilt.style.setProperty('--rx',(-y*6).toFixed(2)+'deg');
-      });
-      box.addEventListener('pointerleave',function(){ tilt.style.setProperty('--ry','0deg'); tilt.style.setProperty('--rx','0deg'); });
-    }
     /* a roda do mouse e o teclado sempre rolam a lista de melhorias; o fundo nunca rola */
     box.addEventListener('wheel',function(e){
       var l=box.querySelector('.fpx-list'); if(l) l.scrollTop+=e.deltaY; e.preventDefault(); e.stopPropagation();
@@ -10196,6 +10187,22 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
       var d={ArrowDown:60,ArrowUp:-60,PageDown:240,PageUp:-240}[e.key];
       if(d){ l.scrollTop+=d; e.preventDefault(); }
     });
+    /* rede de segurança no nível da janela: não depende de qual elemento recebeu o evento */
+    var inR=function(r,x,y){ return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom; };
+    var gWheel=function(e){
+      if(!el) return; var l=el.querySelector('.fpx-list'); if(l) l.scrollTop+=e.deltaY;
+      e.preventDefault(); e.stopPropagation();
+    };
+    var gClick=function(e){
+      if(!el || el.contains(e.target)) return;
+      var bs=el.querySelectorAll('[data-fx]'), i;
+      for(i=0;i<bs.length;i++){ if(inR(bs[i].getBoundingClientRect(),e.clientX,e.clientY)){ e.preventDefault(); e.stopPropagation(); bs[i].click(); return; } }
+    };
+    var gTouch=function(e){ if(el && !(e.target.closest && e.target.closest('.fpx-list'))) e.preventDefault(); };
+    window.addEventListener('wheel',gWheel,{passive:false,capture:true});
+    window.addEventListener('click',gClick,true);
+    window.addEventListener('touchmove',gTouch,{passive:false,capture:true});
+    box.__off=function(){ window.removeEventListener('wheel',gWheel,true); window.removeEventListener('click',gClick,true); window.removeEventListener('touchmove',gTouch,true); };
     box.addEventListener('click',function(e){
       var b=e.target.closest && e.target.closest('[data-fx]'); if(!b) return;
       var a=b.getAttribute('data-fx');
@@ -10250,7 +10257,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   }
   window.fpMostrarForcado=window.fpPreviewAtualizacao=function(){
     if(el) return;
-    var cur=localV()||'4.1.42', p=parts(cur); p[2]=(p[2]||0)+1;
+    var cur=localV()||'4.1.43', p=parts(cur); p[2]=(p[2]||0)+1;
     notasReais(function(n){
       if(el) return;
       build({version:p.join('.'),current:cur,preview:true,notes:n});
@@ -10259,7 +10266,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   };
   window.fpPreviewConcluido=function(){
     if(el) return;
-    var cur=localV()||'4.1.42';
+    var cur=localV()||'4.1.43';
     notasReais(function(n){ if(!el) build({done:true,version:cur,notes:n}); });
   };
   document.addEventListener('keydown',function(e){ if(el && e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); } },true);

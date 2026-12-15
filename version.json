@@ -1,11 +1,10 @@
 {
-  "version": "4.1.42",
+  "version": "4.1.43",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Aviso de nova versão maior e retangular, em azul-ciano com efeito pulsante",
-    "Corrigido: as janelas de atualização agora rolam a lista de melhorias e respondem ao clique normalmente",
-    "Tela Tudo pronto permite rolar o que há de novo e concluir em Começar a usar",
-    "Emblema do FrotaPro refeito em vidro, mais limpo e elegante",
-    "Sem confetes: o destaque agora é o card pulsante com ondas de luz"
+    "Janelas de aviso reforçadas: a roda do mouse sempre rola a lista de melhorias e os botões respondem em qualquer situação",
+    "Removido o efeito de inclinação 3D que atrapalhava o clique",
+    "Aviso de nova versão maior, retangular, em azul-ciano com efeito pulsante",
+    "Tela Tudo pronto permite rolar o que há de novo e concluir em Começar a usar"
   ]
 }
