@@ -1,10 +1,11 @@
 {
-  "version": "4.1.43",
+  "version": "4.1.44",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Janelas de aviso reforçadas: a roda do mouse sempre rola a lista de melhorias e os botões respondem em qualquer situação",
-    "Removido o efeito de inclinação 3D que atrapalhava o clique",
-    "Aviso de nova versão maior, retangular, em azul-ciano com efeito pulsante",
-    "Tela Tudo pronto permite rolar o que há de novo e concluir em Começar a usar"
+    "Sistema inteiro no novo design da barra lateral: cartões, painéis, tabelas, botões, campos e janelas com o mesmo visual premium",
+    "Novo destaque nos botões principais, foco brilhante nos campos e linhas de tabela que acendem ao passar o mouse",
+    "Topo da tela com efeito de vidro fosco e indicador da página atual",
+    "Logo sem o brilho que atravessava o texto: agora o caminhão arranca e o PRO acende ao passar o mouse",
+    "Botão de recolher a barra não aparece mais por cima das janelas"
   ]
 }
