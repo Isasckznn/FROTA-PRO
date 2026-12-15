@@ -1,7 +1,8 @@
 {
-  "version": "4.1.53",
+  "version": "4.1.54",
   "releaseDate": "2026-12-15",
   "notes": [
+    "Abertura: a decoração antiga fica fixa, e a rede de pontos continua se movendo pela tela",
     "Abertura com rede de pontos animada: ao passar o mouse, os pontos se afastam, se partem e formam novas ligações",
     "Estrelas cadentes atravessam a abertura de tempos em tempos",
     "Abertura com malha de células ao fundo: ao passar o mouse, as células se apagam e voltam devagar",
