@@ -5526,6 +5526,20 @@ html:not([data-mode]) input:not([type=checkbox]):not([type=radio]),html:not([dat
 html:not([data-mode]) .modal{background:#e9eef5!important}
 }
 </style>
+<style id="fp-v4135-aviso-impacto">
+@media screen{
+/* Tom de fundo do claro um pouco mais marcado */
+html:not([data-mode]) body{background:#d6dfeb!important}
+html:not([data-mode]) .card,html:not([data-mode]) .fp-panel,html:not([data-mode]) .stat-card{background:#e9eef5!important}
+/* Anel de destaque ao redor da janela de atualização (uma vez) */
+#fpAtualizacao .fpat2::after{content:"";position:absolute;inset:-6px;border-radius:32px;border:2px solid rgba(47,111,196,.55);pointer-events:none;animation:fpAtRing 1.3s ease-out .2s 1 both}
+@keyframes fpAtRing{0%{transform:scale(.9);opacity:0}60%{opacity:1}100%{transform:scale(1.04);opacity:0}}
+/* Aviso fixo no rodapé da barra quando há versão nova */
+.side .fp-version-card.fp-upd-on{border:1px solid rgba(47,111,196,.7)!important;background:linear-gradient(180deg,rgba(47,111,196,.28),rgba(47,111,196,.12))!important;cursor:pointer;box-shadow:0 0 0 3px rgba(47,111,196,.18),0 12px 24px -12px rgba(47,111,196,.6)!important}
+.side .fp-version-card.fp-upd-on #fpSideStatus{color:#ffffff!important;font-weight:800!important}
+.side .fp-version-card.fp-upd-on .fp-ver-dot{background:#7fb8ff!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5543,7 +5557,7 @@ html:not([data-mode]) .modal{background:#e9eef5!important}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.34</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.35</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6649,7 +6663,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.34 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.35 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6679,7 +6693,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.34';
+  const APP_VERSION = '4.1.35';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9260,11 +9274,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     fetch('./version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
       if(!j || !j.version) return;
       if(!maior(parse(j.version),parse(versaoLocal()))) return;
+      try{ localStorage.setItem('fp_upd_available',String(j.version)); }catch(e){}
       var dispensada=null; try{ dispensada=localStorage.getItem('fp_upd_dismiss'); }catch(e){}
       var soneca=0; try{ soneca=+localStorage.getItem('fp_upd_snooze')||0; }catch(e){} if(Date.now()<soneca) return;
       mostrar(j);
     }).catch(function(){});
   }
+  window.fpAbrirAtualizacao=function(){ fetch('./version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ if(j && j.version) mostrar(j); }).catch(function(){}); };
   window.fpPreviewAtualizacao=function(){ mostrar({version:'9.9.9',notes:['Painel de apresentação com novo visual e transições suaves','Custos por veículo mais rápido e claro','Barra lateral com recolher animado','Correções de legibilidade e de travamentos']}); };
   function atualizar(){ semEscuro(); limparAparencia(); }
   atualizar();
@@ -9322,6 +9338,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(typeof window.fpPreviewAtualizacao==='function') window.fpPreviewAtualizacao();
     }
   });
+})();
+</script>
+<script id="fp-aviso-rodape">
+(function(){
+  'use strict';
+  // Quando há versão nova, o rodapé da barra mostra um aviso fixo que reabre a janela de atualização
+  function local(){ var e=document.getElementById('fpSideVer'); return e?e.textContent.replace(/^v/,'').trim():''; }
+  function p(v){ return String(v).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;}); }
+  function maior(a,b){ for(var i=0;i<3;i++){ var x=a[i]||0,y=b[i]||0; if(x!==y) return x>y; } return false; }
+  function atualizar(){
+    var card=document.querySelector('.side .fp-version-card');
+    var st=document.getElementById('fpSideStatus');
+    var nova=null; try{ nova=localStorage.getItem('fp_upd_available'); }catch(e){}
+    if(!card || !st) return;
+    if(nova && maior(p(nova),p(local()))){
+      card.classList.add('fp-upd-on');
+      st.textContent='Atualização v'+nova+' disponível';
+      if(!card.__fpBound){
+        card.__fpBound=true;
+        card.addEventListener('click',function(){ if(typeof window.fpAbrirAtualizacao==='function') window.fpAbrirAtualizacao(); });
+      }
+    } else {
+      card.classList.remove('fp-upd-on');
+    }
+  }
+  atualizar();
+  setInterval(atualizar,2000);
 })();
 </script>
 </body>

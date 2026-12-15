@@ -1,8 +1,9 @@
 {
-  "version": "4.1.34",
+  "version": "4.1.35",
   "releaseDate": "2026-12-03",
   "notes": [
-    "Tom claro mais suave, com cartões e barra superior menos brilhantes",
-    "Atalho Ctrl+Shift+U mostra a prévia da janela de atualização"
+    "Aviso de atualização aparece sozinho quando há versão nova, com anel de destaque",
+    "Rodapé da barra mostra \"Atualização disponível\" e abre a janela ao clicar",
+    "Tom claro um pouco mais marcado"
   ]
 }
