@@ -5485,6 +5485,15 @@ html:not([data-mode]) .soft{background:var(--fps-surf2)!important;color:#34465e!
 html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-icon"],html:not([data-mode]) [class*="period-icon"]{background:#e2e9f3!important}
 }
 </style>
+<style id="fp-v52-abertura-malha">
+/* Abertura: malha de células que se desfaz ao passar o mouse (cores da própria abertura) */
+#fpDesktopSplash .fp-splash-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--fp-cols,24),var(--fp-cell,44px));grid-auto-rows:var(--fp-cell,44px);justify-content:center;align-content:center;z-index:0;pointer-events:auto;overflow:hidden}
+#fpDesktopSplash .fp-splash-card{position:relative;z-index:1}
+#fpDesktopSplash .fp-cell{border:1px solid rgba(125,211,252,.085);background:linear-gradient(160deg,rgba(125,211,252,.05),rgba(37,99,235,.02));transition:opacity 1s ease,background-color 1s ease,border-color 1s ease,transform 1s ease}
+#fpDesktopSplash .fp-cell.fp-off{opacity:0;border-color:transparent;background:transparent;transform:scale(.96);transition:opacity .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease}
+#fpDesktopSplash .fp-splash-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at var(--fp-mx,50%) var(--fp-my,50%),rgba(56,189,248,.16),transparent 22%);transition:background .25s ease}
+@media (prefers-reduced-motion: reduce){#fpDesktopSplash .fp-cell{transition:none}#fpDesktopSplash .fp-splash-glow{display:none}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5502,7 +5511,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.51</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.52</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6608,7 +6617,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.51 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.52 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6638,7 +6647,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.51';
+  const APP_VERSION = '4.1.52';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9240,6 +9249,44 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   atualizar();
   setInterval(atualizar,2000);
+})();
+</script>
+<script id="fp-v52-abertura-malha-js">
+(function(){
+  'use strict';
+  var CELL=44, ID='fpDesktopSplash';
+  function root(){ return document.getElementById(ID); }
+  function build(){
+    var r=root(); if(!r) return;
+    var w=r.clientWidth, h=r.clientHeight; if(!w||!h) return;
+    var old=r.querySelector('.fp-splash-grid'); if(old) old.remove();
+    var old2=r.querySelector('.fp-splash-glow'); if(old2) old2.remove();
+    var cols=Math.ceil(w/CELL)+1, rows=Math.ceil(h/CELL)+1;
+    var g=document.createElement('div'); g.className='fp-splash-grid';
+    g.style.setProperty('--fp-cols',cols); g.style.setProperty('--fp-cell',CELL+'px');
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<cols*rows;i++){ var c=document.createElement('div'); c.className='fp-cell'; frag.appendChild(c); }
+    g.appendChild(frag);
+    var glow=document.createElement('div'); glow.className='fp-splash-glow';
+    r.insertBefore(glow,r.firstChild);
+    r.insertBefore(g,glow.nextSibling);
+    g.addEventListener('pointermove',function(e){
+      var rc=r.getBoundingClientRect();
+      r.style.setProperty('--fp-mx',(e.clientX-rc.left)+'px');
+      r.style.setProperty('--fp-my',(e.clientY-rc.top)+'px');
+      var t=document.elementFromPoint(e.clientX,e.clientY);
+      if(t && t.classList && t.classList.contains('fp-cell') && !t.classList.contains('fp-off')){
+        t.classList.add('fp-off');
+        (function(c){ setTimeout(function(){ c.classList.remove('fp-off'); },700); })(t);
+      }
+    });
+  }
+  var r=root();
+  if(!r) return;
+  if('ResizeObserver' in window){
+    new ResizeObserver(function(){ build(); }).observe(r);
+  }
+  build();
 })();
 </script>
 </body>

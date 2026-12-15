@@ -1,7 +1,8 @@
 {
-  "version": "4.1.51",
+  "version": "4.1.52",
   "releaseDate": "2026-12-15",
   "notes": [
+    "Abertura com malha de células ao fundo: ao passar o mouse, as células se apagam e voltam devagar",
     "Rodapé da barra recolhida uniformizado: mesmo tamanho e estilo dos ícones do menu, sem cartão extra",
     "Versão do sistema discreta logo abaixo do ícone de status",
     "Quando há atualização, o ícone vira uma seta pulsante na cor do tema"
