@@ -4924,7 +4924,7 @@ html[data-mode="dark"] #view .fp-kpi :where(small,.fp-kpi-note){color:rgba(255,2
 </style>
 <style id="fp-v414-sem-piscar">
 /* Animações tocam uma vez (sem loop). Splash e Modo painel mantêm o movimento próprio. */
-*:not(#fpDesktopSplash):not(#fpDesktopSplash *):not(#fpPn):not(#fpPn *):not(#fpxUpd):not(#fpxUpd *):not(.fp-upd-on .fp-ver-dot){animation-iteration-count:1!important}
+*:not(#fpDesktopSplash):not(#fpDesktopSplash *):not(#fpPn):not(#fpPn *):not(#fpxUpd):not(#fpxUpd *):not(.fx-truck):not(.fx-truck *):not(.fp-upd-on .fp-ver-dot){animation-iteration-count:1!important}
 button,.card,.stat-card,.fp-kpi,.fp-panel,.tablewrap,td,th,input,select{animation-name:none!important}
 button{transition-property:background-color,color,border-color,opacity!important;transition-duration:.15s!important}
 .fp-nav-badge{animation:none!important}
@@ -5502,7 +5502,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.45</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.49</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6608,7 +6608,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.45 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.49 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6638,7 +6638,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.45';
+  const APP_VERSION = '4.1.49';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9660,32 +9660,38 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
   html.fp-side-closing body .side.side .nav.nav button .ico,html.fp-side-opening body .side.side .nav.nav button .ico,.fx-sweep::before{animation:none!important}
 }
 
-/* ===== Caminhão = botão da barra (expandida: saindo em viagem; recolhida: voltando) ===== */
+/* ===== Truck carroceria aberta = botão da barra ===== */
 @media screen{
 body .side.side .brand .brandicon{user-select:none;-webkit-tap-highlight-color:transparent}
 body .side.side .brand .brandicon:focus-visible{outline:2px solid color-mix(in srgb,var(--fx-a) 70%,#fff)!important;outline-offset:3px}
 body .side.side .brand .brandicon:active{transform:scale(.94)!important}
-.fx-truck{position:relative;display:block;width:38px;height:24px;transform-origin:50% 62%;transition:transform .9s var(--fx-spring)}
+body .side.side .brand .brandicon svg{width:42px!important;height:24px!important}
+.fx-truck{position:relative;display:block;width:42px;height:24px;transform-origin:50% 70%;transition:transform .9s var(--fx-spring)}
 html.fp-side-collapsed .fx-truck{transform:scaleX(-1)}
-.fx-truck .fx-wheel{transform-box:fill-box;transform-origin:center}
-.fx-truck .fx-road{stroke-dasharray:3.2 3.2}
-.fx-truck .fx-puff{position:absolute;left:62%;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.95),rgba(196,214,240,.5) 60%,rgba(196,214,240,0))}
-html.fp-side-closing .fx-truck .fx-puff,html.fp-side-opening .fx-truck .fx-puff,
-body .side.side .brand .brandicon:hover .fx-truck .fx-puff{animation:fxPuff 1s ease-out both}
-.fx-truck .fx-puff:nth-of-type(2){animation-delay:.14s!important}
-.fx-truck .fx-puff:nth-of-type(3){animation-delay:.3s!important}
-.fx-truck .fx-puff:nth-of-type(4){animation-delay:.48s!important}
-.fx-truck .fx-puff:nth-of-type(5){animation-delay:.68s!important}
-@keyframes fxPuff{0%{opacity:.95;transform:translate(0,0) scale(.45)}100%{opacity:0;transform:translate(-20px,-17px) scale(2.5)}}
-html.fp-side-closing .fx-truck .fx-wheel,html.fp-side-opening .fx-truck .fx-wheel{animation:fxWheel .95s linear both}
-@keyframes fxWheel{to{transform:rotate(900deg)}}
-html.fp-side-closing .fx-truck .fx-road,html.fp-side-opening .fx-truck .fx-road{animation:fxRoad .95s linear both}
-@keyframes fxRoad{to{stroke-dashoffset:-19.2}}
+.fx-truck .fx-wheel{transform-box:fill-box;transform-origin:center;animation:fxWheel .8s linear infinite}
+.fx-truck .fx-body{animation:fxBob .5s ease-in-out infinite alternate}
+.fx-truck .fx-road{stroke-dasharray:3.4 3.4;animation:fxRoad .6s linear infinite}
+.fx-truck .fx-puff{position:absolute;left:58%;top:0;width:7px;height:7px;margin-left:-3px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.95),rgba(196,214,240,.5) 60%,rgba(196,214,240,0));animation:fxPuff 2.2s ease-out infinite}
+.fx-truck .fx-puff:nth-of-type(2){animation-delay:.44s}
+.fx-truck .fx-puff:nth-of-type(3){animation-delay:.88s}
+.fx-truck .fx-puff:nth-of-type(4){animation-delay:1.32s}
+.fx-truck .fx-puff:nth-of-type(5){animation-delay:1.76s}
+html.fp-side-closing .fx-truck .fx-wheel,html.fp-side-opening .fx-truck .fx-wheel{animation-duration:.25s}
+html.fp-side-closing .fx-truck .fx-road,html.fp-side-opening .fx-truck .fx-road{animation-duration:.25s}
+html.fp-side-closing .fx-truck .fx-body,html.fp-side-opening .fx-truck .fx-body{animation-duration:.14s}
+html.fp-side-closing .fx-truck .fx-puff,html.fp-side-opening .fx-truck .fx-puff{animation-duration:.9s}
+html.fp-side-closing .fx-truck .fx-puff:nth-of-type(n),html.fp-side-opening .fx-truck .fx-puff:nth-of-type(n){animation-delay:calc((var(--k,0))*.12s)}
 html.fp-side-closing .fx-truck,html.fp-side-opening .fx-truck{animation:fxLunge .95s ease both}
+@keyframes fxWheel{to{transform:rotate(360deg)}}
+@keyframes fxBob{from{transform:translateY(0)}to{transform:translateY(-.7px)}}
+@keyframes fxRoad{to{stroke-dashoffset:-6.8}}
+@keyframes fxPuff{0%{opacity:.9;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(-18px,-14px) scale(2.4)}}
 @keyframes fxLunge{0%{translate:0 0}25%{translate:-3px 0}55%{translate:4px -2px}100%{translate:0 0}}
 html[data-a-side="claro"] body .side.side .brand .brandicon{background:linear-gradient(145deg,#1b3d69,#0f2745)!important}
 }
+@media screen{.fx-truck .fx-wheel circle[stroke="none"]{stroke:none!important;stroke-width:0!important}}
+@media (prefers-reduced-motion:reduce){.fx-truck *{animation:none!important}}
 @media screen and (max-width:760px){body .side.side .brand .brandicon{cursor:default!important}}
 
 </style>
@@ -10054,16 +10060,17 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   var nav=side.querySelector('.nav'); if(!nav) return;
   var toggle=null, tip=null, glider=null, sweep=null, animTimer=null, trackRaf=0, lastTip=null;
   var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var TRUCK='<span class="fx-truck"><svg class="fx-truck-svg" viewBox="0 0 48 30" aria-hidden="true">'+
-    '<line class="fx-road" x1="0" y1="28.7" x2="48" y2="28.7" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round"/>'+
-    '<rect x="29.2" y="1.2" width="2" height="10" rx="1" fill="#9db3d4"/>'+
-    '<rect x="1" y="4.5" width="28.6" height="18.3" rx="3" fill="#eaf2ff"/>'+
-    '<rect x="1" y="14.6" width="28.6" height="2.6" style="fill:var(--fx-a)"/>'+
-    '<path d="M31.5 9.5h8c.7 0 1.4.3 1.9.8l4.3 5c.5.5.8 1.2.8 1.9v4.6c0 1.1-.9 2-2 2h-13z" style="fill:color-mix(in srgb,var(--fx-a) 55%,#fff)"/>'+
-    '<path d="M33.3 11.6h5.6c.3 0 .6.1.8.3l2.9 3.4H33.3z" fill="#0d2342"/>'+
-    '<circle cx="45.2" cy="19.4" r="1.3" fill="#ffe29a"/>'+
-    '<g class="fx-wheel"><circle cx="11" cy="23.8" r="4.3" fill="#0d2342" stroke="#eaf2ff" stroke-width="1.5"/><path d="M11 20.6v6.4M7.8 23.8h6.4" stroke="#9db3d4" stroke-width="1"/></g>'+
-    '<g class="fx-wheel"><circle cx="40.5" cy="23.8" r="4.3" fill="#0d2342" stroke="#eaf2ff" stroke-width="1.5"/><path d="M40.5 20.6v6.4M37.3 23.8h6.4" stroke="#9db3d4" stroke-width="1"/></g>'+
+  var TRUCK='<span class="fx-truck"><svg class="fx-truck-svg" viewBox="0 0 60 34" aria-hidden="true">'+
+    '<line class="fx-road" x1="0" y1="31.8" x2="60" y2="31.8" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/>'+
+    '<g class="fx-body" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M2.5 22.2h51"/>'+
+      '<path d="M3.5 15v7.2M34 15v7.2M3.5 15H34"/>'+
+      '<path d="M9 17v5M14.5 17v5M20 17v5M25.5 17v5M31 17v5" stroke-width="1.1" opacity=".55"/>'+
+      '<path d="M36.8 22.2V10.6c0-.9.7-1.6 1.6-1.6h8.7c.6 0 1.1.3 1.5.7l3.5 4.5c.3.4.5.8.5 1.3v6.7"/>'+
+      '<path d="M40 11.6h6.2l2.7 3.4H40z" fill="#fff" fill-opacity=".9" stroke-width="1"/>'+
+      '<path d="M35.4 17V4.2" stroke-width="2"/>'+
+    '</g>'+
+    '<path d="M6.1 24.4a4.4 4.4 0 0 1 8.8 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/><g class="fx-wheel"><circle cx="10.5" cy="28.0" r="3.6" fill="#0c0d10" stroke="#4a5365" stroke-width=".8"/><circle cx="10.5" cy="28.0" r="3.6" fill="none" stroke="#454c59" stroke-width=".9" stroke-dasharray=".9 .8"/><circle cx="10.5" cy="28.0" r="2.45" fill="#14161b" stroke="none"/><circle cx="10.5" cy="28.0" r="1.15" fill="#aab4c5" stroke="none"/><circle cx="10.5" cy="28.0" r=".4" fill="#2a303c" stroke="none"/><circle cx="11.25" cy="28.00" r=".22" fill="#4a5365" stroke="none"/><circle cx="10.73" cy="28.71" r=".22" fill="#4a5365" stroke="none"/><circle cx="9.89" cy="28.44" r=".22" fill="#4a5365" stroke="none"/><circle cx="9.89" cy="27.56" r=".22" fill="#4a5365" stroke="none"/><circle cx="10.73" cy="27.29" r=".22" fill="#4a5365" stroke="none"/></g><path d="M16.1 24.4a4.4 4.4 0 0 1 8.8 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/><g class="fx-wheel"><circle cx="20.5" cy="28.0" r="3.6" fill="#0c0d10" stroke="#4a5365" stroke-width=".8"/><circle cx="20.5" cy="28.0" r="3.6" fill="none" stroke="#454c59" stroke-width=".9" stroke-dasharray=".9 .8"/><circle cx="20.5" cy="28.0" r="2.45" fill="#14161b" stroke="none"/><circle cx="20.5" cy="28.0" r="1.15" fill="#aab4c5" stroke="none"/><circle cx="20.5" cy="28.0" r=".4" fill="#2a303c" stroke="none"/><circle cx="21.25" cy="28.00" r=".22" fill="#4a5365" stroke="none"/><circle cx="20.73" cy="28.71" r=".22" fill="#4a5365" stroke="none"/><circle cx="19.89" cy="28.44" r=".22" fill="#4a5365" stroke="none"/><circle cx="19.89" cy="27.56" r=".22" fill="#4a5365" stroke="none"/><circle cx="20.73" cy="27.29" r=".22" fill="#4a5365" stroke="none"/></g><path d="M40.6 24.4a4.4 4.4 0 0 1 8.8 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/><g class="fx-wheel"><circle cx="45" cy="28.0" r="3.6" fill="#0c0d10" stroke="#4a5365" stroke-width=".8"/><circle cx="45" cy="28.0" r="3.6" fill="none" stroke="#454c59" stroke-width=".9" stroke-dasharray=".9 .8"/><circle cx="45" cy="28.0" r="2.45" fill="#14161b" stroke="none"/><circle cx="45" cy="28.0" r="1.15" fill="#aab4c5" stroke="none"/><circle cx="45" cy="28.0" r=".4" fill="#2a303c" stroke="none"/><circle cx="45.75" cy="28.00" r=".22" fill="#4a5365" stroke="none"/><circle cx="45.23" cy="28.71" r=".22" fill="#4a5365" stroke="none"/><circle cx="44.39" cy="28.44" r=".22" fill="#4a5365" stroke="none"/><circle cx="44.39" cy="27.56" r=".22" fill="#4a5365" stroke="none"/><circle cx="45.23" cy="27.29" r=".22" fill="#4a5365" stroke="none"/></g>'+
     '</svg><i class="fx-puff"></i><i class="fx-puff"></i><i class="fx-puff"></i><i class="fx-puff"></i><i class="fx-puff"></i></span>';
   function desktop(){ return window.matchMedia('(min-width:761px)').matches; }
   function saved(){ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
@@ -10218,7 +10225,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
 <script id="fp-v4141-aviso-js">
 (function(){
   'use strict';
-  /* FrotaPro 4.1.45 · Central de avisos de versão
+  /* FrotaPro 4.1.49 · Central de avisos de versão
      - consulta o version.json publicado no GitHub a cada 30 s (e ao voltar para a aba / reconectar)
      - ao achar versão maior, abre sozinho uma janela cinematográfica no centro da tela
      - depois de atualizar, mostra "Atualização concluída" com o resumo das melhorias */
@@ -10427,7 +10434,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   }
   window.fpMostrarForcado=window.fpPreviewAtualizacao=function(){
     if(el) return;
-    var cur=localV()||'4.1.45', p=parts(cur); p[2]=(p[2]||0)+1;
+    var cur=localV()||'4.1.49', p=parts(cur); p[2]=(p[2]||0)+1;
     notasReais(function(n){
       if(el) return;
       build({version:p.join('.'),current:cur,preview:true,notes:n});
@@ -10436,7 +10443,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   };
   window.fpPreviewConcluido=function(){
     if(el) return;
-    var cur=localV()||'4.1.45';
+    var cur=localV()||'4.1.49';
     notasReais(function(n){ if(!el) build({done:true,version:cur,notes:n}); });
   };
   document.addEventListener('keydown',function(e){ if(el && e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); } },true);

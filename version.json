@@ -1,10 +1,9 @@
 {
-  "version": "4.1.45",
+  "version": "4.1.49",
   "releaseDate": "2026-12-15",
   "notes": [
-    "O caminhão da marca agora é o botão da barra lateral: ele vira de lado como se saísse em viagem ou voltasse de entrega, com fumaça no escapamento",
-    "Branco mais suave em todo o sistema, bem menos agressivo aos olhos",
-    "Modo escuro removido: o sistema fica sempre no tema claro",
-    "Botões, cartões, tabelas e campos com o novo tom suave"
+    "Truck da marca com carroceria mais baixa, com laterais rebaixadas",
+    "Pneus realistas, com banda de rodagem, flanco, roda e parafusos, em proporção com o truck",
+    "O truck continua andando o tempo todo e acelera ao recolher ou expandir a barra"
   ]
 }
