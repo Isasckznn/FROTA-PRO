@@ -1,15 +1,12 @@
 {
-  "version": "4.1.40",
-  "releaseDate": "2026-12-03",
+  "version": "4.1.41",
+  "releaseDate": "2026-12-15",
   "notes": [
-    "Janela de atualização corrigida: anel de destaque transparente e lista de mudanças sempre visível",
-    "Painel de apresentação com novo visual, transições mais suaves e botão de saída que volta exatamente ao ponto em que você estava",
-    "Custos por veículo: tabela mais legível, primeira coluna com placa e modelo inteiros, e cores de linhas mais equilibradas",
-    "Barra lateral: recolher com animação em sequência, nome que some suavemente e ícones que se ajustam ao centro",
-    "Tela de novidades: ao atualizar, mostra o resumo das mudanças desta versão",
-    "Atualização automática: o programa consulta o GitHub a cada minuto e abre esta janela sozinho quando há versão nova",
-    "Janela de atualização no centro, com destaque, lista de mudanças rolável e botão Atualizar agora",
-    "Tom claro mais suave em cartões, barra superior, tabelas e campos, para reduzir o cansaço visual",
-    "Correções de legibilidade, de travamentos e de piscar entre telas"
+    "Barra lateral redesenhada: visual premium em vidro escuro, indicador deslizante no item ativo e brilho que acompanha o mouse",
+    "Recolher com animação coreografada: rótulos somem em cascata, ícones pulam em onda e uma varredura de luz percorre o menu (atalho Ctrl+B)",
+    "Dicas flutuantes elegantes ao passar o mouse sobre os ícones com o menu recolhido",
+    "Aviso de atualização cinematográfico: abre sozinho no centro da tela, com efeitos, lista das melhorias e barra de progresso",
+    "Detecção mais rápida: o sistema consulta o GitHub a cada 30 segundos e avisa assim que a nova versão é publicada",
+    "Tela de Atualização concluída com o resumo do que mudou na nova versão"
   ]
 }
