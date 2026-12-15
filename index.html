@@ -5494,6 +5494,9 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 #fpDesktopSplash .fp-splash-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at var(--fp-mx,50%) var(--fp-my,50%),rgba(56,189,248,.16),transparent 22%);transition:background .25s ease}
 @media (prefers-reduced-motion: reduce){#fpDesktopSplash .fp-cell{transition:none}#fpDesktopSplash .fp-splash-glow{display:none}}
 </style>
+<style id="fp-v53-rede-css">
+#fpDesktopSplash canvas.fp-net{position:absolute;inset:0;z-index:0;pointer-events:none;display:block}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5511,7 +5514,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.52</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.53</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6617,7 +6620,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.52 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.53 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6647,7 +6650,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.52';
+  const APP_VERSION = '4.1.53';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9251,42 +9254,123 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   setInterval(atualizar,2000);
 })();
 </script>
-<script id="fp-v52-abertura-malha-js">
+<script id="fp-v53-abertura-rede">
 (function(){
   'use strict';
-  var CELL=44, ID='fpDesktopSplash';
-  function root(){ return document.getElementById(ID); }
-  function build(){
-    var r=root(); if(!r) return;
-    var w=r.clientWidth, h=r.clientHeight; if(!w||!h) return;
-    var old=r.querySelector('.fp-splash-grid'); if(old) old.remove();
-    var old2=r.querySelector('.fp-splash-glow'); if(old2) old2.remove();
-    var cols=Math.ceil(w/CELL)+1, rows=Math.ceil(h/CELL)+1;
-    var g=document.createElement('div'); g.className='fp-splash-grid';
-    g.style.setProperty('--fp-cols',cols); g.style.setProperty('--fp-cell',CELL+'px');
-    var frag=document.createDocumentFragment();
-    for(var i=0;i<cols*rows;i++){ var c=document.createElement('div'); c.className='fp-cell'; frag.appendChild(c); }
-    g.appendChild(frag);
-    var glow=document.createElement('div'); glow.className='fp-splash-glow';
-    r.insertBefore(glow,r.firstChild);
-    r.insertBefore(g,glow.nextSibling);
-    g.addEventListener('pointermove',function(e){
-      var rc=r.getBoundingClientRect();
-      r.style.setProperty('--fp-mx',(e.clientX-rc.left)+'px');
-      r.style.setProperty('--fp-my',(e.clientY-rc.top)+'px');
-      var t=document.elementFromPoint(e.clientX,e.clientY);
-      if(t && t.classList && t.classList.contains('fp-cell') && !t.classList.contains('fp-off')){
-        t.classList.add('fp-off');
-        (function(c){ setTimeout(function(){ c.classList.remove('fp-off'); },700); })(t);
+  // Abertura com rede de pontos: os pontos derivam, se ligam por linhas finas, e ao passar o mouse se afastam, se partem e formam novas ligações
+  var root=document.getElementById('fpDesktopSplash'); if(!root) return;
+  var cv=document.createElement('canvas'); cv.className='fp-net';
+  root.insertBefore(cv,root.firstChild);
+  var ctx=cv.getContext('2d');
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+  var nodes=[], temp=[], shoots=[];
+  var mouse={x:-9999,y:-9999,on:false};
+  var LINK=130, PUSH=150, lastSpawn=0, nextShoot=0, lastT=0, rafId=0;
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function mk(x,y,life){
+    return {x:x!=null?x:rnd(0,W), y:y!=null?y:rnd(0,H), vx:rnd(-.16,.16), vy:rnd(-.16,.16), r:rnd(.9,1.9), life:life||0, max:life||0, broken:0};
+  }
+  function resize(){
+    var r=root.getBoundingClientRect(); W=Math.round(r.width); H=Math.round(r.height);
+    if(!W||!H) return;
+    cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.max(42,Math.min(96,Math.round(W*H/20000)));
+    nodes=[]; for(var i=0;i<n;i++) nodes.push(mk());
+    temp=[]; shoots=[];
+  }
+  function spawnShoot(){
+    var fromLeft=Math.random()<.5;
+    var y=rnd(0,H*.6), sp=rnd(7,12), ang=rnd(.25,.5);
+    shoots.push({x:fromLeft?-60:W+60, y:y, vx:(fromLeft?1:-1)*sp*Math.cos(ang), vy:sp*Math.sin(ang), life:1});
+  }
+  function step(dt,now){
+    var f=dt/16.7;
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i];
+      if(mouse.on){
+        var dx=n.x-mouse.x, dy=n.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+        if(d<PUSH){
+          var k=(1-d/PUSH);
+          n.vx+=dx/d*k*.32*f; n.vy+=dy/d*k*.32*f;
+          n.broken=Math.min(1,n.broken+.08*f);
+        }
       }
-    });
+      n.broken=Math.max(0,n.broken-.02*f);
+      n.vx*=.995; n.vy*=.995;
+      var sp=Math.sqrt(n.vx*n.vx+n.vy*n.vy); if(sp>1.2){ n.vx*=1.2/sp; n.vy*=1.2/sp; }
+      if(sp<.08){ n.vx+=rnd(-.02,.02); n.vy+=rnd(-.02,.02); }
+      n.x+=n.vx*f; n.y+=n.vy*f;
+      if(n.x<-10){ n.x=-10; n.vx=Math.abs(n.vx); } if(n.x>W+10){ n.x=W+10; n.vx=-Math.abs(n.vx); }
+      if(n.y<-10){ n.y=-10; n.vy=Math.abs(n.vy); } if(n.y>H+10){ n.y=H+10; n.vy=-Math.abs(n.vy); }
+    }
+    // Novas ligações: pontos temporários nascem no caminho do mouse
+    if(mouse.on && now-lastSpawn>70 && temp.length<26){ temp.push(mk(mouse.x+rnd(-8,8),mouse.y+rnd(-8,8),1400)); lastSpawn=now; }
+    for(var t=temp.length-1;t>=0;t--){ var q=temp[t]; q.x+=q.vx*f; q.y+=q.vy*f; q.life-=dt; if(q.life<=0) temp.splice(t,1); }
+    // Estrelas cadentes atravessando a tela
+    if(!nextShoot) nextShoot=now+rnd(1800,3800);
+    if(now>nextShoot){ spawnShoot(); nextShoot=now+rnd(2600,5200); }
+    for(var s2=shoots.length-1;s2>=0;s2--){ var h=shoots[s2]; h.x+=h.vx*f; h.y+=h.vy*f; if(h.x<-120||h.x>W+120||h.y>H+120) shoots.splice(s2,1); }
   }
-  var r=root();
-  if(!r) return;
-  if('ResizeObserver' in window){
-    new ResizeObserver(function(){ build(); }).observe(r);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var all=nodes.concat(temp);
+    // Ligações
+    for(var i=0;i<all.length;i++){
+      var a=all[i];
+      for(var j=i+1;j<all.length;j++){
+        var b=all[j];
+        var dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d>LINK) continue;
+        var base=(1-d/LINK);
+        var fade=Math.min(1,(1-a.broken)*(1-b.broken));
+        if(a.max) fade*=Math.max(0,a.life/a.max);
+        if(b.max) fade*=Math.max(0,b.life/b.max);
+        ctx.strokeStyle='rgba(125,211,252,'+(base*.38*fade).toFixed(3)+')';
+        ctx.lineWidth=.8;
+        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      }
+    }
+    // Pontos
+    for(var k=0;k<all.length;k++){
+      var p=all[k];
+      var al=(1-p.broken*.5);
+      if(p.max) al*=Math.max(0,p.life/p.max);
+      ctx.fillStyle='rgba(147,197,253,'+(.55*al+.1).toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    }
+    // Estrelas cadentes
+    for(var m=0;m<shoots.length;m++){
+      var sh=shoots[m], len=60;
+      var g=ctx.createLinearGradient(sh.x,sh.y,sh.x-sh.vx*len/8,sh.y-sh.vy*len/8);
+      g.addColorStop(0,'rgba(186,230,253,.85)'); g.addColorStop(1,'rgba(186,230,253,0)');
+      ctx.strokeStyle=g; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.moveTo(sh.x,sh.y); ctx.lineTo(sh.x-sh.vx*len/8,sh.y-sh.vy*len/8); ctx.stroke();
+    }
+    // Brilho suave no mouse
+    if(mouse.on){
+      var rg=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,180);
+      rg.addColorStop(0,'rgba(56,189,248,.10)'); rg.addColorStop(1,'rgba(56,189,248,0)');
+      ctx.fillStyle=rg; ctx.fillRect(mouse.x-180,mouse.y-180,360,360);
+    }
   }
-  build();
+  function visivel(){ return getComputedStyle(root).display!=='none' && W>0; }
+  function loop(now){
+    rafId=requestAnimationFrame(loop);
+    var dt=lastT?Math.min(50,now-lastT):16; lastT=now;
+    if(!visivel()) return;
+    if(reduce){ if(!loop.once){ draw(); loop.once=true; } return; }
+    step(dt,now); draw();
+  }
+  root.addEventListener('pointermove',function(e){
+    var r=root.getBoundingClientRect();
+    mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; mouse.on=true;
+  });
+  root.addEventListener('pointerleave',function(){ mouse.on=false; mouse.x=-9999; mouse.y=-9999; });
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(root);
+  resize();
+  rafId=requestAnimationFrame(loop);
 })();
 </script>
 </body>

@@ -1,7 +1,9 @@
 {
-  "version": "4.1.52",
+  "version": "4.1.53",
   "releaseDate": "2026-12-15",
   "notes": [
+    "Abertura com rede de pontos animada: ao passar o mouse, os pontos se afastam, se partem e formam novas ligações",
+    "Estrelas cadentes atravessam a abertura de tempos em tempos",
     "Abertura com malha de células ao fundo: ao passar o mouse, as células se apagam e voltam devagar",
     "Rodapé da barra recolhida uniformizado: mesmo tamanho e estilo dos ícones do menu, sem cartão extra",
     "Versão do sistema discreta logo abaixo do ícone de status",
