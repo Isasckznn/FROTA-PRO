@@ -5509,6 +5509,9 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 #fpDesktopSplash .fp-dot{fill:#7dd3fc!important;filter:drop-shadow(0 0 6px rgba(56,189,248,.95))}
 #fpDesktopSplash .fp-dot-b,#fpDesktopSplash .fp-dot-c{fill:#bae6fd!important;filter:drop-shadow(0 0 5px rgba(56,189,248,.85))}
 </style>
+<style id="fp-v56-decoracao-canvas">
+#fpDesktopSplash .fp-abs{display:none!important}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5526,7 +5529,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.55</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.56</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6632,7 +6635,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.55 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.56 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6662,7 +6665,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.55';
+  const APP_VERSION = '4.1.56';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9325,8 +9328,70 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(now>nextShoot){ spawnShoot(); nextShoot=now+rnd(2600,5200); }
     for(var s2=shoots.length-1;s2>=0;s2--){ var h=shoots[s2]; h.x+=h.vx*f; h.y+=h.vy*f; if(h.x<-120||h.x>W+120||h.y>H+120) shoots.splice(s2,1); }
   }
-  function draw(){
+
+  // ===== Decoração antiga redesenhada no estilo da rede =====
+  var VB={w:800,h:600};
+  function mapP(X,Y){ var sc=Math.max(W/VB.w,H/VB.h); return [(W-VB.w*sc)/2+X*sc,(H-VB.h*sc)/2+Y*sc,sc]; }
+  var ROUTES=[
+    [[-20,470],[150,370],[250,560],[410,430]],
+    [[410,430],[570,300],[690,250],[830,330]],
+    [[-20,150],[170,240],[330,40],[500,140]],
+    [[500,140],[670,240],[720,300],[830,170]],
+    [[-20,300],[120,300],[260,230],[400,300]],
+    [[400,300],[540,370],[640,380],[830,300]]
+  ];
+  var RINGS=[170,250,330];
+  var CUBES=[[112,92,26],[652,418,34],[642,104,16]];
+  var DOTS=[[240,190,4],[560,500,5],[700,260,3.5]];
+  var flow=[], orbit=[];
+  for(var fr=0;fr<ROUTES.length;fr++){ for(var fk=0;fk<2;fk++) flow.push({r:fr,t:Math.random(),sp:0.00005+Math.random()*0.00006}); }
+  for(var oq=0;oq<RINGS.length;oq++){ for(var ok=0;ok<3;ok++) orbit.push({q:oq,a:Math.random()*6.283,sp:(oq%2?-1:1)*(0.00012+Math.random()*0.00008)}); }
+  function bez(P,t){ var u=1-t; return [u*u*u*P[0][0]+3*u*u*t*P[1][0]+3*u*t*t*P[2][0]+t*t*t*P[3][0], u*u*u*P[0][1]+3*u*u*t*P[1][1]+3*u*t*t*P[2][1]+t*t*t*P[3][1]]; }
+  function drawDeco(dt,now){
+    var i,m;
+    // trajetos curvos finos
+    for(i=0;i<ROUTES.length;i++){
+      var P=ROUTES[i], a=mapP(P[0][0],P[0][1]), b=mapP(P[1][0],P[1][1]), c=mapP(P[2][0],P[2][1]), d=mapP(P[3][0],P[3][1]);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.bezierCurveTo(b[0],b[1],c[0],c[1],d[0],d[1]);
+      ctx.strokeStyle='rgba(125,211,252,0.20)'; ctx.lineWidth=1; ctx.stroke();
+    }
+    // pontos viajando pelos trajetos
+    for(i=0;i<flow.length;i++){
+      var f=flow[i]; f.t+=f.sp*dt; if(f.t>1) f.t-=1;
+      var q=bez(ROUTES[f.r],f.t); m=mapP(q[0],q[1]);
+      ctx.fillStyle='rgba(186,230,253,0.95)'; ctx.shadowColor='rgba(56,189,248,0.9)'; ctx.shadowBlur=8;
+      ctx.beginPath(); ctx.arc(m[0],m[1],1.8,0,6.283); ctx.fill(); ctx.shadowBlur=0;
+    }
+    // anéis finos
+    var c0=mapP(400,300);
+    for(i=0;i<RINGS.length;i++){
+      ctx.beginPath(); ctx.arc(c0[0],c0[1],RINGS[i]*c0[2],0,6.283);
+      ctx.strokeStyle='rgba(125,211,252,'+(0.13-i*0.03).toFixed(3)+')'; ctx.lineWidth=1; ctx.stroke();
+    }
+    // pontos girando nas órbitas
+    for(i=0;i<orbit.length;i++){
+      var o=orbit[i]; o.a+=o.sp*dt; var R=RINGS[o.q]*c0[2];
+      var x=c0[0]+Math.cos(o.a)*R, y=c0[1]+Math.sin(o.a)*R;
+      ctx.fillStyle='rgba(147,197,253,0.9)'; ctx.shadowColor='rgba(56,189,248,0.9)'; ctx.shadowBlur=8;
+      ctx.beginPath(); ctx.arc(x,y,2,0,6.283); ctx.fill(); ctx.shadowBlur=0;
+    }
+    // cubos quadrados com contorno fino
+    for(i=0;i<CUBES.length;i++){
+      var cb=CUBES[i]; m=mapP(cb[0],cb[1]); var sz=cb[2]*m[2];
+      ctx.fillStyle='rgba(56,189,248,0.06)'; ctx.strokeStyle='rgba(125,211,252,0.45)'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.rect(m[0],m[1],sz,sz); ctx.fill(); ctx.stroke();
+    }
+    // bolinhas fixas que pulsam
+    var pulse=0.6+0.4*Math.sin(now/900);
+    for(i=0;i<DOTS.length;i++){
+      var dd=DOTS[i]; m=mapP(dd[0],dd[1]);
+      ctx.fillStyle='rgba(125,211,252,'+(0.55+0.4*pulse).toFixed(3)+')'; ctx.shadowColor='rgba(56,189,248,0.95)'; ctx.shadowBlur=10;
+      ctx.beginPath(); ctx.arc(m[0],m[1],dd[2]*m[2]*0.5,0,6.283); ctx.fill(); ctx.shadowBlur=0;
+    }
+  }
+  function draw(now,dt){
     ctx.clearRect(0,0,W,H);
+    drawDeco(dt||0,now||0);
     var all=nodes.concat(temp);
     // Ligações
     for(var i=0;i<all.length;i++){
@@ -9372,8 +9437,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     rafId=requestAnimationFrame(loop);
     var dt=lastT?Math.min(50,now-lastT):16; lastT=now;
     if(!visivel()) return;
-    if(reduce){ if(!loop.once){ draw(); loop.once=true; } return; }
-    step(dt,now); draw();
+    if(reduce){ if(!loop.once){ draw(now,0); loop.once=true; } return; }
+    step(dt,now); draw(now,dt);
   }
   root.addEventListener('pointermove',function(e){
     var r=root.getBoundingClientRect();
