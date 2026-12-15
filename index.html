@@ -5439,7 +5439,51 @@ html.fp-side-collapsed #fpSideToggle{transform:translateY(-50%) rotate(180deg)!i
 #fpAtualizacao .fpat-foot button:hover{filter:brightness(1.04)}
 }
 </style>
-<style id="fp-oculta-aviso-antigo">#fpUpdateBanner{display:none!important}</style></head>
+<style id="fp-oculta-aviso-antigo">#fpUpdateBanner{display:none!important}</style><style id="fp-v4132-cor-novidades-recolher">
+@media screen{
+/* Fundo claro cinza-azulado: substitui o degradê antigo do fundo */
+html:not([data-mode]) body,html:not([data-mode]) body.cp-presenting{background:#e6ebf2!important;background-image:none!important;background-color:#e6ebf2!important;color:#2c3b51!important}
+html:not([data-mode]) #view,html:not([data-mode]) .main,html:not([data-mode]) .content{background:transparent!important;background-image:none!important}
+
+/* Recolher com movimento escalonado nos itens e nos ícones */
+html.fp-side-collapsed .side .nav button .ico{transform:scale(1.06)}
+.side .nav button .ico{transition:transform .42s cubic-bezier(.34,1.56,.64,1),background-color .25s ease!important}
+.side .nav button{transition-delay:0ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(1){transition-delay:0ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(2){transition-delay:30ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(3){transition-delay:60ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(4){transition-delay:90ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(5){transition-delay:120ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(6){transition-delay:150ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(7){transition-delay:180ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(8){transition-delay:210ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(9){transition-delay:240ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(10){transition-delay:270ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(11){transition-delay:300ms}
+html.fp-side-collapsed .side .nav button:nth-of-type(12){transition-delay:330ms}
+
+/* Novidades desta versão: aparece após a atualização */
+#fpNovidades{position:fixed;inset:0;z-index:30000;background:rgba(20,32,50,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding-top:10vh;animation:fpAtIn .3s ease both}
+#fpNovidades .fpn{width:min(480px,92vw);background:#f5f7fa;border:1px solid #d3dce7;border-radius:22px;box-shadow:0 30px 70px -20px rgba(20,32,50,.5);overflow:hidden;position:relative;animation:fpAtUp .42s cubic-bezier(.22,1,.36,1) both}
+#fpNovidades .fpn-hero{padding:24px 22px 20px;background:linear-gradient(135deg,#1d4170 0%,#2f6fc4 100%);color:#fff;position:relative;overflow:hidden;cursor:move;user-select:none}
+#fpNovidades .fpn-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%)}
+#fpNovidades .fpn-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+#fpNovidades .fpn-title{font-size:22px;font-weight:800;margin-top:12px;letter-spacing:-.2px}
+#fpNovidades .fpn-ver{font-size:13px;opacity:.85;margin-top:4px}
+#fpNovidades .fpn-body{padding:18px 22px 6px}
+#fpNovidades .fpn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#fpNovidades .fpn-list li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:#34465e;background:#eef2f7;border:1px solid #dde5ef;border-radius:13px;padding:11px 13px;animation:fpAtUp .45s cubic-bezier(.22,1,.36,1) both}
+#fpNovidades .fpn-list li:nth-child(2){animation-delay:.06s}
+#fpNovidades .fpn-list li:nth-child(3){animation-delay:.12s}
+#fpNovidades .fpn-list li:nth-child(4){animation-delay:.18s}
+#fpNovidades .fpn-list li:nth-child(5){animation-delay:.24s}
+#fpNovidades .fpn-dot{width:22px;height:22px;border-radius:7px;flex:none;background:linear-gradient(135deg,#2f6fc4,#1d4f91);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+#fpNovidades .fpn-foot{display:flex;justify-content:flex-end;padding:16px 22px 20px}
+#fpNovidades .fpn-foot button{height:40px;padding:0 20px;border-radius:12px;border:0;background:linear-gradient(135deg,#2f6fc4,#1d4f91);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px -10px rgba(29,79,145,.7)}
+#fpNovidades .fpn-foot button:hover{filter:brightness(1.05)}
+}
+</style>
+</head>
 <body>
 <div class="layout">
 <aside class="side"><span class="side-bevel" aria-hidden="true"></span><div class="brand"><div class="brandicon" aria-label="FrotaPro"><svg aria-hidden="true" viewBox="0 0 64 52"><path d="M4 34h34V11H4zM38 20h11l10 11v3H38z"/><path d="M13 42a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm36 0a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M10 18h17M10 25h22M4 47h55"/><path d="M44 7h12M50 2v10"/></svg></div><div class="brandcopy"><b><span>FROTA</span><i>PRO</i></b><small>GESTÃO INTELIGENTE DE FROTAS</small><em>CONTROLE • DESEMPENHO • RESULTADOS</em></div></div>
@@ -5456,7 +5500,7 @@ html.fp-side-collapsed #fpSideToggle{transform:translateY(-50%) rotate(180deg)!i
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.31</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.32</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6562,7 +6606,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.31 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.32 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6592,7 +6636,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.31';
+  const APP_VERSION = '4.1.32';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9190,6 +9234,43 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   setInterval(verificar,300000);
   window.addEventListener('focus',verificar);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) verificar(); });
+})();
+</script>
+<script id="fp-novidades-versao">
+(function(){
+  'use strict';
+  var KEY='fp_novidades_vista';
+  function versaoLocal(){ var e=document.getElementById('fpSideVer'); return e ? e.textContent.trim() : ''; }
+  function esc(t){ return String(t).replace(/[<>&]/g,''); }
+  function mostrar(info){
+    if(document.getElementById('fpNovidades')) return;
+    var itens=(info.notes||[]).slice(0,6);
+    if(!itens.length) itens=['Melhorias e correções gerais no sistema.'];
+    var box=document.createElement('div'); box.id='fpNovidades';
+    box.innerHTML='<div class="fpn" role="dialog" aria-label="Novidades desta versão">'+
+      '<div class="fpn-hero"><span class="fpn-tag">Atualizado</span><div class="fpn-title">O que mudou</div><div class="fpn-ver">Versão '+esc(info.version)+' já está ativa</div></div>'+
+      '<div class="fpn-body"><ul class="fpn-list">'+itens.map(function(n){ return '<li><span class="fpn-dot">✓</span><span>'+esc(n)+'</span></li>'; }).join('')+'</ul></div>'+
+      '<div class="fpn-foot"><button type="button" data-nv="ok">Entendi</button></div></div>';
+    document.body.appendChild(box);
+    var card=box.querySelector('.fpn'), hero=box.querySelector('.fpn-hero'), drag=null;
+    hero.addEventListener('pointerdown',function(e){ var r=card.getBoundingClientRect(); drag={dx:e.clientX-r.left,dy:e.clientY-r.top}; card.style.position='fixed'; card.style.margin='0'; try{hero.setPointerCapture(e.pointerId);}catch(x){} });
+    hero.addEventListener('pointermove',function(e){ if(!drag) return; var w=card.offsetWidth,h=card.offsetHeight; card.style.left=Math.min(Math.max(8,e.clientX-drag.dx),innerWidth-w-8)+'px'; card.style.top=Math.min(Math.max(8,e.clientY-drag.dy),innerHeight-h-8)+'px'; });
+    hero.addEventListener('pointerup',function(){ drag=null; });
+    box.addEventListener('click',function(e){ if(e.target.closest('[data-nv="ok"]')) box.remove(); });
+  }
+  function verificar(){
+    var atual=versaoLocal(); if(!atual) return;
+    var vista=null; try{ vista=localStorage.getItem(KEY); }catch(e){}
+    if(vista===atual) return;
+    fetch('./version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+      if(!j) return;
+      try{ localStorage.setItem(KEY,atual); }catch(e){}
+      // Primeira instalação não mostra; nas próximas versões, mostra o que mudou
+      if(vista===null) return;
+      mostrar({version:atual,notes:j.notes||[]});
+    }).catch(function(){});
+  }
+  setTimeout(verificar,1500);
 })();
 </script>
 </body>

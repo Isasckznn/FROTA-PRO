@@ -1,10 +1,10 @@
 {
-  "version": "4.1.31",
+  "version": "4.1.32",
   "releaseDate": "2026-12-03",
   "notes": [
-    "Tema claro cinza-azulado, mais suave para os olhos; tema escuro removido",
-    "Recolher da barra lateral com animação suave, sem sobrepor textos",
-    "Janela central avisa quando há nova versão, com botão Atualizar agora (arrastável)",
-    "Verificação automática da versão a cada 5 minutos, mostrando aviso só quando há versão nova"
+    "Fundo do tema claro agora cinza-azulado frio, sem o degradê antigo",
+    "Ao recolher, os ícones e os itens se movem em sequência, com animação mais viva",
+    "Após atualizar, aparece a janela \"O que mudou\" com as novidades da versão",
+    "Janela de novidades pode ser arrastada pelo topo"
   ]
 }
