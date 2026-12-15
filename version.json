@@ -1,8 +1,8 @@
 {
-  "version": "4.1.33",
+  "version": "4.1.34",
   "releaseDate": "2026-12-03",
   "notes": [
-    "Janela de nova versão com entrada de destaque e botão Atualizar agora",
-    "Aviso de atualização volta depois de 30 minutos, se você escolher lembrar mais tarde"
+    "Tom claro mais suave, com cartões e barra superior menos brilhantes",
+    "Atalho Ctrl+Shift+U mostra a prévia da janela de atualização"
   ]
 }
