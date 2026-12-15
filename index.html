@@ -2,9 +2,7 @@
 
 <html lang="pt-BR">
 <head>
-<script id="fp-modo-inicial">
-(function(){try{var L=JSON.parse(localStorage.getItem('fp_look')||'{}');var m=L.mode;var d=(m==='escuro')||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.setAttribute('data-mode','dark');}}catch(e){}})();
-</script>
+
 
 <script id="fp-guarda-observadores">
 (function(){
@@ -5391,7 +5389,57 @@ html.fp-side-collapsed #fpSideToggle{transform:rotate(180deg)}
 .side{position:fixed}
 }
 </style>
-</head>
+<style id="fp-v4131-claro-recolher-atualizacao">
+@media screen{
+/* Tema claro cinza-azulado (frio), suave para os olhos */
+html:not([data-mode]) body{background:#e8edf3!important;color:#2c3b51!important}
+html:not([data-mode]) .top{background:rgba(243,246,250,.94)!important;border-bottom:1px solid #d3dce7!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html:not([data-mode]) .card,html:not([data-mode]) .fp-panel,html:not([data-mode]) .stat-card{background:#f5f7fa!important;border:1px solid #d3dce7!important;box-shadow:0 1px 2px rgba(30,45,70,.05),0 12px 26px -20px rgba(30,45,70,.28)!important;color:#2c3b51}
+html:not([data-mode]) .card h3,html:not([data-mode]) .fp-panel h3,html:not([data-mode]) .head h1{color:#1f2d42!important}
+html:not([data-mode]) .head p,html:not([data-mode]) .muted{color:#6b7a90!important}
+html:not([data-mode]) .tablewrap{background:#f5f7fa!important;border:1px solid #d3dce7!important;border-radius:14px!important}
+html:not([data-mode]) .tablewrap th{background:#e6ebf2!important;color:#4a5b72!important;border-color:#d3dce7!important}
+html:not([data-mode]) .tablewrap td{background:#f5f7fa!important;color:#2c3b51!important;border-color:#e0e6ef!important}
+html:not([data-mode]) .tablewrap tbody tr:nth-child(even) td{background:#eef2f7!important}
+html:not([data-mode]) input:not([type=checkbox]):not([type=radio]),html:not([data-mode]) select,html:not([data-mode]) textarea{background:#fbfcfe!important;color:#2c3b51!important;border-color:#cdd6e2!important}
+html:not([data-mode]) input:focus,html:not([data-mode]) select:focus{border-color:#7f9cc4!important;box-shadow:0 0 0 4px rgba(127,156,196,.18)!important}
+html:not([data-mode]) .soft{background:#eef2f7!important;color:#34465e!important;border:1px solid #d0d9e5!important}
+html:not([data-mode]) .modal{background:#f5f7fa!important}
+/* Botão de tema e opções de escuro removidos */
+#fpModeBtn{display:none!important}
+
+/* Recolher com animação suave e sem sobrepor textos */
+.side{transition:width .34s cubic-bezier(.22,1,.36,1),padding .34s cubic-bezier(.22,1,.36,1)!important}
+.main{transition:margin-left .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1)!important}
+.side .brand>div:last-child{transition:opacity .2s ease,max-width .34s cubic-bezier(.22,1,.36,1);max-width:200px;overflow:hidden;white-space:nowrap}
+html.fp-side-collapsed .side .brand>div:last-child{opacity:0;max-width:0}
+.side .nav button{transition:font-size .3s ease,color .25s ease,background-color .2s ease,transform .2s ease!important}
+.side .navlabel{transition:opacity .25s ease,height .3s ease,margin .3s ease}
+html.fp-side-collapsed .side .navlabel{opacity:0;height:6px;margin:12px 0 6px!important}
+#fpSideToggle{top:50%!important;transform:translateY(-50%)!important}
+html.fp-side-collapsed #fpSideToggle{transform:translateY(-50%) rotate(180deg)!important}
+
+/* Janela central de nova versão (padrão do sistema, arrastável) */
+#fpAtualizacao{position:fixed;inset:0;z-index:30000;background:rgba(20,32,50,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding-top:12vh;animation:fpAtIn .3s ease both}
+@keyframes fpAtIn{from{opacity:0}to{opacity:1}}
+#fpAtualizacao .fpat{width:min(460px,92vw);background:#f5f7fa;border:1px solid #d3dce7;border-radius:20px;box-shadow:0 30px 70px -20px rgba(20,32,50,.45);overflow:hidden;animation:fpAtUp .38s cubic-bezier(.22,1,.36,1) both;position:relative}
+@keyframes fpAtUp{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+#fpAtualizacao .fpat-head{padding:18px 20px 16px;background:linear-gradient(135deg,#1d4170,#132b4a);color:#fff;cursor:move;user-select:none;display:flex;align-items:center;gap:12px}
+#fpAtualizacao .fpat-ico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+#fpAtualizacao .fpat-ico svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fpAtualizacao .fpat-title{font-size:15px;font-weight:800;letter-spacing:.2px}
+#fpAtualizacao .fpat-sub{font-size:12px;opacity:.8;margin-top:2px}
+#fpAtualizacao .fpat-body{padding:18px 20px 6px}
+#fpAtualizacao .fpat-ver{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#34465e;background:#e6ebf2;border:1px solid #d0d9e5;padding:6px 11px;border-radius:999px;margin-bottom:12px}
+#fpAtualizacao .fpat-ver b{color:#1d4170}
+#fpAtualizacao ul{margin:0;padding-left:18px;color:#34465e;font-size:13px;line-height:1.6}
+#fpAtualizacao .fpat-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px 18px}
+#fpAtualizacao .fpat-foot button{height:38px;padding:0 16px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid #cdd6e2;background:#eef2f7;color:#34465e}
+#fpAtualizacao .fpat-foot button.go{background:linear-gradient(135deg,#2f6fc4,#1d4f91);color:#fff;border-color:#1d4f91;box-shadow:0 8px 18px -8px rgba(29,79,145,.6)}
+#fpAtualizacao .fpat-foot button:hover{filter:brightness(1.04)}
+}
+</style>
+<style id="fp-oculta-aviso-antigo">#fpUpdateBanner{display:none!important}</style></head>
 <body>
 <div class="layout">
 <aside class="side"><span class="side-bevel" aria-hidden="true"></span><div class="brand"><div class="brandicon" aria-label="FrotaPro"><svg aria-hidden="true" viewBox="0 0 64 52"><path d="M4 34h34V11H4zM38 20h11l10 11v3H38z"/><path d="M13 42a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm36 0a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M10 18h17M10 25h22M4 47h55"/><path d="M44 7h12M50 2v10"/></svg></div><div class="brandcopy"><b><span>FROTA</span><i>PRO</i></b><small>GESTÃO INTELIGENTE DE FROTAS</small><em>CONTROLE • DESEMPENHO • RESULTADOS</em></div></div>
@@ -5408,7 +5456,7 @@ html.fp-side-collapsed #fpSideToggle{transform:rotate(180deg)}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.30</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.31</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6514,7 +6562,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.30 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.31 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6544,7 +6592,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.30';
+  const APP_VERSION = '4.1.31';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9066,6 +9114,82 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function refresh(){ try{ garantirBotao(); marcarDicas(); }catch(e){} }
   refresh();
   setInterval(refresh,1500);
+})();
+</script>
+<script id="fp-claro-atualizacao-v4131">
+(function(){
+  'use strict';
+  // Tema claro fixo
+  try{
+    var L=JSON.parse(localStorage.getItem('fp_look')||'{}'); L.mode='claro'; localStorage.setItem('fp_look',JSON.stringify(L));
+    localStorage.setItem('fp_mode','claro');
+  }catch(e){}
+  function semEscuro(){ var h=document.documentElement; if(h.hasAttribute('data-mode')) h.removeAttribute('data-mode'); }
+  semEscuro();
+  new MutationObserver(semEscuro).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+  window.fpSetMode=function(){ semEscuro(); };
+  function limparAparencia(){
+    document.querySelectorAll('#fpAparenciaSlot .fpa-block').forEach(function(b){
+      var t=b.querySelector('.fpa-title');
+      if(t && /Modo geral/i.test(t.textContent||'')) b.remove();
+    });
+    document.querySelectorAll('#fpAparenciaSlot [data-fa="preset"][data-fv="noite"],#fpAparenciaSlot [data-fa="preset"][data-fv="grafite"]').forEach(function(x){ x.remove(); });
+  }
+
+  // Verificação de atualização: só mostra a janela se houver versão nova
+  function parse(v){ return String(v).replace(/^v/,'').split('.').map(function(n){ return parseInt(n,10)||0; }); }
+  function maior(a,b){ for(var i=0;i<3;i++){ var x=a[i]||0,y=b[i]||0; if(x!==y) return x>y; } return false; }
+  function versaoLocal(){ var e=document.getElementById('fpSideVer'); return e ? e.textContent.trim() : '0.0.0'; }
+  var mostrando=false;
+  function mostrar(info){
+    if(mostrando || document.getElementById('fpAtualizacao')) return;
+    mostrando=true;
+    var lista=(info.notes||[]).slice(0,6).map(function(n){ return '<li>'+String(n).replace(/[<>&]/g,'')+'</li>'; }).join('') || '<li>Melhorias e correções gerais.</li>';
+    var box=document.createElement('div');
+    box.id='fpAtualizacao';
+    box.innerHTML='<div class="fpat" role="dialog" aria-label="Nova versão disponível">'+
+      '<div class="fpat-head"><div class="fpat-ico"><svg viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg></div>'+
+      '<div><div class="fpat-title">Nova versão disponível</div><div class="fpat-sub">Atualize para receber as melhorias</div></div></div>'+
+      '<div class="fpat-body"><span class="fpat-ver">Versão atual <b>'+versaoLocal()+'</b> &rarr; nova <b>'+String(info.version).replace(/[<>&]/g,'')+'</b></span>'+
+      '<ul>'+lista+'</ul></div>'+
+      '<div class="fpat-foot"><button type="button" data-at="later">Mais tarde</button><button type="button" class="go" data-at="go">Atualizar agora</button></div></div>';
+    document.body.appendChild(box);
+    var card=box.querySelector('.fpat'), head=box.querySelector('.fpat-head'), drag=null;
+    head.addEventListener('pointerdown',function(e){
+      var r=card.getBoundingClientRect(); drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+      card.style.position='fixed'; card.style.margin='0';
+      try{ head.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    head.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      var w=card.offsetWidth,h=card.offsetHeight;
+      card.style.left=Math.min(Math.max(8,e.clientX-drag.dx),innerWidth-w-8)+'px';
+      card.style.top=Math.min(Math.max(8,e.clientY-drag.dy),innerHeight-h-8)+'px';
+    });
+    head.addEventListener('pointerup',function(){ drag=null; });
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('[data-at]'); if(!b) return;
+      if(b.getAttribute('data-at')==='go'){ location.reload(); return; }
+      try{ localStorage.setItem('fp_upd_dismiss',String(info.version)); }catch(err){}
+      box.remove(); mostrando=false;
+    });
+  }
+  function verificar(){
+    fetch('./version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+      if(!j || !j.version) return;
+      if(!maior(parse(j.version),parse(versaoLocal()))) return;
+      var dispensada=null; try{ dispensada=localStorage.getItem('fp_upd_dismiss'); }catch(e){}
+      if(dispensada===String(j.version)) return;
+      mostrar(j);
+    }).catch(function(){});
+  }
+  function atualizar(){ semEscuro(); limparAparencia(); }
+  atualizar();
+  setInterval(atualizar,1200);
+  setTimeout(verificar,4000);
+  setInterval(verificar,300000);
+  window.addEventListener('focus',verificar);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) verificar(); });
 })();
 </script>
 </body>
