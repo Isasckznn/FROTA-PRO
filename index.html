@@ -5502,7 +5502,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.44</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.43</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6608,7 +6608,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.44 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.43 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6638,7 +6638,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.44';
+  const APP_VERSION = '4.1.43';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9425,13 +9425,13 @@ body .side.side .brand .brandicon::before{
   background:linear-gradient(150deg,color-mix(in srgb,var(--fx-a) 80%,#fff),transparent 45%,transparent 60%,color-mix(in srgb,var(--fx-a) 55%,transparent));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)
 }
-body .side.side .brand .brandicon::after{content:none!important;display:none!important}
-/* hover da marca: o caminhão "arranca" e o PRO acende (sem brilho atravessando o texto) */
-body .side.side .brand:hover .brandicon{transform:translateY(-1px)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fx-a) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -12px var(--fx-a)!important}
-body .side.side .brand:hover .brandicon svg{animation:fxDrive .85s var(--fx-spring) both!important}
-body .side.side .brandcopy b i{transition:filter .4s ease}
-body .side.side .brand:hover .brandcopy b i{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--fx-a) 80%,transparent))}
-@keyframes fxDrive{0%{transform:translateX(0)}30%{transform:translateX(-4px)}65%{transform:translateX(4px)}100%{transform:translateX(0)}}
+body .side.side .brand .brandicon::after{
+  content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);
+  transform:translateX(-120%);transition:transform .9s var(--fx-out)
+}
+body .side.side .brand:hover .brandicon{transform:scale(1.05) rotate(-2deg)!important}
+body .side.side .brand:hover .brandicon::after{transform:translateX(120%)}
 body .side.side .brand .brandicon svg{display:block!important;width:32px!important;height:32px!important;stroke:var(--sx-t1)!important;stroke-width:1.9!important;fill:none!important;
   filter:drop-shadow(0 0 8px color-mix(in srgb,var(--fx-a) 65%,transparent))!important;transition:none!important}
 body .side.side .brandcopy{min-width:0;flex:1;overflow:hidden;white-space:nowrap;
@@ -9558,7 +9558,7 @@ body .side.side .fp-version-card.fp-upd-on #fpSideStatus{color:#fff!important;fo
 /* ---------- Botão de recolher (fora da barra, na borda) ---------- */
 #fpSideToggle{
   position:fixed!important;top:38px!important;left:calc(var(--fx-w) - 15px)!important;right:auto!important;transform:none!important;
-  z-index:40;width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  z-index:60;width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
   color:#e9f1fc;border:1px solid rgba(255,255,255,.16)!important;
   background:linear-gradient(145deg,color-mix(in srgb,var(--fx-a) 30%,#13294a),#0b1a31)!important;
   box-shadow:0 10px 22px -8px rgba(2,8,20,.8),inset 0 1px 0 rgba(255,255,255,.18)!important;
@@ -9566,7 +9566,6 @@ body .side.side .fp-version-card.fp-upd-on #fpSideStatus{color:#fff!important;fo
 }
 html.fp-side-collapsed #fpSideToggle{left:calc(var(--fx-wc) - 15px)!important;transform:none!important}
 #fpSideToggle:hover{border-color:color-mix(in srgb,var(--fx-a) 70%,#fff)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--fx-a) 22%,transparent),0 10px 22px -8px rgba(2,8,20,.8)!important}
-html.fp-lock #fpSideToggle,html.fpx-lock #fpSideToggle{opacity:0!important;pointer-events:none!important}
 #fpSideToggle:active{transform:scale(.92)!important}
 #fpSideToggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;
   transition:transform .7s var(--fx-spring)}
@@ -9660,133 +9659,6 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
   body .side.side,html body .main,#fpSideToggle,.fx-glider,body .side.side .nav.nav button .fp-lbl,body .side.side .brandcopy{transition-duration:.01s!important}
   html.fp-side-closing body .side.side .nav.nav button .ico,html.fp-side-opening body .side.side .nav.nav button .ico,.fx-sweep::before{animation:none!important}
 }
-
-</style>
-<style id="fp-v4144-sistema-elite">
-/* ==========================================================================
-   FrotaPro 4.1.44 · Sistema todo no novo design (acompanha a barra lateral)
-   Respeita as opções de Aparência: cada bloco só vale quando a opção está em "padrão".
-   ========================================================================== */
-@media screen{
-html{
-  --el-bg-1:#eef2f8;--el-bg-2:#e2e9f4;--el-card:#ffffff;--el-card-2:#f4f7fc;
-  --el-line:rgba(16,35,63,.09);--el-line2:rgba(16,35,63,.15);--el-ink:#14223c;--el-mut:#58708f;
-  --el-sh:0 1px 2px rgba(16,35,63,.05),0 18px 38px -24px rgba(16,35,63,.3);
-  --el-sh-h:0 1px 2px rgba(16,35,63,.06),0 26px 46px -24px color-mix(in srgb,var(--fx-a) 50%,rgba(16,35,63,.45));
-  --el-tint:color-mix(in srgb,var(--fx-a) 9%,transparent);
-}
-html[data-mode="dark"]{
-  --el-bg-1:#081221;--el-bg-2:#0b192d;--el-card:#0f1e35;--el-card-2:#0b1a31;
-  --el-line:rgba(255,255,255,.08);--el-line2:rgba(255,255,255,.15);--el-ink:#e8f0fc;--el-mut:#93a9c8;
-  --el-sh:0 1px 2px rgba(0,0,0,.35),0 20px 42px -24px rgba(0,0,0,.75);
-  --el-sh-h:0 1px 2px rgba(0,0,0,.4),0 28px 50px -24px color-mix(in srgb,var(--fx-a) 55%,rgba(0,0,0,.7));
-  --el-tint:color-mix(in srgb,var(--fx-a) 14%,transparent);
-}
-::selection{background:color-mix(in srgb,var(--fx-a) 30%,transparent)}
-*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fx-a) 40%,#9db0cb) transparent}
-
-/* ---------- fundo ---------- */
-html body{background:var(--el-bg-1)!important}
-html body .main{
-  background:
-    radial-gradient(900px 520px at 8% -6%,color-mix(in srgb,var(--fx-a) 11%,transparent),transparent 70%),
-    radial-gradient(760px 520px at 100% 100%,color-mix(in srgb,var(--fx-a2) 9%,transparent),transparent 70%),
-    linear-gradient(180deg,var(--el-bg-1),var(--el-bg-2))!important}
-html body #view{background:transparent!important}
-
-/* ---------- barra superior ---------- */
-html[data-a-header="padrao"] body header.top{
-  background:color-mix(in srgb,var(--el-bg-1) 76%,transparent)!important;
-  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
-  border-bottom:1px solid var(--el-line)!important;box-shadow:none!important}
-html body header.top #crumb{font-weight:700;letter-spacing:.01em;color:var(--el-ink)}
-html body header.top #crumb::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;
-  background:var(--fx-a);box-shadow:0 0 0 4px color-mix(in srgb,var(--fx-a) 18%,transparent);vertical-align:1px}
-html body .fp-tools .fp-tool{
-  background:var(--el-card)!important;border:1px solid var(--el-line)!important;border-radius:13px!important;color:var(--el-mut)!important;
-  box-shadow:0 1px 2px rgba(16,35,63,.05)!important;
-  transition:border-color .2s,background-color .2s,color .2s,box-shadow .25s!important}
-html body .fp-tools .fp-tool:hover{border-color:color-mix(in srgb,var(--fx-a) 50%,transparent)!important;color:var(--el-ink)!important;
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--fx-a) 12%,transparent)!important}
-html body header.top .avatar{background:linear-gradient(145deg,color-mix(in srgb,var(--fx-a) 85%,#fff),var(--fx-a2))!important;color:#fff!important;
-  box-shadow:0 0 0 3px var(--el-card),0 0 0 4px color-mix(in srgb,var(--fx-a) 45%,transparent),0 8px 16px -6px var(--fx-a)!important}
-
-/* ---------- títulos de página ---------- */
-html body #view .head h1{font-weight:800;letter-spacing:-.028em;color:var(--el-ink)}
-html body #view .head h1::before{width:5px!important;border-radius:6px!important;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--fx-a) 55%,#fff),var(--fx-a) 45%,var(--fx-a2))!important;
-  box-shadow:0 0 18px color-mix(in srgb,var(--fx-a) 55%,transparent)}
-html body #view .head p{color:var(--el-mut)}
-
-/* ---------- cartões e painéis ---------- */
-html[data-a-cards="padrao"] body #view .card{
-  background:linear-gradient(180deg,var(--el-card),var(--el-card-2))!important;
-  border:1px solid var(--el-line)!important;border-radius:20px!important;box-shadow:var(--el-sh)!important;
-  transition:border-color .25s,box-shadow .3s!important}
-html[data-a-cards="padrao"] body #view .card:hover{border-color:color-mix(in srgb,var(--fx-a) 28%,var(--el-line))!important;box-shadow:var(--el-sh-h)!important}
-html[data-a-cards="padrao"] body #view .card::before{height:3px!important;left:22px!important;right:22px!important;top:0!important;border-radius:0 0 6px 6px!important;
-  background:linear-gradient(90deg,transparent,var(--fx-a) 22%,color-mix(in srgb,var(--fx-a) 55%,#fff) 50%,var(--fx-a) 78%,transparent)!important;opacity:.85}
-html[data-a-panels="padrao"] body #view .fp-panel,html[data-a-panels="padrao"] body #view .dash-panel,html[data-a-panels="padrao"] body #view .fp-periodbar{
-  background:linear-gradient(180deg,var(--el-card),var(--el-card-2))!important;
-  border:1px solid var(--el-line)!important;border-radius:20px!important;box-shadow:var(--el-sh)!important;
-  transition:border-color .25s,box-shadow .3s!important}
-html[data-a-panels="padrao"] body #view .fp-panel:hover{border-color:color-mix(in srgb,var(--fx-a) 28%,var(--el-line))!important;box-shadow:var(--el-sh-h)!important}
-html body #view .fp-panel-icon,html body #view .fp-period-icon{
-  background:linear-gradient(145deg,color-mix(in srgb,var(--fx-a) 18%,var(--el-card)),color-mix(in srgb,var(--fx-a) 6%,var(--el-card)))!important;
-  color:var(--fx-a)!important;border-radius:13px!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fx-a) 22%,transparent)!important}
-html[data-a-panels="padrao"] body #view .fp-kpi{border-radius:20px!important;
-  transition:transform .35s var(--fx-out),box-shadow .35s!important;
-  box-shadow:0 1px 2px rgba(16,35,63,.1),0 22px 40px -24px rgba(16,35,63,.55)!important}
-html[data-a-panels="padrao"] body #view .fp-kpi:hover{transform:translateY(-3px)!important;
-  box-shadow:0 1px 2px rgba(16,35,63,.1),0 30px 50px -22px color-mix(in srgb,var(--fx-a) 60%,rgba(16,35,63,.6))!important}
-html body #view .notice{border-radius:16px!important;border:1px solid color-mix(in srgb,var(--fx-a) 20%,var(--el-line))!important;
-  background:linear-gradient(100deg,color-mix(in srgb,var(--fx-a) 8%,var(--el-card)),var(--el-card) 65%)!important;color:var(--el-ink)}
-
-/* ---------- botões ---------- */
-html body button.primary,html body .btn.primary{
-  background:linear-gradient(135deg,color-mix(in srgb,var(--fx-a) 82%,#fff) -30%,var(--fx-a) 42%,var(--fx-a2) 130%)!important;
-  border:0!important;border-radius:13px!important;color:#fff!important;font-weight:700!important;letter-spacing:.005em;
-  box-shadow:0 14px 26px -14px var(--fx-a),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -6px 12px rgba(0,0,0,.12)!important;
-  transition:transform .25s var(--fx-out),box-shadow .25s,filter .2s!important}
-html body button.primary:hover,html body .btn.primary:hover{transform:translateY(-1px);filter:brightness(1.07);
-  box-shadow:0 18px 30px -14px var(--fx-a),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.12)!important}
-html body button.primary:active{transform:translateY(0) scale(.985)}
-html body #view button.soft,html body #view button.small:not(.primary):not(.danger),html body #view .fp-compare-btn,html body #view .actions button:not(.primary):not(.danger){
-  background:var(--el-card)!important;border:1px solid var(--el-line2)!important;border-radius:12px!important;color:var(--el-ink)!important;
-  box-shadow:0 1px 2px rgba(16,35,63,.06)!important;
-  transition:border-color .2s,background-color .2s,box-shadow .25s,transform .25s var(--fx-out)!important}
-html body #view button.soft:hover,html body #view button.small:not(.primary):not(.danger):hover,html body #view .fp-compare-btn:hover,html body #view .actions button:not(.primary):not(.danger):hover{
-  border-color:color-mix(in srgb,var(--fx-a) 55%,transparent)!important;background:color-mix(in srgb,var(--fx-a) 7%,var(--el-card))!important;
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--fx-a) 11%,transparent)!important;transform:translateY(-1px)}
-
-/* ---------- campos ---------- */
-html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),html body select,html body textarea{
-  border-radius:12px!important;border:1px solid var(--el-line2)!important;background-color:var(--el-card)!important;color:var(--el-ink);
-  transition:border-color .2s,box-shadow .25s!important}
-html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):hover,html body select:hover,html body textarea:hover{
-  border-color:color-mix(in srgb,var(--fx-a) 35%,var(--el-line2))!important}
-html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):focus,html body select:focus,html body textarea:focus{
-  outline:0!important;border-color:var(--fx-a)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--fx-a) 18%,transparent)!important}
-html body input[type=checkbox],html body input[type=radio]{accent-color:var(--fx-a)}
-
-/* ---------- tabelas ---------- */
-html[data-a-tables="padrao"] body #view .tablewrap{border-radius:20px!important;border:1px solid var(--el-line)!important;
-  background:var(--el-card)!important;box-shadow:var(--el-sh)!important}
-html[data-a-tables="padrao"] body #view table th{
-  background:linear-gradient(180deg,var(--el-card-2),color-mix(in srgb,var(--fx-a) 5%,var(--el-card-2)))!important;
-  color:var(--el-mut)!important;font-size:10.5px!important;font-weight:800!important;letter-spacing:.13em!important;text-transform:uppercase;
-  border-bottom:1px solid var(--el-line2)!important}
-html[data-a-tables="padrao"] body #view table td{border-bottom:1px solid var(--el-line)!important}
-html[data-a-tables="padrao"] body #view table tbody tr{transition:background-color .2s}
-html[data-a-tables="padrao"] body #view table tbody tr:hover td{background:var(--el-tint)!important}
-
-/* ---------- janelas (modais) ---------- */
-html body .modal{border-radius:24px!important;border:1px solid var(--el-line)!important;
-  box-shadow:0 60px 120px -34px rgba(6,16,36,.6),0 0 0 1px rgba(255,255,255,.04)!important}
-html body .modal::before{content:"";position:absolute;left:26px;right:26px;top:0;height:3px;border-radius:0 0 6px 6px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,var(--fx-a) 22%,color-mix(in srgb,var(--fx-a) 55%,#fff) 50%,var(--fx-a) 78%,transparent)}
-}
-@media(prefers-reduced-motion:reduce){html body button.primary,html body .fp-kpi{transition:none!important}}
 
 </style>
 <style id="fp-v4141-aviso-cinema">
@@ -10176,7 +10048,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
 <script id="fp-v4141-aviso-js">
 (function(){
   'use strict';
-  /* FrotaPro 4.1.44 · Central de avisos de versão
+  /* FrotaPro 4.1.43 · Central de avisos de versão
      - consulta o version.json publicado no GitHub a cada 30 s (e ao voltar para a aba / reconectar)
      - ao achar versão maior, abre sozinho uma janela cinematográfica no centro da tela
      - depois de atualizar, mostra "Atualização concluída" com o resumo das melhorias */
@@ -10385,7 +10257,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   }
   window.fpMostrarForcado=window.fpPreviewAtualizacao=function(){
     if(el) return;
-    var cur=localV()||'4.1.44', p=parts(cur); p[2]=(p[2]||0)+1;
+    var cur=localV()||'4.1.43', p=parts(cur); p[2]=(p[2]||0)+1;
     notasReais(function(n){
       if(el) return;
       build({version:p.join('.'),current:cur,preview:true,notes:n});
@@ -10394,7 +10266,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   };
   window.fpPreviewConcluido=function(){
     if(el) return;
-    var cur=localV()||'4.1.44';
+    var cur=localV()||'4.1.43';
     notasReais(function(n){ if(!el) build({done:true,version:cur,notes:n}); });
   };
   document.addEventListener('keydown',function(e){ if(el && e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); } },true);
