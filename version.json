@@ -1,9 +1,9 @@
 {
-  "version": "4.1.49",
+  "version": "4.1.51",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Truck da marca com carroceria mais baixa, com laterais rebaixadas",
-    "Pneus realistas, com banda de rodagem, flanco, roda e parafusos, em proporção com o truck",
-    "O truck continua andando o tempo todo e acelera ao recolher ou expandir a barra"
+    "Rodapé da barra recolhida uniformizado: mesmo tamanho e estilo dos ícones do menu, sem cartão extra",
+    "Versão do sistema discreta logo abaixo do ícone de status",
+    "Quando há atualização, o ícone vira uma seta pulsante na cor do tema"
   ]
 }

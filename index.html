@@ -5502,7 +5502,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.49</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.51</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6608,7 +6608,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.49 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.51 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6638,7 +6638,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.49';
+  const APP_VERSION = '4.1.51';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9691,6 +9691,35 @@ html.fp-side-closing .fx-truck,html.fp-side-opening .fx-truck{animation:fxLunge 
 html[data-a-side="claro"] body .side.side .brand .brandicon{background:linear-gradient(145deg,#1b3d69,#0f2745)!important}
 }
 @media screen{.fx-truck .fx-wheel circle[stroke="none"]{stroke:none!important;stroke-width:0!important}}
+/* ===== rodapé recolhido ===== */
+@media screen{
+body .side.side .fp-version-card .fx-ic,body .side.side .fp-version-card .fx-vtag{display:none}
+body .side.side .fp-version-card .fx-ic{position:relative;place-items:center;width:30px;height:30px;border-radius:10px;color:#cfe0fb;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+body .side.side .fp-version-card .fx-ic svg{width:17px;height:17px;display:block}
+body .side.side .fp-version-card .fx-ic-up{display:none}
+body .side.side .fp-version-card .fx-st{position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#34d399;
+  box-shadow:0 0 0 2px #0c2342,0 0 9px rgba(52,211,153,.8)}
+body .side.side .fp-version-card .fx-vtag{font:700 8.5px/1 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.02em;color:var(--sx-t3);text-align:center;white-space:nowrap}
+html.fp-side-collapsed body .side.side .sidefoot.fp-version-card{padding:10px 0 9px!important;display:flex!important;flex-direction:column;align-items:center;gap:7px}
+html.fp-side-collapsed body .side.side .fp-version-card .fx-ic{display:grid}
+html.fp-side-collapsed body .side.side .fp-version-card .fx-vtag{display:block;animation:fxFadeIn .5s .35s both}
+html.fp-side-collapsed body .side.side .fp-version-card .fp-ver-dot{display:none!important}
+html.fp-side-collapsed body .side.side .fp-version-card.fp-upd-on .fx-ic{color:#fff;background:linear-gradient(145deg,var(--fx-a),var(--fx-a2));box-shadow:0 0 0 3px color-mix(in srgb,var(--fx-a) 28%,transparent),0 8px 18px -6px var(--fx-a);animation:fxDotPing 1.6s ease-in-out infinite}
+html.fp-side-collapsed body .side.side .fp-version-card.fp-upd-on .fx-ic-ok{display:none}
+html.fp-side-collapsed body .side.side .fp-version-card.fp-upd-on .fx-ic-up{display:block}
+html.fp-side-collapsed body .side.side .fp-version-card.fp-upd-on .fx-st{background:#fff;box-shadow:0 0 0 2px var(--fx-a2)}
+html.fp-side-collapsed body .side.side .fp-version-card.fp-upd-on .fx-vtag{color:#fff}
+html.fp-side-collapsed body .side.side .sidefoot.fp-version-card{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0 2px!important;gap:6px;transform:none!important;overflow:visible}
+html.fp-side-collapsed body .side.side .sidefoot.fp-version-card:hover{background:none!important;transform:none!important}
+html.fp-side-collapsed body .side.side .fp-version-card .fx-ic{width:36px;height:36px;border-radius:12px;color:var(--sx-t2);background:var(--sx-glass);box-shadow:inset 0 0 0 1px var(--sx-hair);transition:background .35s ease,color .25s ease}
+html.fp-side-collapsed body .side.side .sidefoot.fp-version-card:hover .fx-ic{background:var(--sx-glass2);color:var(--sx-t1)}
+html.fp-side-collapsed body .side.side .fp-version-card .fx-ic svg{width:18px;height:18px;stroke-width:1.8}
+html.fp-side-collapsed body .side.side .fp-version-card .fx-st{right:-2px;top:-2px;width:8px;height:8px;box-shadow:0 0 0 2px #0e2548,0 0 8px rgba(52,211,153,.7)}
+html.fp-side-collapsed body .side.side .fp-version-card .fp-ver-row{width:100%;justify-content:center!important;margin:0 0 0 10px!important;padding:0!important}
+html.fp-side-collapsed body .side.side .fp-version-card .fx-vtag{margin-left:2px}
+@keyframes fxFadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
 @media (prefers-reduced-motion:reduce){.fx-truck *{animation:none!important}}
 @media screen and (max-width:760px){body .side.side .brand .brandicon{cursor:default!important}}
 
@@ -10219,13 +10248,30 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   /* sem modo escuro: o sistema fica sempre no tema claro */
   function noDark(){ try{ localStorage.setItem('fp_mode','claro'); }catch(e){} if(root.hasAttribute('data-mode')) root.removeAttribute('data-mode'); var m=document.getElementById('fpModeBtn'); if(m) m.remove(); }
   noDark(); setInterval(noDark,700);
+
+  /* rodapé recolhido: ícone de status + versão */
+  var IC_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.5-3.1 8.3-7.5 9.4-4.4-1.1-7.5-4.9-7.5-9.4V6z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.9"/></svg>';
+  var IC_UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/><path d="M5 20h14"/></svg>';
+  function footIcon(){
+    var card=document.querySelector('.side .fp-version-card'); if(!card) return;
+    var row=card.querySelector('.fp-ver-row'); if(!row) return;
+    if(!card.querySelector('.fx-ic')){
+      var ic=document.createElement('span'); ic.className='fx-ic';
+      ic.innerHTML='<span class="fx-ic-ok">'+IC_OK+'</span><span class="fx-ic-up">'+IC_UP+'</span><em class="fx-st"></em>';
+      row.insertBefore(ic,row.firstChild);
+      var t=document.createElement('span'); t.className='fx-vtag'; card.appendChild(t);
+    }
+    var v=document.getElementById('fpSideVer'), t2=card.querySelector('.fx-vtag');
+    if(v&&t2){ var m=(v.textContent||'').match(/\d+(?:\.\d+)+/); var x=m?'v'+m[0]:''; if(t2.textContent!==x) t2.textContent=x; }
+  }
+  footIcon(); setInterval(footIcon,700);
   setInterval(function(){ try{ prep(); build(); }catch(e){} },2500);
 })();
 </script>
 <script id="fp-v4141-aviso-js">
 (function(){
   'use strict';
-  /* FrotaPro 4.1.49 · Central de avisos de versão
+  /* FrotaPro 4.1.51 · Central de avisos de versão
      - consulta o version.json publicado no GitHub a cada 30 s (e ao voltar para a aba / reconectar)
      - ao achar versão maior, abre sozinho uma janela cinematográfica no centro da tela
      - depois de atualizar, mostra "Atualização concluída" com o resumo das melhorias */
@@ -10434,7 +10480,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   }
   window.fpMostrarForcado=window.fpPreviewAtualizacao=function(){
     if(el) return;
-    var cur=localV()||'4.1.49', p=parts(cur); p[2]=(p[2]||0)+1;
+    var cur=localV()||'4.1.51', p=parts(cur); p[2]=(p[2]||0)+1;
     notasReais(function(n){
       if(el) return;
       build({version:p.join('.'),current:cur,preview:true,notes:n});
@@ -10443,7 +10489,7 @@ html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
   };
   window.fpPreviewConcluido=function(){
     if(el) return;
-    var cur=localV()||'4.1.49';
+    var cur=localV()||'4.1.51';
     notasReais(function(n){ if(!el) build({done:true,version:cur,notes:n}); });
   };
   document.addEventListener('keydown',function(e){ if(el && e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); } },true);
