@@ -1,12 +1,11 @@
 {
-  "version": "4.1.41",
+  "version": "4.1.42",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Barra lateral redesenhada: visual premium em vidro escuro, indicador deslizante no item ativo e brilho que acompanha o mouse",
-    "Recolher com animação coreografada: rótulos somem em cascata, ícones pulam em onda e uma varredura de luz percorre o menu (atalho Ctrl+B)",
-    "Dicas flutuantes elegantes ao passar o mouse sobre os ícones com o menu recolhido",
-    "Aviso de atualização cinematográfico: abre sozinho no centro da tela, com efeitos, lista das melhorias e barra de progresso",
-    "Detecção mais rápida: o sistema consulta o GitHub a cada 30 segundos e avisa assim que a nova versão é publicada",
-    "Tela de Atualização concluída com o resumo do que mudou na nova versão"
+    "Aviso de nova versão maior e retangular, em azul-ciano com efeito pulsante",
+    "Corrigido: as janelas de atualização agora rolam a lista de melhorias e respondem ao clique normalmente",
+    "Tela Tudo pronto permite rolar o que há de novo e concluir em Começar a usar",
+    "Emblema do FrotaPro refeito em vidro, mais limpo e elegante",
+    "Sem confetes: o destaque agora é o card pulsante com ondas de luz"
   ]
 }
