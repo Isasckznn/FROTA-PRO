@@ -1,9 +1,8 @@
 {
-  "version": "4.1.35",
+  "version": "4.1.38",
   "releaseDate": "2026-12-03",
   "notes": [
-    "Aviso de atualização aparece sozinho quando há versão nova, com anel de destaque",
-    "Rodapé da barra mostra \"Atualização disponível\" e abre a janela ao clicar",
-    "Tom claro um pouco mais marcado"
+    "Atualização disponível agora aparece no centro da tela, com destaque e pedido de atualização",
+    "Ao atualizar, salve o que estiver fazendo: o programa reinicia"
   ]
 }
