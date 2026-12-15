@@ -5613,6 +5613,19 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 #fpUpdFloat{display:none!important}
 }
 </style>
+<style id="fp-v4139-janela-detalhada">
+@media screen{
+#fpForce .fpf-card{max-height:calc(100vh - 40px);overflow:auto;overscroll-behavior:contain}
+#fpForce .fpf-list{position:relative;list-style:none;margin:0 0 22px;padding:0;text-align:left;max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+#fpForce .fpf-list li{font-size:13.5px;line-height:1.5;color:#34465e;background:#f1f4f9;border:1px solid #dbe3ee;border-radius:12px;padding:10px 13px;animation:fpfUp .45s ease both}
+#fpForce .fpf-list li:nth-child(2){animation-delay:.05s}
+#fpForce .fpf-list li:nth-child(3){animation-delay:.1s}
+#fpForce .fpf-list li:nth-child(4){animation-delay:.15s}
+#fpForce .fpf-list li:nth-child(5){animation-delay:.2s}
+#fpForce .fpf-list li:nth-child(6){animation-delay:.25s}
+#fpForce .fpf-list li:nth-child(n+7){animation-delay:.3s}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5630,7 +5643,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.38</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.39</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6736,7 +6749,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.38 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.39 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6766,7 +6779,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.38';
+  const APP_VERSION = '4.1.39';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9355,7 +9368,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }).catch(function(){});
   }
   window.fpAbrirAtualizacao=function(){ fetch('./version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ if(j && j.version) mostrar(j); }).catch(function(){}); };
-  window.fpPreviewAtualizacao=function(){ if(window.fpMostrarForcado) return window.fpMostrarForcado('9.9.9'); mostrar({version:'9.9.9',notes:['Painel de apresentação com novo visual e transições suaves','Custos por veículo mais rápido e claro','Barra lateral com recolher animado','Correções de legibilidade e de travamentos']}); };
+  window.fpPreviewAtualizacao=function(){ if(window.fpMostrarForcado) return window.fpMostrarForcado(); mostrar({version:'9.9.9',notes:['Painel de apresentação com novo visual e transições suaves','Custos por veículo mais rápido e claro','Barra lateral com recolher animado','Correções de legibilidade e de travamentos']}); };
   function atualizar(){ semEscuro(); limparAparencia(); }
   atualizar();
   setInterval(atualizar,1200);
@@ -9441,49 +9454,69 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   setInterval(atualizar,2000);
 })();
 </script>
-<script id="fp-aviso-insistente">
+<script id="fp-atualizador-automatico">
 (function(){
   'use strict';
-  // Janela central de atualização: chama atenção, bloqueia o uso até atualizar e pede para salvar o trabalho
-  function local(){ var e=document.getElementById('fpSideVer'); return e?e.textContent.replace(/^v/,'').trim():''; }
-  function p(v){ return String(v).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;}); }
-  function maior(a,b){ for(var i=0;i<3;i++){ var x=a[i]||0,y=b[i]||0; if(x!==y) return x>y; } return false; }
-  var el=null, tremor=null;
+  // Verificação própria e independente: consulta o version.json publicado no GitHub e abre a janela central quando há versão maior
+  var BASE=new URL('.',location.href).href;
+  var el=null, tremor=null, verificando=false;
+  function localV(){ var e=document.getElementById('fpSideVer'); return e ? e.textContent.replace(/^v/,'').trim() : ''; }
+  function cmp(a,b){
+    var x=String(a).replace(/^v/,'').split('.').map(Number), y=String(b).replace(/^v/,'').split('.').map(Number);
+    for(var i=0;i<3;i++){ var p=x[i]||0, q=y[i]||0; if(p!==q) return p>q?1:-1; }
+    return 0;
+  }
+  function esc(t){ return String(t).replace(/[<>&]/g,''); }
   function fechar(){ if(el){ el.remove(); el=null; } if(tremor){ clearInterval(tremor); tremor=null; } }
-  function mostrar(nova){
+  function mostrar(j){
     if(el) return;
+    var itens=(j.notes||[]).map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('') || '<li>Melhorias e correções gerais.</li>';
     el=document.createElement('div');
     el.id='fpForce';
-    el.setAttribute('role','alertdialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Atualização disponível');
+    el.setAttribute('role','alertdialog'); el.setAttribute('aria-modal','true');
     el.innerHTML='<div class="fpf-card">'+
       '<div class="fpf-ring"></div>'+
       '<div class="fpf-ico"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></div>'+
       '<div class="fpf-kicker">Atualização disponível</div>'+
-      '<div class="fpf-title">Versão '+String(nova).replace(/[<>&]/g,'')+' está pronta</div>'+
-      '<div class="fpf-sub">Atualize agora para receber as melhorias e correções. Nada será perdido, mas <b>salve o que estiver fazendo</b> antes de continuar: o programa será reiniciado.</div>'+
+      '<div class="fpf-title">Versão '+esc(j.version)+' está pronta</div>'+
+      '<div class="fpf-sub">Você está na <b>'+esc(localV())+'</b>. Veja o que mudou e atualize para ter as melhorias. <b>Salve o que estiver fazendo</b>: o programa reinicia.</div>'+
+      '<ul class="fpf-list">'+itens+'</ul>'+
       '<button type="button" class="fpf-go" data-fu="go">Atualizar agora</button>'+
       '<button type="button" class="fpf-later" data-fu="later">Lembrar em 10 minutos</button>'+
       '</div>';
     document.body.appendChild(el);
     el.addEventListener('click',function(e){
-      var b=e.target.closest('[data-fu]'); if(!b) return;
-      if(b.getAttribute('data-fu')==='go'){ location.reload(); return; }
-      try{ localStorage.setItem('fp_upd_snooze',String(Date.now()+10*60*1000)); }catch(err){}
+      var btn=e.target.closest('[data-fu]'); if(!btn) return;
+      if(btn.getAttribute('data-fu')==='go'){ location.reload(); return; }
+      snooze(10);
       fechar();
     });
     tremor=setInterval(function(){ if(el){ var c=el.querySelector('.fpf-card'); if(c){ c.classList.remove('fpf-shake'); void c.offsetWidth; c.classList.add('fpf-shake'); } } },30000);
   }
-  window.fpMostrarForcado=function(v){ mostrar(v); };
+  function snooze(min){ try{ localStorage.setItem('fp_upd_snooze',String(Date.now()+min*60000)); }catch(e){} }
+  function snoozed(){ try{ return Date.now() < (+localStorage.getItem('fp_upd_snooze')||0); }catch(e){ return false; } }
   function verificar(){
-    var nova=null, soneca=0;
-    try{ nova=localStorage.getItem('fp_upd_available'); soneca=+localStorage.getItem('fp_upd_snooze')||0; }catch(e){}
-    if(!nova || !maior(p(nova),p(local()))){ fechar(); return; }
-    if(Date.now()<soneca) return;
-    mostrar(nova);
+    if(verificando) return;
+    verificando=true;
+    fetch(BASE+'version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+      verificando=false;
+      if(!j || !j.version) return;
+      if(cmp(j.version, localV())>0){
+        if(window.fpPreviewAtivo) return;
+        if(!snoozed()) mostrar(j);
+      } else {
+        fechar();
+      }
+    }).catch(function(){ verificando=false; });
   }
+  // Prévia de teste (Ctrl+Shift+U) usando dados de exemplo
+  window.fpMostrarForcado=function(){ mostrar({version:'9.9.9',notes:['Painel de apresentação com novo visual e transições suaves','Custos por veículo mais rápido, com tabela mais legível','Barra lateral com recolher animado e aviso no rodapé','Correções de legibilidade, travamentos e atualização automática']}); };
+  window.fpAbrirAtualizacao=verificar;
   document.addEventListener('keydown',function(e){ if(el && e.key==='Escape') e.preventDefault(); },true);
-  setInterval(verificar,3000);
-  setTimeout(verificar,4000);
+  window.addEventListener('focus',verificar);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) verificar(); });
+  setTimeout(verificar,3000);
+  setInterval(verificar,60000);
 })();
 </script>
 </body>
