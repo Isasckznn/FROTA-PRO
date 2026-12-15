@@ -9669,10 +9669,10 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
 @property --fpx-ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 @media screen{
 #fpxUpd{
-  --a:#8b5cf6;--a2:#5b21b6;--ink:#f3efff;--mut:rgba(196,212,236,.72);
+  --a:#8b5cf6;--a2:#5b21b6;--ink:#f3efff;--ov1:rgba(40,16,86,.55);--ov2:rgba(6,3,16,.92);--c1:rgba(32,20,66,.95);--c2:rgba(12,8,28,.98);--b2:#6d28d9;--b3:#d946ef;--mut:rgba(196,212,236,.72);
   position:fixed;inset:0;z-index:60000;display:grid;place-items:center;padding:20px;overflow:hidden;color:var(--ink);
   font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;
-  background:radial-gradient(ellipse 80% 70% at 50% 42%,rgba(40,16,86,.55),rgba(6,3,16,.92));
+  background:radial-gradient(ellipse 80% 70% at 50% 42%,var(--ov1),var(--ov2));
   backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
   animation:fpxFade .5s ease both
 }
@@ -9686,8 +9686,8 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
 #fpxUpd .fpx-aurora{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #fpxUpd .fpx-aurora i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;filter:blur(90px);opacity:.5;mix-blend-mode:screen;will-change:transform}
 #fpxUpd .fpx-aurora i:nth-child(1){left:-12vmax;top:-18vmax;background:radial-gradient(circle,var(--a),transparent 66%);animation:fpxDrift1 16s ease-in-out infinite alternate}
-#fpxUpd .fpx-aurora i:nth-child(2){right:-16vmax;bottom:-22vmax;background:radial-gradient(circle,#6d28d9,transparent 66%);animation:fpxDrift2 19s ease-in-out infinite alternate}
-#fpxUpd .fpx-aurora i:nth-child(3){left:30vw;bottom:-30vmax;background:radial-gradient(circle,#d946ef,transparent 66%);opacity:.3;animation:fpxDrift1 22s ease-in-out infinite alternate-reverse}
+#fpxUpd .fpx-aurora i:nth-child(2){right:-16vmax;bottom:-22vmax;background:radial-gradient(circle,var(--b2),transparent 66%);animation:fpxDrift2 19s ease-in-out infinite alternate}
+#fpxUpd .fpx-aurora i:nth-child(3){left:30vw;bottom:-30vmax;background:radial-gradient(circle,var(--b3),transparent 66%);opacity:.3;animation:fpxDrift1 22s ease-in-out infinite alternate-reverse}
 @keyframes fpxDrift1{to{transform:translate(9vmax,7vmax) scale(1.2)}}
 @keyframes fpxDrift2{to{transform:translate(-8vmax,-6vmax) scale(1.15)}}
 #fpxUpd .fpx-shock{position:absolute;left:50%;top:42%;width:0;height:0;z-index:1;pointer-events:none}
@@ -9698,13 +9698,13 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
 @keyframes fpxShock{0%{transform:scale(.05);opacity:.95}100%{transform:scale(2.6);opacity:0}}
 
 /* cartão */
-#fpxUpd .fpx-stage{position:relative;z-index:2;width:min(580px,100%);perspective:1400px}
-#fpxUpd .fpx-tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+#fpxUpd .fpx-stage{position:relative;z-index:2;width:min(680px,100%);perspective:1400px}
+#fpxUpd .fpx-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 #fpxUpd .fpx-card{
   position:relative;display:flex;flex-direction:column;max-height:calc(100vh - 40px);border-radius:30px;overflow:hidden;
   background:
     radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--a) 26%,transparent),transparent 62%),
-    linear-gradient(165deg,rgba(32,20,66,.95),rgba(12,8,28,.98));
+    linear-gradient(165deg,var(--c1),var(--c2));
   box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.09),0 0 90px -20px color-mix(in srgb,var(--a) 55%,transparent);
   animation:fpxIn 1s cubic-bezier(.2,1.15,.3,1) .12s both
 }
@@ -9763,8 +9763,8 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
 #fpxUpd .fpx-body{position:relative;z-index:2;flex:1 1 auto;min-height:0;padding:14px 26px 4px;display:flex;flex-direction:column}
 #fpxUpd .fpx-h{margin:0 0 10px;padding:0 4px;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:rgba(170,192,224,.6);display:flex;align-items:center;gap:10px;animation:fpxUp .6s ease 1.2s both}
 #fpxUpd .fpx-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
-#fpxUpd .fpx-list{list-style:none;margin:0;padding:0 4px 8px 0;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:min(280px,30vh);overscroll-behavior:contain;
-  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
+#fpxUpd .fpx-list{list-style:none;margin:0;padding:0 4px 8px 0;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:min(340px,36vh);overscroll-behavior:contain;padding-right:8px;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--a) 65%,#fff) rgba(255,255,255,.08);
   -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent)}
 #fpxUpd .fpx-list li{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border-radius:16px;
   background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.08);
@@ -9871,13 +9871,22 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
 #fpxUpd .fpx-card{animation:fpxIn 1s cubic-bezier(.2,1.15,.3,1) .12s both,fpxCardGlow 2.6s ease-in-out 1.4s infinite}
 @keyframes fpxCardGlow{
   0%,100%{box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.09),0 0 70px -22px color-mix(in srgb,var(--a) 60%,transparent)}
-  50%{box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.16),0 0 150px -8px color-mix(in srgb,var(--a) 95%,transparent),0 0 60px 0 color-mix(in srgb,#d946ef 35%,transparent)}}
+  50%{box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.16),0 0 150px -8px color-mix(in srgb,var(--a) 95%,transparent),0 0 60px 0 color-mix(in srgb,var(--b3) 35%,transparent)}}
 /* ondas roxas que saem do card, em loop */
 #fpxUpd .fpx-stage::before,#fpxUpd .fpx-stage::after{content:"";position:absolute;inset:0;border-radius:32px;pointer-events:none;z-index:-1;
   border:2px solid color-mix(in srgb,var(--a) 80%,#fff);opacity:0;animation:fpxWave 2.6s cubic-bezier(.2,.6,.3,1) 1.2s infinite}
-#fpxUpd .fpx-stage::after{animation-delay:2.5s;border-color:color-mix(in srgb,#d946ef 70%,#fff)}
+#fpxUpd .fpx-stage::after{animation-delay:2.5s;border-color:color-mix(in srgb,var(--b3) 70%,#fff)}
 @keyframes fpxWave{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.22,1.14)}}
-#fpxUpd .fpx-stage{transform-style:preserve-3d}
+}
+
+@media screen{
+/* aviso de atualização: azul-ciano (a tela "Tudo pronto" continua roxa) */
+#fpxUpd:not(.fpx-done){--a:#0ea5e9;--a2:#0369a1;--ink:#eef8ff;--ov1:rgba(4,34,72,.55);--ov2:rgba(2,8,20,.92);--c1:rgba(9,32,58,.95);--c2:rgba(4,13,28,.98);--b2:#0284c7;--b3:#22d3ee}
+#fpxUpd:not(.fpx-done) .fpx-kicker{color:#7dd3fc}
+html.fpx-lock,html.fpx-lock body{overflow:hidden!important}
+#fpxUpd .fpx-list::-webkit-scrollbar{width:8px}
+#fpxUpd .fpx-list::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:8px}
+#fpxUpd .fpx-list::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--a) 70%,#fff);border-radius:8px}
 }
 
 </style>
@@ -10178,6 +10187,15 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
       });
       box.addEventListener('pointerleave',function(){ tilt.style.setProperty('--ry','0deg'); tilt.style.setProperty('--rx','0deg'); });
     }
+    /* a roda do mouse e o teclado sempre rolam a lista de melhorias; o fundo nunca rola */
+    box.addEventListener('wheel',function(e){
+      var l=box.querySelector('.fpx-list'); if(l) l.scrollTop+=e.deltaY; e.preventDefault(); e.stopPropagation();
+    },{passive:false});
+    box.addEventListener('keydown',function(e){
+      var l=box.querySelector('.fpx-list'); if(!l) return;
+      var d={ArrowDown:60,ArrowUp:-60,PageDown:240,PageUp:-240}[e.key];
+      if(d){ l.scrollTop+=d; e.preventDefault(); }
+    });
     box.addEventListener('click',function(e){
       var b=e.target.closest && e.target.closest('[data-fx]'); if(!b) return;
       var a=b.getAttribute('data-fx');
@@ -10226,20 +10244,23 @@ html.fx-boot *,html.fx-boot *::before,html.fx-boot *::after{transition:none!impo
   }
   if(CH){ CH.onmessage=function(m){ if(m && m.data && m.data.v && cmp(m.data.v,localV())>0 && !el) setTimeout(check,150); }; }
   window.fpAbrirAtualizacao=function(){ check(true); };
+  function notasReais(cb){
+    fetch(BASE+'version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); })
+      .then(function(j){ cb((j&&j.notes)||[]); }).catch(function(){ cb([]); });
+  }
   window.fpMostrarForcado=window.fpPreviewAtualizacao=function(){
     if(el) return;
-    var cur=localV()||'4.1.40', p=parts(cur); p[2]=(p[2]||0)+1;
-    build({version:p.join('.'),current:cur,preview:true,notes:[
-      'Barra lateral redesenhada com visual premium e animação de recolher em cascata',
-      'Aviso de atualização automático: aparece sozinho no centro da tela',
-      'Desempenho mais rápido em tabelas e relatórios',
-      'Correções de legibilidade e estabilidade']});
-    if(el) el.__preview=true;
+    var cur=localV()||'4.1.41', p=parts(cur); p[2]=(p[2]||0)+1;
+    notasReais(function(n){
+      if(el) return;
+      build({version:p.join('.'),current:cur,preview:true,notes:n});
+      if(el) el.__preview=true;
+    });
   };
   window.fpPreviewConcluido=function(){
     if(el) return;
     var cur=localV()||'4.1.41';
-    build({done:true,version:cur,notes:['Barra lateral redesenhada com visual premium e animação de recolher em cascata','Aviso de atualização automático no centro da tela','Correções de legibilidade e estabilidade']});
+    notasReais(function(n){ if(!el) build({done:true,version:cur,notes:n}); });
   };
   document.addEventListener('keydown',function(e){ if(el && e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); } },true);
   window.addEventListener('focus',function(){ check(); });
