@@ -1,7 +1,9 @@
 {
-  "version": "4.1.60",
+  "version": "4.1.61",
   "releaseDate": "2026-12-15",
   "notes": [
+    "Tema de relevo azul-marinho aplicado corretamente em todo o sistema, sem conflito com as camadas antigas",
+    "Títulos e textos legíveis sobre os cartões em relevo",
     "Fundo de relevo nas cores da tela de abertura (azul-marinho com brilho ciano)",
     "Fundo de relevo no sistema inteiro, com peças que descem ao passar o mouse como botões",
     "Efeito lanterna do cursor com a cor da abertura",
