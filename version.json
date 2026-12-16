@@ -1,7 +1,8 @@
 {
-  "version": "4.1.61",
+  "version": "4.1.62",
   "releaseDate": "2026-12-15",
   "notes": [
+    "Corrigido o piscar entre telas: o tema de relevo fica fixo e não é mais trocado durante o uso",
     "Tema de relevo azul-marinho aplicado corretamente em todo o sistema, sem conflito com as camadas antigas",
     "Títulos e textos legíveis sobre os cartões em relevo",
     "Fundo de relevo nas cores da tela de abertura (azul-marinho com brilho ciano)",
