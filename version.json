@@ -1,7 +1,13 @@
 {
-  "version": "4.1.57",
+  "version": "4.1.60",
   "releaseDate": "2026-12-15",
   "notes": [
+    "Fundo de relevo nas cores da tela de abertura (azul-marinho com brilho ciano)",
+    "Fundo de relevo no sistema inteiro, com peças que descem ao passar o mouse como botões",
+    "Efeito lanterna do cursor com a cor da abertura",
+    "Configurações: nova Paleta do sistema (Lanterna, Ardósia, Índigo e Esmeralda)",
+    "Padrão visual unificado dentro das abas: títulos, cartões, tabelas, campos e botões iguais em todas as telas",
+    "Marcador do título no mesmo azul da abertura",
     "Abertura: o quadrado antigo virou um pequeno aglomerado de pontos ligados, no mesmo estilo da rede",
     "Abertura: trajetos, anéis, cubos e bolinhas agora têm o mesmo desenho da rede, com pontos viajando pelas linhas e órbitas",
     "Abertura: a decoração antiga continua se movendo, agora no mesmo estilo da rede, com linhas finas e pontos luminosos",
