@@ -1,8 +1,7 @@
 {
-  "version": "4.1.57",
+  "version": "4.1.56",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Abertura: o quadrado antigo virou um pequeno aglomerado de pontos ligados, no mesmo estilo da rede",
     "Abertura: trajetos, anéis, cubos e bolinhas agora têm o mesmo desenho da rede, com pontos viajando pelas linhas e órbitas",
     "Abertura: a decoração antiga continua se movendo, agora no mesmo estilo da rede, com linhas finas e pontos luminosos",
     "Abertura com rede de pontos animada: ao passar o mouse, os pontos se afastam, se partem e formam novas ligações",
