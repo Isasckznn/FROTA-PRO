@@ -1,18 +1,9 @@
 {
-  "version": "4.1.58",
+  "version": "4.1.59",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Tema único de relevo azul-marinho em todo o sistema, sem camadas de conflito",
-    "Piscar entre telas corrigido: nenhum código troca o tema durante o uso",
-    "Configurações: Paleta do sistema (Lanterna, Ardósia, Índigo e Esmeralda)",
-    "Abertura: o quadrado antigo virou um pequeno aglomerado de pontos ligados, no mesmo estilo da rede",
-    "Abertura: trajetos, anéis, cubos e bolinhas agora têm o mesmo desenho da rede, com pontos viajando pelas linhas e órbitas",
-    "Abertura: a decoração antiga continua se movendo, agora no mesmo estilo da rede, com linhas finas e pontos luminosos",
-    "Abertura com rede de pontos animada: ao passar o mouse, os pontos se afastam, se partem e formam novas ligações",
-    "Estrelas cadentes atravessam a abertura de tempos em tempos",
-    "Abertura com malha de células ao fundo: ao passar o mouse, as células se apagam e voltam devagar",
-    "Rodapé da barra recolhida uniformizado: mesmo tamanho e estilo dos ícones do menu, sem cartão extra",
-    "Versão do sistema discreta logo abaixo do ícone de status",
-    "Quando há atualização, o ícone vira uma seta pulsante na cor do tema"
+    "Tema branco continua como padrão do sistema",
+    "Novo Tema Relevo azul (fundo da abertura, lanterna do cursor e botões que descem), escolhido em Configurações",
+    "Janela de atualização volta a aparecer sozinha quando há versão nova publicada"
   ]
 }
