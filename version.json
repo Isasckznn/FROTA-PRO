@@ -1,8 +1,9 @@
 {
-  "version": "4.1.60",
+  "version": "4.1.61",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Sistema volta ao tema branco original, sem o fundo de relevo",
-    "Janela de atualização aparece sozinha quando há versão nova publicada"
+    "Balão de fechamento do RH removido: o aviso aparece no sino de notificações, do dia 17 ao dia 20 de cada mês",
+    "Sino com contador de avisos não lidos e botão para marcar como lido; o aviso volta no mês seguinte",
+    "Controle RH repaginado: totais em uma faixa, tabela e campos mais compactos e ações organizadas"
   ]
 }

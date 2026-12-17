@@ -5219,6 +5219,50 @@ html:not([data-mode]) .card,html:not([data-mode]) .fp-panel,html:not([data-mode]
 #fpForce .fpf-go{width:100%;height:54px;border:0;border-radius:15px;background:linear-gradient(135deg,#2f6fc4,#1d4f91);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 16px 30px -12px rgba(29,79,145,.75)}
 #fpForce .fpf-later{margin-top:12px;border:0;background:transparent;color:#6b7a90;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline}
 </style>
+<style id="fp-rh-repaginado-avisos">
+#fpAvisosPanel{position:fixed;top:66px;right:18px;width:360px;max-height:64vh;display:flex;flex-direction:column;background:#f5f8fc;border:1px solid #d3dce7;border-radius:18px;box-shadow:0 26px 60px -20px rgba(20,32,50,.4);z-index:31000;overflow:hidden;animation:fpavIn .25s cubic-bezier(.22,1,.36,1) both}
+@keyframes fpavIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#fpAvisosPanel .fpav-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #dfe6ef;background:#eef3f9}
+#fpAvisosPanel .fpav-head b{display:block;font-size:14px;color:#1f2d42}
+#fpAvisosPanel .fpav-head span{font-size:11.5px;color:#66768c}
+#fpAvisosPanel .fpav-todos{border:0;background:transparent;color:#2563eb;font-size:12px;font-weight:700;cursor:pointer}
+#fpAvisosPanel .fpav-corpo{overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+#fpAvisosPanel .fpav-item{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:#fffaf0;border:1px solid #f1dcae}
+#fpAvisosPanel .fpav-item.lido{background:#f1f4f9;border-color:#dbe3ee;opacity:.75}
+#fpAvisosPanel .fpav-ico{width:30px;height:30px;border-radius:10px;background:#fbe9c2;color:#b7791f;display:grid;place-items:center;flex:none;font-size:15px}
+#fpAvisosPanel .fpav-txt{flex:1;min-width:0}
+#fpAvisosPanel .fpav-txt b{display:block;font-size:13px;color:#1f2d42}
+#fpAvisosPanel .fpav-txt p{margin:3px 0 0;font-size:12px;line-height:1.45;color:#5a6b82}
+#fpAvisosPanel .fpav-item button{border:1px solid #cad4e2;background:#fff;color:#2563eb;border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+#fpAvisosPanel .fpav-ok{font-size:11px;font-weight:700;color:#4a6a86}
+#fpAvisosPanel .fpav-vazio{padding:22px;text-align:center;color:#66768c;font-size:13px}
+#rhReport{gap:12px!important}
+#rhReport .rh-period-card{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px!important}
+#rhReport .rh-period-copy h2{font-size:18px!important;margin:2px 0!important}
+#rhReport .rh-period-copy p{font-size:12px!important;margin:0!important}
+#rhReport .rh-period-picker input{height:36px;padding:0 10px;font-size:13px;min-width:200px}
+#rhReport .rh-kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;border:1px solid #cfd8e4;border-radius:16px;background:#f5f8fc;overflow:hidden;box-shadow:0 1px 2px rgba(40,60,90,.05)}
+#rhReport .rh-kpi{padding:12px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;border-right:1px solid #dfe6ef!important}
+#rhReport .rh-kpi:last-child{border-right:0!important}
+#rhReport .rh-kpi small{font-size:10px!important;letter-spacing:.6px}
+#rhReport .rh-kpi b{display:block;font-size:19px!important;margin:3px 0 1px;line-height:1.1}
+#rhReport .rh-kpi span{font-size:11px!important}
+#rhReport .rh-kpi-total b{color:#1d4f91}
+#rhReport .rh-table-card{padding:14px 16px!important}
+#rhReport .rh-table-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#rhReport .rh-table-head h3{font-size:15px!important;margin:2px 0 0!important}
+#rhReport .rh-table-head p{font-size:12px!important;margin:2px 0 0!important}
+#rhReport .rh-status{font-size:11px!important;padding:5px 10px!important;border-radius:999px;white-space:nowrap}
+#rhReport .rh-table{font-size:13px}
+#rhReport .rh-table th{padding:8px 12px!important;font-size:10.5px!important}
+#rhReport .rh-table td{padding:7px 12px!important}
+#rhReport .rh-table td b{font-size:12.5px}
+#rhReport .rh-days,#rhReport .rh-chapa{width:110px!important;height:32px!important;padding:0 10px!important;font-size:13px!important;text-align:right}
+#rhReport .rh-add-driver{padding:10px 0 0!important;gap:8px}
+#rhReport .rh-add-driver input{height:34px;font-size:13px}
+#rhReport .rh-actions{display:flex!important;align-items:center;justify-content:space-between;gap:14px;margin-top:10px!important;padding-top:10px!important;border-top:1px solid #dfe6ef}
+#rhReport .rh-note{font-size:11.5px!important;line-height:1.45;max-width:720px}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5236,7 +5280,7 @@ html:not([data-mode]) .card,html:not([data-mode]) .fp-panel,html:not([data-mode]
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.60</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.61</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5479,13 +5523,13 @@ function rhRowsForPeriod(ym){
 function rhAlertHTML(period){
  const now=new Date(),day=now.getDate();
  if(day>=16&&day<=20){
-  const left=20-day;
+  return '';
   return `<div class="rh-alert rh-alert-warn"><span class="rh-alert-icon">◷</span><div><b>Fechamento do RH se aproxima</b><p>Faltam ${left} dia(s) para encerrar o período no dia 20. Confira as diárias e chapas, principalmente das viagens que ainda estão em andamento.</p></div></div>`;
  }
  if(day>=21&&day<=26){
   return `<div class="rh-alert rh-alert-ready"><span class="rh-alert-icon">✓</span><div><b>Período encerrado — relatório disponível para conferência</b><p>O fechamento até o dia 20 já pode ser revisado e enviado ao RH. Confira os valores por motorista antes de gerar a impressão.</p></div></div>`;
  }
- return `<div class="rh-alert"><span class="rh-alert-icon">i</span><div><b>Controle mensal de envio ao RH</b><p>Revise os lançamentos durante o mês. O fechamento considera o período de 21 a 20 e permite ajustes manuais antes da impressão.</p></div></div>`;
+ return '';
 }
 function rhRowHTML(row){
  const driver=esc(row.motorista);
@@ -6342,7 +6386,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.60 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.61 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6372,7 +6416,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.60';
+  const APP_VERSION = '4.1.61';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -7690,7 +7734,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
       var msg=(st && /dispon/i.test(st.textContent||''))
         ? 'Há uma atualização disponível. Abra Configurações para instalar.'
         : 'Nenhum aviso no momento.';
-      if(typeof notify==='function') notify(msg);
+      fpAbrirAvisos();
     }
   });
   document.addEventListener('keydown',function(e){
@@ -9163,6 +9207,68 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) verificar(); });
   setTimeout(verificar,3000);
   setInterval(verificar,60000);
+})();
+</script><script id="fp-avisos-rh">
+(function(){
+  'use strict';
+  var KEY='fp_avisos';
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function lista(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function salvar(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} }
+  function naoLidos(){ return lista().filter(function(x){return !x.lido;}).length; }
+  function atualizarSino(){ var dot=document.getElementById('fpBellDot'); if(dot) dot.hidden = naoLidos()===0; }
+  // Aviso do fechamento: aparece de 17 a 20 de cada mês; ao marcar como lido, volta só no mês seguinte
+  function checar(){
+    var hoje=new Date(), dia=hoje.getDate();
+    if(dia<17||dia>20){ atualizarSino(); return; }
+    var ym=hoje.getFullYear()+'-'+pad(hoje.getMonth()+1);
+    var id='rh-fechamento-'+ym, a=lista(), item=a.find(function(x){return x.id===id;});
+    var faltam=20-dia;
+    var titulo=faltam===0?'Fechamento do RH hoje':'Fechamento do RH em '+faltam+' dia'+(faltam===1?'':'s');
+    var texto='Confira diárias e chapas antes do dia 20, principalmente das viagens que ainda estão em andamento.';
+    if(!item){
+      a.unshift({id:id,titulo:titulo,texto:texto,lido:false});
+      salvar(a);
+      if(!sessionStorage.getItem('fp_avisos_toast_'+id)){
+        sessionStorage.setItem('fp_avisos_toast_'+id,'1');
+        if(typeof notify==='function') notify(titulo+'. Confira o sino de avisos.');
+      }
+    } else if(!item.lido && item.titulo!==titulo){ item.titulo=titulo; salvar(a); }
+    atualizarSino();
+  }
+  function marcar(id){
+    var a=lista(); a.forEach(function(x){ if(id==='*'||x.id===id) x.lido=true; }); salvar(a);
+    atualizarSino(); desenhar();
+  }
+  function desenhar(){
+    var painel=document.getElementById('fpAvisosPanel'); if(!painel) return;
+    var a=lista();
+    painel.querySelector('.fpav-corpo').innerHTML = a.length ? a.map(function(x){
+      return '<div class="fpav-item'+(x.lido?' lido':'')+'"><div class="fpav-ico">◷</div><div class="fpav-txt"><b>'+x.titulo+'</b><p>'+x.texto+'</p></div>'+
+        (x.lido?'<span class="fpav-ok">Lido</span>':'<button type="button" data-av="'+x.id+'">Marcar como lido</button>')+'</div>';
+    }).join('') : '<div class="fpav-vazio">Nenhum aviso no momento.</div>';
+    var c=painel.querySelector('.fpav-contador'); if(c) c.textContent=naoLidos()+' não lido(s)';
+  }
+  window.fpAbrirAvisos=function(){
+    var painel=document.getElementById('fpAvisosPanel');
+    if(painel){ painel.remove(); return; }
+    painel=document.createElement('div'); painel.id='fpAvisosPanel';
+    painel.innerHTML='<div class="fpav-head"><div><b>Avisos</b><span class="fpav-contador"></span></div><button type="button" class="fpav-todos" data-av="*">Marcar todos</button></div><div class="fpav-corpo"></div>';
+    document.body.appendChild(painel);
+    painel.addEventListener('click',function(e){ var b=e.target.closest('[data-av]'); if(b) marcar(b.getAttribute('data-av')); });
+    desenhar();
+    setTimeout(function(){
+      document.addEventListener('pointerdown',function f(e){
+        var pn=document.getElementById('fpAvisosPanel');
+        if(!pn){ document.removeEventListener('pointerdown',f); return; }
+        if(!pn.contains(e.target) && !e.target.closest('#fpBellBtn')){ pn.remove(); document.removeEventListener('pointerdown',f); }
+      });
+    },0);
+  };
+  atualizarSino();
+  checar();
+  setInterval(checar,1800000);
+  window.addEventListener('focus',checar);
 })();
 </script></body>
 </html>
