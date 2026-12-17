@@ -1,9 +1,9 @@
 {
-  "version": "4.1.62",
+  "version": "4.1.63",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Aviso de fechamento do RH passa a aparecer a partir do dia 16 até o dia 20",
-    "Controle RH com visual mais elaborado: faixa de destaque, indicadores coloridos e tabela profissional",
-    "Impressão do Controle RH ajustada para caber em uma única página A4"
+    "Controle RH com novo layout: destaque do período, indicadores coloridos e tabela limpa",
+    "Impressão do Controle RH preenche a folha A4 inteira, com totais e assinaturas no rodapé",
+    "Regras de cálculo, salvamento e recálculo mantidas"
   ]
 }

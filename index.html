@@ -5236,112 +5236,98 @@ html:not([data-mode]) .card,html:not([data-mode]) .fp-panel,html:not([data-mode]
 #fpAvisosPanel .fpav-item button{border:1px solid #cad4e2;background:#fff;color:#2563eb;border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 #fpAvisosPanel .fpav-ok{font-size:11px;font-weight:700;color:#4a6a86}
 #fpAvisosPanel .fpav-vazio{padding:22px;text-align:center;color:#66768c;font-size:13px}
-#rhReport{gap:12px!important}
-#rhReport .rh-period-card{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px!important}
-#rhReport .rh-period-copy h2{font-size:18px!important;margin:2px 0!important}
-#rhReport .rh-period-copy p{font-size:12px!important;margin:0!important}
-#rhReport .rh-period-picker input{height:36px;padding:0 10px;font-size:13px;min-width:200px}
-#rhReport .rh-kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;border:1px solid #cfd8e4;border-radius:16px;background:#f5f8fc;overflow:hidden;box-shadow:0 1px 2px rgba(40,60,90,.05)}
-#rhReport .rh-kpi{padding:12px 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;border-right:1px solid #dfe6ef!important}
-#rhReport .rh-kpi:last-child{border-right:0!important}
-#rhReport .rh-kpi small{font-size:10px!important;letter-spacing:.6px}
-#rhReport .rh-kpi b{display:block;font-size:19px!important;margin:3px 0 1px;line-height:1.1}
-#rhReport .rh-kpi span{font-size:11px!important}
-#rhReport .rh-kpi-total b{color:#1d4f91}
-#rhReport .rh-table-card{padding:14px 16px!important}
-#rhReport .rh-table-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-#rhReport .rh-table-head h3{font-size:15px!important;margin:2px 0 0!important}
-#rhReport .rh-table-head p{font-size:12px!important;margin:2px 0 0!important}
-#rhReport .rh-status{font-size:11px!important;padding:5px 10px!important;border-radius:999px;white-space:nowrap}
-#rhReport .rh-table{font-size:13px}
-#rhReport .rh-table th{padding:8px 12px!important;font-size:10.5px!important}
-#rhReport .rh-table td{padding:7px 12px!important}
-#rhReport .rh-table td b{font-size:12.5px}
-#rhReport .rh-days,#rhReport .rh-chapa{width:110px!important;height:32px!important;padding:0 10px!important;font-size:13px!important;text-align:right}
-#rhReport .rh-add-driver{padding:10px 0 0!important;gap:8px}
-#rhReport .rh-add-driver input{height:34px;font-size:13px}
-#rhReport .rh-actions{display:flex!important;align-items:center;justify-content:space-between;gap:14px;margin-top:10px!important;padding-top:10px!important;border-top:1px solid #dfe6ef}
-#rhReport .rh-note{font-size:11.5px!important;line-height:1.45;max-width:720px}
 </style>
-<style id="fp-rh-visual-impressao">
+
+<style id="fp-rh2-controle">
+/* ===== Controle RH · novo layout ===== */
 @media screen{
-html body #rhReport{gap:16px!important}
-/* Faixa de destaque do período */
-html body #rhReport .rh-period-card{background:linear-gradient(135deg,#17365f 0%,#1d4f91 55%,#2f6fc4 100%)!important;border:0!important;border-radius:20px!important;padding:22px 26px!important;box-shadow:0 22px 40px -22px rgba(23,54,95,.7)!important;position:relative;overflow:hidden}
-html body #rhReport .rh-period-card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.35),transparent 65%);pointer-events:none}
-html body #rhReport .rh-period-copy .eyebrow{color:#bfe3ff!important;letter-spacing:1.4px;font-size:10.5px!important}
-html body #rhReport .rh-period-copy h2{color:#ffffff!important;font-size:24px!important;font-weight:800!important;letter-spacing:-.3px}
-html body #rhReport .rh-period-copy p{color:#cfe2f7!important;font-size:12.5px!important}
-html body #rhReport .rh-period-picker label{color:#cfe2f7!important;font-size:11px!important;font-weight:700}
-html body #rhReport .rh-period-picker input{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important;box-shadow:none!important}
-html body #rhReport .rh-period-picker input::-webkit-calendar-picker-indicator{filter:invert(1)}
-/* Indicadores com cor de acento */
-html body #rhReport .rh-kpis{border:0!important;background:transparent!important;box-shadow:none!important;gap:12px!important;overflow:visible!important}
-html body #rhReport .rh-kpi{background:#ffffff!important;border:1px solid #dbe3ee!important;border-radius:16px!important;padding:16px 18px!important;box-shadow:0 10px 24px -20px rgba(29,79,145,.45)!important;position:relative;overflow:hidden}
-html body #rhReport .rh-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#2f6fc4,#7dd3fc)}
-html body #rhReport .rh-kpi:nth-child(2)::before{background:linear-gradient(180deg,#0ea5e9,#67e8f9)}
-html body #rhReport .rh-kpi:nth-child(3)::before{background:linear-gradient(180deg,#f59e0b,#fcd34d)}
-html body #rhReport .rh-kpi:nth-child(4)::before{background:linear-gradient(180deg,#10b981,#6ee7b7)}
-html body #rhReport .rh-kpi small{color:#5b6f86!important;font-size:10px!important;font-weight:800!important;letter-spacing:.9px}
-html body #rhReport .rh-kpi b{color:#14304f!important;font-size:22px!important;font-weight:800!important}
-html body #rhReport .rh-kpi span{color:#7a8ba1!important;font-size:11px!important}
-html body #rhReport .rh-kpi-total b{color:#1d4f91!important}
-/* Tabela profissional */
-html body #rhReport .rh-table-card{background:#ffffff!important;border:1px solid #dbe3ee!important;border-radius:20px!important;padding:18px 20px!important;box-shadow:0 14px 30px -24px rgba(20,40,70,.35)!important}
-html body #rhReport .rh-table-head h3{font-size:17px!important;color:#14304f!important}
-html body #rhReport .rh-table-head .eyebrow{color:#2563eb!important;letter-spacing:1.2px}
-html body #rhReport .rh-table-wrap{border:1px solid #dbe3ee!important;border-radius:14px!important;overflow:hidden;max-height:none}
-html body #rhReport .rh-table th{background:#eef3f9!important;color:#41556f!important;font-size:10.5px!important;letter-spacing:.8px;border-bottom:1px solid #d3dce7!important;position:sticky;top:0}
-html body #rhReport .rh-table td{background:#ffffff!important;border-bottom:1px solid #edf1f6!important;color:#1f2d42!important}
-html body #rhReport .rh-table tbody tr:nth-child(even) td{background:#f8fafd!important}
-html body #rhReport .rh-table tbody tr:hover td{background:#eef5ff!important}
-html body #rhReport .rh-table tfoot th{background:#14304f!important;color:#ffffff!important;font-size:11.5px!important;letter-spacing:.4px;border:0!important}
-html body #rhReport .rh-days,html body #rhReport .rh-chapa{background:#f3f6fb!important;border:1px solid #cfd9e6!important;border-radius:10px!important;color:#14304f!important;font-weight:700!important;height:36px!important;width:120px!important}
-html body #rhReport .rh-days:focus,html body #rhReport .rh-chapa:focus{border-color:#2563eb!important;box-shadow:0 0 0 4px rgba(37,99,235,.14)!important;outline:none}
-html body #rhReport .rh-edited-tag{color:#1f8a5b!important;font-weight:700}
-html body #rhReport .rh-status{font-weight:800!important;letter-spacing:.2px}
-html body #rhReport .rh-actions{background:#f5f8fc;border:1px solid #dbe3ee!important;border-radius:14px;padding:12px 14px!important;margin-top:14px!important}
-html body #rhReport .rh-note{color:#5b6f86!important}
+#rhReport.rh2{display:flex;flex-direction:column;gap:16px;font-family:inherit;color:#1f2d42}
+#rhReport .rh2-print-top,#rhReport .rh2-print-foot,#rhReport .rh2-sign{display:none}
+#rhReport .rh2-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border-radius:22px;background:linear-gradient(120deg,#0d2a4d 0%,#1d4f91 60%,#2f7fd6 100%);color:#fff;box-shadow:0 24px 44px -26px rgba(13,42,77,.9)}
+#rhReport .rh2-hero::after{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.35),transparent 65%)}
+#rhReport .rh2-hero-copy,#rhReport .rh2-hero-side{position:relative;z-index:1}
+#rhReport .rh2-kicker{font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:#9fd3ff;text-transform:uppercase}
+#rhReport .rh2-hero h2{margin:6px 0 6px;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.4px}
+#rhReport .rh2-hero p{margin:0;font-size:12.5px;color:#cfe3f7}
+#rhReport .rh2-hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#rhReport .rh2-hero-side label{font-size:10.5px;font-weight:800;letter-spacing:1px;color:#9fd3ff;text-transform:uppercase}
+#rhReport .rh2-hero-side input{height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:700}
+#rhReport .rh2-hero-side input::-webkit-calendar-picker-indicator{filter:invert(1)}
+#rhReport .rh2-status{font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px}
+#rhReport .rh2-ok{background:#dcfce7;color:#166534}
+#rhReport .rh2-auto{background:rgba(255,255,255,.16);color:#e0f2fe}
+#rhReport .rh2-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#rhReport .rh2-kpi{position:relative;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid #dbe3ee;box-shadow:0 12px 26px -22px rgba(20,40,70,.5);overflow:hidden}
+#rhReport .rh2-kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+#rhReport .k1{--c:#2f6fc4}#rhReport .k2{--c:#0ea5e9}#rhReport .k3{--c:#f59e0b}#rhReport .k4{--c:#10b981}
+#rhReport .rh2-kpi small{font-size:10px;font-weight:800;letter-spacing:1px;color:#5b6f86}
+#rhReport .rh2-kpi b{display:block;margin:6px 0 4px;font-size:23px;font-weight:800;color:#14304f}
+#rhReport .rh2-kpi span{font-size:11px;color:#7a8ba1}
+#rhReport .rh2-card{padding:20px 22px;border-radius:20px;background:#fff;border:1px solid #dbe3ee;box-shadow:0 14px 30px -26px rgba(20,40,70,.45)}
+#rhReport .rh2-card-head{margin-bottom:12px}
+#rhReport .rh2-card-head h3{margin:4px 0 0;font-size:17px;font-weight:800;color:#14304f}
+#rhReport .rh2-table-wrap{border-radius:14px;overflow:hidden;border:1px solid #dbe3ee}
+#rhReport .rh2-table{width:100%;border-collapse:collapse;font-size:13.5px}
+#rhReport .rh2-table thead th{background:#eaf1f9;color:#41556f;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:800;padding:11px 14px;text-align:right;border-bottom:1px solid #d3dce7}
+#rhReport .rh2-table td{padding:10px 14px;text-align:right;border-bottom:1px solid #edf1f6;color:#1f2d42;font-weight:700;vertical-align:middle}
+#rhReport .rh2-table tbody tr:nth-child(even) td{background:#f8fafd}
+#rhReport .rh2-table tbody tr:hover td{background:#eef5ff}
+#rhReport .rh2-l{text-align:left!important}
+#rhReport .rh2-table tbody td:first-child{text-align:left;font-weight:800;color:#14304f;text-transform:uppercase;font-size:12.5px}
+#rhReport .rh2-table tbody td:first-child small{display:block;font-size:10.5px;font-weight:700;color:#1f8a5b;text-transform:none;margin-top:2px}
+#rhReport .rh2-table tfoot th{background:#14304f;color:#fff;padding:12px 14px;text-align:right;font-size:13px;font-weight:800}
+#rhReport .rh2-table tfoot th:first-child{text-align:left}
+#rhReport .rh2-empty{text-align:center!important;padding:24px;color:#66768c}
+#rhReport .rh-days,#rhReport .rh-chapa{width:120px;height:36px;padding:0 10px;border-radius:10px;border:1px solid #cfd9e6;background:#f3f6fb;color:#14304f;font-size:13.5px;font-weight:800;text-align:right}
+#rhReport .rh-days:focus,#rhReport .rh-chapa:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+#rhReport .rh2-add{display:flex;gap:10px;margin-top:12px}
+#rhReport .rh2-add input{flex:1;height:40px;padding:0 12px;border-radius:12px;border:1px solid #cfd9e6;background:#f5f8fc;font-size:13px}
+#rhReport .rh2-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:16px;background:#f5f8fc;border:1px solid #dbe3ee}
+#rhReport .rh2-bottom p{margin:0;font-size:12px;color:#5b6f86;line-height:1.5;max-width:760px}
 }
-@page{size:A4;margin:8mm}
+
+/* ===== Impressão: uma folha A4 preenchida de ponta a ponta ===== */
+@page{size:A4 portrait;margin:9mm}
 @media print{
-html body #rhReport{font-size:9px!important;box-shadow:none!important;border:0!important;gap:6px!important;background:#fff!important}
-html body #rhReport .rh-print-header{margin-bottom:4px!important}
-html body #rhReport .rh-print-header h1{font-size:13px!important;margin:0!important}
-html body #rhReport .rh-print-header p{font-size:8px!important;margin:0!important}
-html body #rhReport .rh-print-badge{font-size:8px!important}
-html body #rhReport .rh-period-card{padding:5px 8px!important;background:#fff!important;border:1px solid #cfd9e6!important;border-radius:6px!important;box-shadow:none!important;display:flex!important}
-html body #rhReport .rh-period-card::after{display:none!important}
-html body #rhReport .rh-period-copy .eyebrow{color:#1d4f91!important;font-size:7.5px!important}
-html body #rhReport .rh-period-copy h2{color:#14304f!important;font-size:11px!important;margin:0!important}
-html body #rhReport .rh-period-copy p{display:none!important}
-html body #rhReport .rh-period-picker label{color:#41556f!important;font-size:7.5px!important;margin:0!important}
-html body #rhReport .rh-period-picker input{height:auto!important;font-size:9px!important;border:0!important;background:transparent!important;color:#14304f!important;min-width:0!important;padding:0!important}
-html body #rhReport .rh-period-picker input::-webkit-calendar-picker-indicator{display:none!important}
-html body #rhReport .rh-kpis{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:5px!important}
-html body #rhReport .rh-kpi{padding:5px 8px!important;border:1px solid #cfd9e6!important;border-radius:6px!important;box-shadow:none!important;background:#fff!important}
-html body #rhReport .rh-kpi::before{display:none!important}
-html body #rhReport .rh-kpi small{font-size:6.5px!important;letter-spacing:.4px}
-html body #rhReport .rh-kpi b{font-size:11px!important;margin:1px 0!important}
-html body #rhReport .rh-kpi span{font-size:6.5px!important}
-html body #rhReport .rh-table-card{padding:6px 8px!important;border:1px solid #cfd9e6!important;border-radius:6px!important;box-shadow:none!important;background:#fff!important}
-html body #rhReport .rh-table-head{margin-bottom:3px!important}
-html body #rhReport .rh-table-head h3{font-size:10px!important;margin:0!important}
-html body #rhReport .rh-table-head p,html body #rhReport .rh-note,html body #rhReport .rh-edited-tag,html body #rhReport .rh-add-driver,html body #rhReport .rh-actions,html body #rhReport .no-print{display:none!important}
-html body #rhReport .rh-table-head .eyebrow{font-size:7px!important}
-html body #rhReport .rh-table-wrap{border:0!important;border-radius:0!important}
-html body #rhReport .rh-table{font-size:8.5px!important;width:100%}
-html body #rhReport .rh-table th,html body #rhReport .rh-table td{padding:2px 5px!important;font-size:8.5px!important;line-height:1.2}
-html body #rhReport .rh-table td b{font-size:8.5px!important}
-html body #rhReport .rh-table th{font-size:7px!important;letter-spacing:.2px!important}
-html body #rhReport .rh-table tfoot th{font-size:8px!important}
-html body #rhReport .rh-days,html body #rhReport .rh-chapa{height:14px!important;width:64px!important;font-size:8.5px!important;padding:0 3px!important;border:0!important;background:transparent!important;border-radius:0!important}
-html body #rhReport .rh-status{font-size:7px!important;padding:1px 5px!important}
-html body #rhReport .rh-print-signatures{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px!important}
-html body #rhReport .rh-sig-box{height:24px!important;font-size:7px!important;padding-top:3px!important}
-html body #rhReport .rh-print-footer{font-size:6.5px!important;margin-top:4px!important}
+html body #rhReport.rh2{display:flex!important;flex-direction:column!important;height:277mm;gap:0!important;font-family:Arial,Helvetica,sans-serif;color:#14304f;background:#fff!important;box-shadow:none!important;border:0!important;font-size:10px}
+html body #rhReport .rh2-print-top{display:flex!important;justify-content:space-between;align-items:flex-end;padding-bottom:8px;border-bottom:2.5px solid #14304f;margin-bottom:12px}
+html body #rhReport .rh2-brand{font-size:8px;font-weight:700;letter-spacing:1.6px;color:#2563eb}
+html body #rhReport .rh2-print-top h1{margin:3px 0 0;font-size:17px;font-weight:800;color:#14304f}
+html body #rhReport .rh2-comp{text-align:right;font-size:9px;line-height:1.5}
+html body #rhReport .rh2-comp b{color:#14304f;font-size:10px}
+html body #rhReport .rh2-hero{display:flex!important;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:10px;background:#14304f!important;color:#fff!important;box-shadow:none!important;margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html body #rhReport .rh2-hero::after{display:none}
+html body #rhReport .rh2-hero h2{font-size:15px;color:#fff!important;margin:3px 0 0}
+html body #rhReport .rh2-hero p{display:none}
+html body #rhReport .rh2-kicker{color:#9fd3ff!important;font-size:8px}
+html body #rhReport .rh2-hero-side{align-items:flex-end}
+html body #rhReport .rh2-hero-side label,html body #rhReport .rh2-hero-side input,html body #rhReport .rh2-status{display:none!important}
+html body #rhReport .rh2-kpis{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+html body #rhReport .rh2-kpi{padding:9px 11px;border-radius:8px;border:1px solid #cfd9e6;box-shadow:none;background:#fff}
+html body #rhReport .rh2-kpi::before{height:3px}
+html body #rhReport .rh2-kpi small{font-size:7.5px;letter-spacing:.6px}
+html body #rhReport .rh2-kpi b{font-size:14px;margin:3px 0 2px;color:#14304f}
+html body #rhReport .rh2-kpi span{font-size:7.5px}
+html body #rhReport .rh2-kpi.k4 b{color:#1d4f91}
+html body #rhReport .rh2-card{flex:1 1 auto;display:flex!important;flex-direction:column;padding:12px 14px;border-radius:8px;border:1px solid #cfd9e6;box-shadow:none;margin:0}
+html body #rhReport .rh2-card-head{margin-bottom:8px}
+html body #rhReport .rh2-card-head h3{font-size:12px;margin:2px 0 0}
+html body #rhReport .rh2-table-wrap{flex:1 1 auto;border:0;border-radius:0;display:flex;flex-direction:column}
+html body #rhReport .rh2-table{height:100%;font-size:10px;flex:1}
+html body #rhReport .rh2-table thead th{font-size:8px;padding:6px 8px;background:#eaf1f9!important}
+html body #rhReport .rh2-table td{padding:5px 8px;font-size:10px;font-weight:700}
+html body #rhReport .rh2-table tbody td:first-child{font-size:10px}
+html body #rhReport .rh2-table tbody td:first-child small{display:none}
+html body #rhReport .rh2-table tfoot th{background:#14304f!important;color:#fff!important;padding:7px 8px;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html body #rhReport .rh2-table tbody tr:nth-child(even) td{background:#f5f8fc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html body #rhReport .rh-days,html body #rhReport .rh-chapa{border:0!important;background:transparent!important;height:auto!important;width:auto!important;padding:0!important;font-size:10px!important;font-weight:700!important}
+html body #rhReport .rh2-print-value{font-size:10px;font-weight:700}
+html body #rhReport .rh2-add,html body #rhReport .rh2-bottom,html body #rhReport .no-print{display:none!important}
+html body #rhReport .rh2-sign{display:grid!important;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+html body #rhReport .rh2-sign div{text-align:center;font-size:8.5px;color:#41556f}
+html body #rhReport .rh2-sign i{display:block;height:28px;border-bottom:1px solid #14304f;margin-bottom:4px}
+html body #rhReport .rh2-print-foot{display:flex!important;justify-content:space-between;margin-top:10px;padding-top:6px;border-top:1px solid #cfd9e6;font-size:7.5px;color:#66768c}
 html body #rhReport .rh-alert{display:none!important}
-html body #rhReport,html body #rhReport *{break-inside:avoid}
 }
 </style>
 </head>
@@ -5361,7 +5347,7 @@ html body #rhReport,html body #rhReport *{break-inside:avoid}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.62</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.63</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5629,41 +5615,41 @@ function rhPage(){
  const totalDaily=totalDays*100,totalChapa=rows.reduce((s,r)=>s+(Number(r.chapa)||0),0);
  const grand=totalDaily+totalChapa;
  const periodLabel=dateBR(period.start)+' até '+dateBR(period.end);
- return head('Controle RH · Chapas e diárias','Fechamento mensal por motorista para conferência dos valores enviados à folha de pagamento.',`<button class="soft" onclick="rhResetPeriod()">↻ Recalcular lançamentos</button><button class="primary" onclick="printRH()">▧ Imprimir relatório RH</button>`)
- +`<section class="rh-module" id="rhReport" data-period="${esc(ym)}">
- <div class="rh-print-header">
-  <div>
-   <div class="rh-print-header-brand">FROTAPRO · GESTÃO DE FROTAS E OPERAÇÕES</div>
-   <h1>FECHAMENTO DE CHAPAS E DIÁRIAS (RH)</h1>
-   <p>Demonstrativo consolidado para conferência e lançamento em folha de pagamento</p>
+ const dias=totalDays.toLocaleString('pt-BR',{maximumFractionDigits:2})+' UN';
+ return head('Controle RH','Fechamento mensal por motorista para conferência e lançamento na folha de pagamento.',`<button class="soft" onclick="rhResetPeriod()">↻ Recalcular</button><button class="primary" onclick="printRH()">Imprimir relatório</button>`)
+ +`<section class="rh2" id="rhReport" data-period="${esc(ym)}">
+  <header class="rh2-print-top">
+   <div><div class="rh2-brand">FROTAPRO · GESTÃO DE FROTAS E OPERAÇÕES</div><h1>Fechamento de chapas e diárias (RH)</h1></div>
+   <div class="rh2-comp"><b>COMPETÊNCIA ${esc(ym)}</b><span>Emissão ${new Date().toLocaleDateString('pt-BR')}</span></div>
+  </header>
+  <div class="rh2-hero">
+   <div class="rh2-hero-copy"><span class="rh2-kicker">PERÍODO DE APURAÇÃO</span><h2>${periodLabel}</h2><p>Fechamento do dia 21 ao dia 20 · diárias pela saída e chegada da viagem, contando os dois dias.</p></div>
+   <div class="rh2-hero-side">${picker}<span class="rh2-status ${saved?'rh2-ok':'rh2-auto'}">${saved?'Fechamento salvo':'Pré-preenchido'}</span></div>
   </div>
-  <div class="rh-print-badge">
-   <b>COMPETÊNCIA: ${esc(ym)}</b><br/>
-   Emissão: ${new Date().toLocaleDateString('pt-BR')}
+  <div class="rh2-kpis">
+   <div class="rh2-kpi k1"><small>MOTORISTAS</small><b id="rhDrivers">${rows.length}</b><span>inclui sem lançamento</span></div>
+   <div class="rh2-kpi k2"><small>DIÁRIAS</small><b id="rhDays">${dias}</b><span>R$ 100,00 por unidade</span></div>
+   <div class="rh2-kpi k3"><small>CHAPAS</small><b id="rhChapa">${money(totalChapa)}</b><span>valor integral</span></div>
+   <div class="rh2-kpi k4"><small>TOTAL PARA O RH</small><b id="rhGrand">${money(grand)}</b><span>diárias + chapas</span></div>
   </div>
- </div>
- ${rhAlertHTML(period)}
- <div class="card rh-period-card"><div class="rh-period-copy"><span class="eyebrow">PERÍODO DE APURAÇÃO</span><h2>${periodLabel}</h2><p>O fechamento é sempre do dia 21 ao dia 20 do mês seguinte. Diárias são calculadas pela saída e chegada da viagem, contando os dois dias.</p></div><div class="rh-period-picker"><label for="rhMonth">Mês de fechamento</label><input id="rhMonth" type="month" value="${esc(ym)}" onchange="rhChangeMonth(this.value)"></div></div>
- <div class="grid four rh-kpis">
- <div class="card rh-kpi"><small>TOTAL DE MOTORISTAS</small><b id="rhDrivers">${rows.length}</b><span>Inclui motoristas sem lançamento</span></div>
- <div class="card rh-kpi"><small>TOTAL DE DIÁRIAS</small><b id="rhDays">${totalDays.toLocaleString('pt-BR',{maximumFractionDigits:2})} UN</b><span>R$ 100,00 por unidade</span></div>
- <div class="card rh-kpi"><small>TOTAL PAGO EM CHAPAS</small><b id="rhChapa">${money(totalChapa)}</b><span>Valor integral dos lançamentos</span></div>
- <div class="card rh-kpi rh-kpi-total"><small>TOTAL GERAL PARA O RH</small><b id="rhGrand">${money(grand)}</b><span>Diárias + chapas</span></div>
- </div>
- <div class="card rh-table-card">
-  <div class="rh-table-head"><div><span class="eyebrow">DEMONSTRATIVO INDIVIDUAL</span><h3>Valores por motorista</h3><p>Os campos de diárias e chapas podem ser alterados antes de salvar o fechamento.</p></div><span class="rh-status ${saved?'rh-status-saved':'rh-status-auto'}">${saved?'Fechamento com ajustes salvos':'Pré-preenchido pelos lançamentos'}</span></div>
-  <div class="tablewrap rh-table-wrap"><table class="rh-table"><thead><tr><th>MOTORISTAS</th><th>DIÁRIAS (UN)</th><th>VALOR DAS DIÁRIAS</th><th>CHAPA</th><th>TOTAL</th></tr></thead>
-  <tbody id="rhRows">${rows.map(rhRowHTML).join('')||'<tr><td colspan="5" class="rh-empty">Nenhum motorista cadastrado. Adicione um motorista para iniciar o controle.</td></tr>'}</tbody>
-  <tfoot><tr><th>TOTAL GERAL</th><th id="rhFootDays">${totalDays.toLocaleString('pt-BR',{maximumFractionDigits:2})} UN</th><th id="rhFootDaily">${money(totalDaily)}</th><th id="rhFootChapa">${money(totalChapa)}</th><th id="rhFootGrand">${money(grand)}</th></tr></tfoot></table></div>
-  <div class="rh-add-driver no-print"><input id="rhNewDriver" placeholder="Nome do motorista para incluir manualmente"><button class="soft" onclick="rhAddDriver()">＋ Adicionar motorista</button></div>
-  <div class="rh-actions no-print"><div class="rh-note">Diárias: dias corridos entre saída e chegada (incluindo ambos), limitados ao período × R$ 100,00. Chapas: soma integral dos valores lançados no período, sem rateio por quantidade de entregas.</div><button class="primary" onclick="rhSave()">Salvar fechamento e ajustes</button></div>
- </div>
- <div class="rh-print-signatures">
-  <div class="rh-sig-box">Responsável Operacional / Frota</div>
-  <div class="rh-sig-box">Conferência Financeira</div>
-  <div class="rh-sig-box">Recebimento Recursos Humanos (RH)</div>
- </div>
- <div class="rh-print-footer"><span>FROTA PRO · CONTROLE DE CHAPAS E DIÁRIAS</span><span>Documento oficial para conferência e envio ao RH</span></div>
+  <div class="rh2-card">
+   <div class="rh2-card-head"><span class="rh2-kicker">DEMONSTRATIVO INDIVIDUAL</span><h3>Valores por motorista</h3></div>
+   <div class="rh2-table-wrap">
+    <table class="rh2-table">
+     <thead><tr><th class="rh2-l">Motorista</th><th>Diárias (un)</th><th>Valor das diárias</th><th>Chapa</th><th>Total</th></tr></thead>
+     <tbody id="rhRows">${rows.map(rhRowHTML).join('')||'<tr><td colspan="5" class="rh2-empty">Nenhum motorista cadastrado. Adicione um motorista para iniciar o controle.</td></tr>'}</tbody>
+     <tfoot><tr><th class="rh2-l">Total geral</th><th id="rhFootDays">${dias}</th><th id="rhFootDaily">${money(totalDaily)}</th><th id="rhFootChapa">${money(totalChapa)}</th><th id="rhFootGrand">${money(grand)}</th></tr></tfoot>
+    </table>
+   </div>
+   <div class="rh2-add no-print"><input id="rhNewDriver" placeholder="Incluir motorista manualmente"><button class="soft" onclick="rhAddDriver()">＋ Adicionar motorista</button></div>
+  </div>
+  <div class="rh2-bottom no-print"><p>Diárias: dias corridos entre saída e chegada, limitados ao período × R$ 100,00. Chapas: soma integral dos lançamentos, sem rateio.</p><button class="primary" onclick="rhSave()">Salvar fechamento</button></div>
+  <footer class="rh2-sign">
+   <div><i></i><span>Responsável operacional / frota</span></div>
+   <div><i></i><span>Conferência financeira</span></div>
+   <div><i></i><span>Recebimento RH</span></div>
+  </footer>
+  <div class="rh2-print-foot"><span>FROTA PRO · CONTROLE DE CHAPAS E DIÁRIAS</span><span>Documento oficial para conferência e envio ao RH</span></div>
  </section>`;
 }
 function rhChangeMonth(value){if(!value)return;rhMonth=value;render()}
@@ -6467,7 +6453,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.62 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.63 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6497,7 +6483,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.62';
+  const APP_VERSION = '4.1.63';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
