@@ -1,9 +1,9 @@
 {
-  "version": "4.1.65",
+  "version": "4.1.66",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Controle RH abre no período em andamento: dia 21 do mês anterior até dia 20 do mês atual",
-    "Tela do RH mais compacta e seletor de mês legível",
-    "Cabeçalho da impressão organizado, sem textos sobrepostos"
+    "Controle RH com layout em duas colunas: resumo do período à esquerda e tabela à direita",
+    "Impressão em folha A4 completa, com cabeçalho organizado, indicadores, tabela e assinaturas",
+    "Regras de cálculo, salvamento e recálculo mantidas"
   ]
 }
