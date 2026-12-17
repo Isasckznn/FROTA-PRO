@@ -1,9 +1,9 @@
 {
-  "version": "4.1.61",
+  "version": "4.1.62",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Balão de fechamento do RH removido: o aviso aparece no sino de notificações, do dia 17 ao dia 20 de cada mês",
-    "Sino com contador de avisos não lidos e botão para marcar como lido; o aviso volta no mês seguinte",
-    "Controle RH repaginado: totais em uma faixa, tabela e campos mais compactos e ações organizadas"
+    "Aviso de fechamento do RH passa a aparecer a partir do dia 16 até o dia 20",
+    "Controle RH com visual mais elaborado: faixa de destaque, indicadores coloridos e tabela profissional",
+    "Impressão do Controle RH ajustada para caber em uma única página A4"
   ]
 }
