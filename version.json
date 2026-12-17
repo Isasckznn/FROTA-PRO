@@ -1,7 +1,7 @@
 {
-  "version": "4.1.62",
+  "version": "4.1.63",
   "releaseDate": "2026-12-17",
   "notes": [
-    "Backup: novo \"Importar e acrescentar\" junta os lançamentos de várias máquinas sem substituir os dados"
+    "Tela de Backup com visual novo, arrastar e soltar arquivos e aviso do último backup"
   ]
 }

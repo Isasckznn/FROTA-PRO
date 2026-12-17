@@ -5197,6 +5197,21 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <style id="fp-v56-decoracao-canvas">
 #fpDesktopSplash .fp-abs{display:none!important}
 </style>
+<style id="fp-backup-ui">
+.bk{display:grid;gap:18px}.bk h3{margin:0}.bk .card{display:flex;flex-direction:column;gap:12px}.bk .card p{margin:0}.bk button{align-self:flex-start}
+.bk-hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;padding:30px 34px;border-radius:26px;color:#fff;background:radial-gradient(circle at 85% 50%,#1d4ed8aa,transparent 45%),linear-gradient(135deg,#0b1530,#132a5c);box-shadow:0 18px 40px #0b153040}
+.bk-hero h2{margin:16px 0 8px;font-size:clamp(24px,3vw,38px);line-height:1.12;letter-spacing:-.02em;color:#fff}.bk-hero p{margin:0;color:#b9c8ea}.bk-hero svg{width:100%;max-width:420px;justify-self:end;fill:none;stroke:#8fb4ff;stroke-width:2}
+.bk-hero rect{fill:#ffffff12}.bk-hero text{fill:#fff;stroke:none;font:700 14px system-ui;text-anchor:middle}.bk-hero .hub circle{fill:#2563eb;stroke:#93c5fd;filter:drop-shadow(0 0 12px #3b82f6)}.bk-hero .hub path,.bk-hero .hub ellipse{stroke:#fff}
+.bk-hero .rota{stroke:#facc15;stroke-width:3;stroke-dasharray:10 12;animation:bkroda 1.2s linear infinite}@keyframes bkroda{to{stroke-dashoffset:-22}}
+.bk-chip{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:99px;background:#ffffff14;font-size:13px}.bk-chip i{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #fbbf24}.bk-chip.ok i{background:#34d399;box-shadow:0 0 10px #34d399}
+.bk-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden}.bk-nums div{padding:16px 20px;box-shadow:0 0 0 .5px var(--line)}.bk-nums b{display:block;font-size:30px;font-variant-numeric:tabular-nums}.bk-nums span{font-size:13px;opacity:.7}
+.bk-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.bk-side{display:grid;gap:18px}.bk .card.bk-merge{outline:2px solid #2563eb;outline-offset:-2px}.bk-merge button{align-self:stretch;padding:15px}.bk .card.bk-danger{outline:2px solid #f59e0b;outline-offset:-2px}
+.bk-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;padding:14px;text-align:center;border:2px dashed #7c9bd6;border-radius:16px;cursor:pointer;overflow-wrap:anywhere;transition:background .2s,border-color .2s}.bk-merge .bk-drop{flex:1;min-height:180px}
+.bk-merge .bk-drop::before{content:"⇪";font-size:42px;color:#2563eb}.bk-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.bk-drop small{opacity:.65}
+.bk-drop:hover,.bk-drop.over,.bk-drop:focus-within{background:#2563eb1a;border-color:#2563eb}.bk-drop.on{border-style:solid;border-color:#10b981;background:#10b9811a}.bk-tip{margin:0;text-align:center}
+@media(max-width:900px){.bk-hero,.bk-grid{grid-template-columns:1fr}.bk-hero{padding:22px}.bk-hero svg{justify-self:center}}
+@media(prefers-reduced-motion:reduce){.bk-hero .rota{animation:none}}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5214,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.62</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.63</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5989,8 +6004,22 @@ function printTripList(){let html=tripTable(db.viagens,false);let w=window.open(
 
 
 </body></html>`);w.document.close();w.focus();w.print()}
-function backupPage(){return head('Backup e restauração','Proteja os dados e transfira-os quando necessário.')+`<div class="grid two"><div class="card"><h3>Baixar backup completo</h3><p class="muted">Inclui viagens, despesas vinculadas e cadastros. Os dados antigos de fretes e abastecimentos são preservados no arquivo, mas não entram nos cálculos.</p><button class="primary" onclick="backup()">Baixar JSON</button></div><div class="card"><h3>Importar de outras máquinas (acrescentar)</h3><p class="muted">Junta os lançamentos de um ou vários arquivos JSON aos dados deste computador, sem substituir nem repetir.</p><input id="mergeFiles" type="file" accept=".json" multiple><button class="primary" style="margin-top:10px" onclick="importarSomar()">Importar e acrescentar</button></div><div class="card"><h3>Restaurar backup</h3><p class="muted">A restauração substitui os dados atuais.</p><input id="backupFile" type="file" accept=".json"><button class="soft" style="margin-top:10px" onclick="restoreBackup()">Restaurar arquivo</button></div><div class="card"><h3>Quantidade de registros</h3>${[['Viagens',db.viagens.length],['Despesas avulsas',db.despesas.length],['Despesas dentro das viagens',db.viagens.reduce((s,t)=>s+(t.despesas||[]).length,0)],['Fretes',db.fretes.length],['Abastecimentos',db.abastecimentos.length]].map(x=>`<p style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0"><span class="muted">${x[0]}</span><b>${x[1]}</b></p>`).join('')}</div><div class="card"><h3>Segurança e Portabilidade</h3><p class="muted" style="line-height:1.7">Exporte regularmente o arquivo JSON para manter cópias de segurança externas ou transferir os lançamentos entre computadores com total integridade.</p></div></div>`}
-function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='FrotaPro-backup-'+today()+'-'+new Date().toTimeString().slice(0,8).replace(/:/g,'h')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('Backup baixado.')}
+function fpArquivos(i){const z=i.closest('.bk-drop'),f=[...i.files];z.classList.toggle('on',!!f.length);z.querySelector('b').textContent=f.length>1?f.length+' arquivos prontos':f.length?f[0].name:z.dataset.t}
+function fpUltimoBackup(){const t=Number(localStorage.getItem('fp_last_backup'));if(!t)return['Nenhum backup registrado neste computador',false];const d=Math.round((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return['Último backup '+(d<1?'hoje':d===1?'ontem':'há '+d+' dias')+', às '+new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),d<2]}
+function backupPage(){const[msg,ok]=fpUltimoBackup();
+const pc=(x,y,n)=>`<g transform="translate(${x} ${y})"><rect width="54" height="36" rx="6"/><path d="M19 45h16M27 36v9"/><text x="27" y="23">${n}</text></g>`;
+const drop=(id,t,extra)=>`<label class="bk-drop" data-t="${t}" ondragenter="this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="this.classList.remove('over')"><input id="${id}" type="file" accept=".json" ${extra} onchange="fpArquivos(this)"><b>${t}</b><small>ou clique para escolher</small></label>`;
+const nums=[['Viagens',db.viagens.length],['Despesas nas viagens',db.viagens.reduce((s,t)=>s+(t.despesas||[]).length,0)],['Despesas avulsas',db.despesas.length],['Fretes',db.fretes.length],['Abastecimentos',db.abastecimentos.length]];
+return head('Backup e restauração','Proteja os dados e transfira-os quando necessário.')+`<div class="bk">
+<section class="bk-hero"><div><span class="bk-chip ${ok?'ok':''}"><i></i>${msg}</span><h2>Todas as máquinas,<br>um só banco de dados.</h2><p>Cada computador baixa o seu arquivo e o principal junta tudo.</p></div>
+<svg viewBox="0 0 360 180" aria-hidden="true"><path class="rota" d="M62 28C160 28 170 90 270 90M62 90H270M62 152C160 152 170 90 270 90"/>${pc(8,8,1)}${pc(8,70,2)}${pc(8,132,3)}<g class="hub"><circle cx="306" cy="90" r="38"/><path d="M290 78v24c0 9 32 9 32 0V78M290 90c0 9 32 9 32 0"/><ellipse cx="306" cy="78" rx="16" ry="6"/></g></svg></section>
+<div class="bk-nums">${nums.map(([l,v])=>`<div><b>${v.toLocaleString('pt-BR')}</b><span>${l}</span></div>`).join('')}</div>
+<div class="bk-grid">
+<div class="card bk-merge"><h3>Importar de outras máquinas (acrescentar)</h3><p class="muted">Junta um ou vários arquivos JSON aos dados deste computador, sem substituir nem repetir.</p>${drop('mergeFiles','Solte aqui os arquivos das máquinas','multiple')}<button class="primary" onclick="importarSomar()">Importar e acrescentar</button></div>
+<div class="bk-side"><div class="card"><h3>Baixar backup completo</h3><p class="muted">Inclui viagens, despesas vinculadas e cadastros. Os dados antigos de fretes e abastecimentos são preservados no arquivo, mas não entram nos cálculos.</p><button class="primary" onclick="backup();render()">Baixar JSON</button></div>
+<div class="card bk-danger"><h3>Restaurar backup</h3><p class="muted">A restauração <strong>substitui</strong> todos os dados atuais.</p>${drop('backupFile','Solte aqui o backup','')}<button class="soft" onclick="restoreBackup()">Restaurar arquivo</button></div></div></div>
+<p class="muted bk-tip"><strong>Segurança e portabilidade:</strong> exporte o JSON regularmente e guarde uma cópia fora deste computador, como num pendrive ou na nuvem.</p></div>`}
+function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='FrotaPro-backup-'+today()+'-'+new Date().toTimeString().slice(0,8).replace(/:/g,'h')+'.json';a.click();localStorage.setItem('fp_last_backup',Date.now());setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('Backup baixado.')}
 function restoreBackup(){if(fpRestoreBusy)return;const anchor=fpGetAnchor();let f=$('#backupFile').files[0];if(!f){notify('Selecione um arquivo primeiro.');return}fpRestoreBusy=true;let r=new FileReader();r.onload=async()=>{try{let d=JSON.parse(r.result);if(!d||typeof d!=='object'||Array.isArray(d)||!Array.isArray(d.viagens)||!Array.isArray(d.despesas))throw 0;if(d.viagens.some(t=>!t||typeof t!=='object'||(t.despesas!==undefined&&!Array.isArray(t.despesas))))throw 0;if(!await fpConfirm('Este backup substituirá todos os dados atuais do sistema. A substituição não pode ser desfeita sem um backup dos dados atuais. Faça uma cópia antes de continuar. Deseja substituir os dados?',{title:'Restaurar backup',confirmText:'Sim, substituir dados',cancelText:'Não',anchor}))return;db={...blank(),...d};['viagens','despesas','fretes','abastecimentos','veiculos','motoristas','fornecedores','clientes','origens','destinos','postos','combustiveis','categorias'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=blank()[k]});db.viagens.forEach(t=>{if(!Array.isArray(t.despesas))t.despesas=[];t.despesas.forEach(normalizeFuelExpense)});db.despesas.forEach(normalizeFuelExpense);ensureStradaVehicle();persist();render();notify('Backup restaurado.')}catch(e){await fpMessage('Arquivo inválido ou incompatível.',anchor)}finally{fpRestoreBusy=false}};r.onerror=async()=>{await fpMessage('Não foi possível ler o arquivo de backup. Tente selecionar o arquivo novamente.',anchor);fpRestoreBusy=false};try{r.readAsText(f)}catch(e){fpRestoreBusy=false;fpMessage('Não foi possível ler o arquivo de backup.',anchor)}}
 // Importar e acrescentar: junta o JSON de outras máquinas sem substituir nada.
 function fpNorm(v){return String(v??'').trim().toLocaleLowerCase('pt-BR')}
@@ -6443,7 +6472,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.62 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.63 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6473,7 +6502,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.62';
+  const APP_VERSION = '4.1.63';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
