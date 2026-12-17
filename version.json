@@ -1,9 +1,8 @@
 {
-  "version": "4.1.66",
+  "version": "4.1.67",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Controle RH com layout em duas colunas: resumo do período à esquerda e tabela à direita",
-    "Impressão em folha A4 completa, com cabeçalho organizado, indicadores, tabela e assinaturas",
-    "Regras de cálculo, salvamento e recálculo mantidas"
+    "Controle RH: layout em duas colunas aplicado de forma definitiva, com resumo à esquerda e tabela à direita",
+    "Seletor de mês legível e impressão A4 sem espaços vazios entre as seções"
   ]
 }
