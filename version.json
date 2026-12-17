@@ -1,13 +1,16 @@
 {
-  "version": "4.1.58",
-  "releaseDate": "2026-12-16",
+  "version": "4.1.61",
+  "releaseDate": "2026-12-17",
   "notes": [
-    "Controle RH redesenhado do zero: painel de abertura com o período e o andamento, resumo lateral em vidro azul e tabela com avatar, barras de participação e busca de motorista",
-    "Novo gráfico de composição (diárias × chapas) e destaques do período para o RH ler de relance",
-    "Barra de alterações não salvas, com botão de salvar na hora",
-    "Folha de impressão nova em uma única página A4: marca, competência, indicadores numa linha, tabela, total em destaque e assinaturas",
-    "Os cálculos de diárias e chapas continuam exatamente os mesmos",
-    "Modo escuro removido por completo do código",
-    "Service worker preenchido: o app abre mais rápido e funciona sem internet, e o aviso de atualização continua automático"
+    "Notificações redesenhadas: cabeçalho com brilho animado, contador neon e abas deslizantes",
+    "Cada aviso ganhou ícone em gradiente, urgência, barra de progresso do período e marca de visto (✓✓)",
+    "Arraste um aviso para o lado para dispensar; seções 'Precisa de atenção' e 'Já vistas'",
+    "Aviso flutuante neon quando chega notificação nova, com atalho para abrir",
+    "Aba lateral do Controle RH agora acompanha a rolagem da página, com inércia suave e efeito de gelatina nos cartões",
+    "Aviso do fechamento do RH virou notificação: aparece a partir do dia 16 de cada mês",
+    "Sino com pulso e brilho amarelo neon quando há notificações, com contador",
+    "Nova central de notificações ao clicar no sino: abas Todas e Não lidas, marcar como lida, marcar todas e dispensar",
+    "Aviso de atualização também aparece na central de notificações",
+    "Barra de alterações não salvas, com botão de salvar na hora"
   ]
 }
