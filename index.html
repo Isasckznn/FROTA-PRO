@@ -5330,6 +5330,50 @@ html body #rhReport .rh2-print-foot{display:flex!important;justify-content:space
 html body #rhReport .rh-alert{display:none!important}
 }
 </style>
+<style id="fp-rh3-controle">
+@media screen{
+/* Tela compacta */
+html body #rhReport.rh2{gap:12px!important}
+html body #rhReport .rh2-hero{padding:16px 22px!important;border-radius:18px!important}
+html body #rhReport .rh2-hero h2{font-size:21px!important;margin:4px 0 2px!important}
+html body #rhReport .rh2-hero p{font-size:11.5px!important}
+html body #rhReport .rh2-hero-side{gap:6px!important}
+html body #rhReport .rh2-hero-side label{font-size:9.5px!important}
+html body #rhReport .rh2-hero-side input{height:36px!important;min-width:210px;background:rgba(255,255,255,.16)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font-size:13px!important;font-weight:800!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:none!important}
+html body #rhReport .rh2-hero-side input::-webkit-calendar-picker-indicator{filter:invert(1)!important;opacity:.9}
+html body #rhReport .rh2-kpis{gap:10px!important}
+html body #rhReport .rh2-kpi{padding:10px 14px!important;border-radius:14px!important}
+html body #rhReport .rh2-kpi small{font-size:9.5px!important}
+html body #rhReport .rh2-kpi b{font-size:18px!important;margin:3px 0 2px!important}
+html body #rhReport .rh2-kpi span{font-size:10.5px!important}
+html body #rhReport .rh2-card{padding:14px 16px!important;border-radius:16px!important}
+html body #rhReport .rh2-card-head{margin-bottom:8px!important}
+html body #rhReport .rh2-card-head h3{font-size:15px!important}
+html body #rhReport .rh2-table{font-size:12.5px!important}
+html body #rhReport .rh2-table thead th{padding:8px 12px!important}
+html body #rhReport .rh2-table td{padding:6px 12px!important}
+html body #rhReport .rh-days,html body #rhReport .rh-chapa{height:30px!important;width:110px!important;font-size:12.5px!important}
+html body #rhReport .rh2-bottom{padding:10px 14px!important}
+}
+
+/* Impressão: cabeçalho organizado e valores em linha própria */
+@media print{
+html body #rhReport .rh2-print-top{display:grid!important;grid-template-columns:1fr auto!important;align-items:end!important;gap:14px!important;padding-bottom:8px!important;border-bottom:2px solid #14304f!important;margin-bottom:10px!important}
+html body #rhReport .rh2-print-top h1{font-size:16px!important;line-height:1.2!important;margin:2px 0 0!important}
+html body #rhReport .rh2-brand{font-size:7.5px!important;letter-spacing:1.3px!important}
+html body #rhReport .rh2-comp{text-align:right!important;display:flex!important;flex-direction:column!important;gap:2px!important;font-size:9px!important;color:#41556f!important;white-space:nowrap}
+html body #rhReport .rh2-comp b{font-size:10px!important;color:#14304f!important}
+html body #rhReport .rh2-kpi{display:block!important}
+html body #rhReport .rh2-kpi small,html body #rhReport .rh2-kpi b,html body #rhReport .rh2-kpi span{display:block!important}
+html body #rhReport .rh2-kpi span{margin-top:1px!important}
+html body #rhReport .rh2-hero{padding:9px 14px!important}
+html body #rhReport .rh2-hero h2{font-size:13px!important}
+html body #rhReport .rh2-table td{padding:4px 8px!important}
+html body #rhReport .rh2-table thead th{padding:6px 8px!important}
+html body #rhReport .rh2-table tbody td:first-child{font-size:9.5px!important}
+html body #rhReport .rh2-card{border:1px solid #cfd9e6!important}
+}
+</style>
 </head>
 <body>
 <div class="layout">
@@ -5347,7 +5391,7 @@ html body #rhReport .rh-alert{display:none!important}
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.64</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.65</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5427,7 +5471,7 @@ db.despesas.forEach(normalizeFuelExpense);db.viagens.forEach(t=>(t.despesas||[])
 function ensureStradaVehicle(){const isStrada=x=>String(x?.placa||'').toUpperCase().replace(/[^A-Z0-9]/g,'')==='PJH5941';let v=db.veiculos.find(isStrada);if(!v){v={id:crypto.randomUUID(),placa:'PJH5941',modelo:'FIAT STRADA WORKING',tipo:'Passeio',combustivel:'Gasolina',ano:''};db.veiculos.push(v)}else{v.placa='PJH5941';v.modelo='FIAT STRADA WORKING';v.tipo='Passeio';v.combustivel='Gasolina'}db.viagens.filter(isStrada).forEach(t=>(t.despesas||[]).forEach(e=>{if(isFuelCategory(e.categoria))e.categoria='GASOLINA';if(isFuelCategory(e.categoria))e.unidade='LT'}));db.despesas.filter(isStrada).forEach(e=>{if(isFuelCategory(e.categoria))e.categoria='GASOLINA';if(isFuelCategory(e.categoria))e.unidade='LT'});db.abastecimentos.filter(isStrada).forEach(e=>{e.combustivel='Gasolina'});}
 ensureStradaVehicle();
 let page=location.hash==='#custos'?'custos':'dashboard',editingTrip=null,dashMonth=month(),reportMonth=month(),reportStart=month()+'-01',reportEnd=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getFullYear()+'-'+String(new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getMonth()+1).padStart(2,'0')+'-'+String(new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()).padStart(2,'0'),reportPlate='Todas',reportPreset='month',reportIncludeExpenses=false;
-let rhMonth=(()=>{const d=new Date();if(d.getDate()<=20)d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})();
+let rhMonth=(()=>{const d=new Date();if(d.getDate()>20)d.setMonth(d.getMonth()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})();
 function persist(){localStorage.setItem('frotapro_pro_v2',JSON.stringify(db))}
 // Migra automaticamente lançamentos antigos: qualquer categoria com 'Diesel' passa a ser LT.
 persist()
@@ -6453,7 +6497,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.64 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.65 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6483,7 +6527,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.64';
+  const APP_VERSION = '4.1.65';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 

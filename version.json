@@ -1,10 +1,9 @@
 {
-  "version": "4.1.64",
+  "version": "4.1.65",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Corrigido: a tela do Controle RH voltou a abrir com o seletor de mês e os valores",
-    "Controle RH com novo layout: destaque do período, indicadores coloridos e tabela limpa",
-    "Impressão do Controle RH preenche a folha A4 inteira, com totais e assinaturas no rodapé",
-    "Regras de cálculo, salvamento e recálculo mantidas"
+    "Controle RH abre no período em andamento: dia 21 do mês anterior até dia 20 do mês atual",
+    "Tela do RH mais compacta e seletor de mês legível",
+    "Cabeçalho da impressão organizado, sem textos sobrepostos"
   ]
 }
