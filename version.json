@@ -1,9 +1,8 @@
 {
-  "version": "4.1.59",
+  "version": "4.1.60",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Tema branco continua como padrão do sistema",
-    "Novo Tema Relevo azul (fundo da abertura, lanterna do cursor e botões que descem), escolhido em Configurações",
-    "Janela de atualização volta a aparecer sozinha quando há versão nova publicada"
+    "Sistema volta ao tema branco original, sem o fundo de relevo",
+    "Janela de atualização aparece sozinha quando há versão nova publicada"
   ]
 }
