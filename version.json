@@ -1,8 +1,8 @@
 {
-  "version": "4.1.67",
+  "version": "4.1.68",
   "releaseDate": "2026-12-15",
   "notes": [
-    "Controle RH: layout em duas colunas aplicado de forma definitiva, com resumo à esquerda e tabela à direita",
-    "Seletor de mês legível e impressão A4 sem espaços vazios entre as seções"
+    "Controle RH: layout em duas colunas aplicado diretamente no componente, resumo à esquerda e tabela à direita",
+    "Impressão em coluna única A4, sem espaços vazios entre as seções"
   ]
 }
