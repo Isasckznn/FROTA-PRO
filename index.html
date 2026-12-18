@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.70</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.71</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6545,7 +6545,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.70 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.71 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6575,7 +6575,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.70';
+  const APP_VERSION = '4.1.71';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -9372,6 +9372,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   rafId=requestAnimationFrame(loop);
 })();
 </script>
+<style id="fp-plate-select">
+.rpx-pl.on::after{content:""!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;width:9px!important;height:9px!important;border:0!important;transform:none!important;border-radius:50%!important;background:#fff!important;box-shadow:0 0 0 0 rgba(255,255,255,.9)!important;animation:rpxDot 1.8s ease-out infinite!important}
+.rpx-pl.on:not(.rpx-pl-all){background:linear-gradient(160deg,#1d4ed8,#0ea5e9)!important;border-color:#7dd3fc!important;transform:translateY(-2px);animation:rpxPulse 2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(14,165,233,.35),0 18px 28px -12px rgba(14,165,233,.9)!important}
+.rpx-pl.on:not(.rpx-pl-all) .rpx-mp{transform:scale(1.04);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 8px 16px -6px rgba(3,20,60,.6)}
+.rpx-pl.on:not(.rpx-pl-all) .rpx-pc,.rpx-pl.on:not(.rpx-pl-all) .rpx-pc *{color:#fff!important;font-weight:800}
+#rpxPlates .rpx-pl-all.on{position:relative;overflow:hidden;background:linear-gradient(120deg,#059669,#10b981 45%,#06b6d4)!important;border-color:#a7f3d0!important;animation:rpxPulseAll 2.2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(16,185,129,.35),0 18px 30px -14px rgba(16,185,129,.9)!important}
+#rpxPlates .rpx-pl-all.on::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:rpxShine 3.2s ease-in-out infinite;pointer-events:none}
+#rpxPlates .rpx-pl-all.on .rpx-pc{color:#d1fae5!important}
+@keyframes rpxPulse{50%{box-shadow:0 0 0 7px rgba(14,165,233,.12),0 20px 30px -12px rgba(14,165,233,1)}}
+@keyframes rpxPulseAll{50%{box-shadow:0 0 0 8px rgba(16,185,129,.12),0 20px 32px -12px rgba(16,185,129,1)}}
+@keyframes rpxDot{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes rpxShine{60%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.rpx-pl.on,.rpx-pl.on::after,.rpx-pl-all.on::before{animation:none!important}}
+</style><style id="fp-plate-select2">#rpxPlates .rpx-pl.on,#rpxPlates .rpx-pl.on.rpx-zero{opacity:1!important;filter:none!important}#rpxPlates .rpx-pl.on:not(.rpx-pl-all){background:linear-gradient(160deg,#1e40af,#0284c7)!important}</style>
 </body>
 </html>
 
@@ -11547,7 +11561,6 @@ html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .t
 .rpx-pl.on .rpx-pc{color:#1d4ed8}
 .rpx-pl.rpx-zero{opacity:.5}.rpx-pl.rpx-zero:hover{opacity:1}
 .rpx-pl-all{grid-column:1/-1;flex-direction:row!important;justify-content:flex-start;gap:14px!important;padding:12px 16px!important;background:linear-gradient(135deg,#0f2a55,#1e4aa8)!important;border-color:transparent!important;color:#fff}
-.rpx-pl-all.on{background:linear-gradient(135deg,#1d4ed8,#3b82f6)!important}
 .rpx-allic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center}
 .rpx-allic .rpx-i{stroke:#fff;width:22px;height:22px}
 .rpx-allt{display:flex;flex-direction:column;align-items:flex-start;gap:1px}.rpx-allt b{font-size:14px;font-weight:800;color:#fff}.rpx-pl-all .rpx-pc{color:#bcd3ff!important}
