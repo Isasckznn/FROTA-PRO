@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.69</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.70</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5850,8 +5850,8 @@ function rpxAlign(root){
    const isDate=c=>/^\d{2}\/\d{2}\/\d{4}(\s?até \d{2}\/\d{2}\/\d{4})?$/.test(txt(c));
    const isPlate=c=>!!c.querySelector('.rpx-plate');
    const n=cells.length||1,num=cells.filter(isNum).length/n>=.8,date=cells.filter(isDate).length/n>=.8,pl=cells.filter(isPlate).length/n>=.8;
-   const first=/^viagem$/i.test(th.textContent.trim());const cls=first?'rpx-c-date':num?'rpx-c-num':date?'rpx-c-date':pl?'rpx-c-plate':'rpx-c-txt';
-   th.classList.add(cls);cells.forEach(c=>c.classList.add(cls));
+   const first=/^viagem$/i.test(th.textContent.trim());const nm=/^(motorista|origem)/i.test(th.textContent.trim());const cls=first?'rpx-c-date':num?'rpx-c-num':date?'rpx-c-date':pl?'rpx-c-plate':'rpx-c-txt';
+   th.classList.add(cls);cells.forEach(c=>c.classList.add(cls));if(nm){th.classList.add('rpx-c-name');cells.forEach(c=>c.classList.add('rpx-c-name'))}
   });
  });
 }
@@ -6545,7 +6545,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.69 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.70 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6575,7 +6575,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.69';
+  const APP_VERSION = '4.1.70';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11399,8 +11399,8 @@ html.fp-lock #rhReport .rhx-dirty,html.fpx-lock #rhReport .rhx-dirty{display:non
 @media print{
 #fpnToast,#fpNotif,#fpUpdateBanner,#fpSideTip,#fpSideToggle{display:none!important}
 #generalPrint .rpx-keep{break-inside:avoid;page-break-inside:avoid}
-@page frotapro-gerencial{size:A4 landscape;margin:8mm 9mm 10mm}
-@page rpxpage{size:A4 landscape;margin:8mm 9mm 10mm}
+@page frotapro-gerencial{size:A4 portrait;margin:8mm 8mm 10mm}
+@page rpxpage{size:A4 portrait;margin:8mm 8mm 10mm}
 body:has(#generalPrint .rpx){page:rpxpage!important}
 #generalPrint .rpx{font-size:9px}
 #generalPrint .rpx-cover{border-radius:14px;padding:16px 22px;box-shadow:none}
@@ -11580,6 +11580,35 @@ html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .t
 #generalPrint .rpx-tile b{font-size:16.5px}
 #generalPrint .rpx-tile{gap:10px;padding:13px 12px}
 @media print{#generalPrint .rpx-tile b{font-size:12px}}
+
+/* ===== IMPRESSÃO · A4 retrato, limpa, sem espremer ===== */
+@media print{
+ #generalPrint .rpx-kic,#generalPrint .rpx-net-dec,#generalPrint .rpx-foot,#generalPrint .rpx-arr:empty{display:none!important}
+ #generalPrint .rpx-cover{padding:16px 20px;border-radius:12px}
+ #generalPrint .rpx-cover h1{font-size:20px}
+ #generalPrint .rpx-chip b{font-size:10.5px}
+ #generalPrint .rpx-kpis{grid-template-columns:repeat(4,1fr);gap:6px}
+ #generalPrint .rpx-kpi{padding:9px 10px}#generalPrint .rpx-kpi b{font-size:14.5px}#generalPrint .rpx-kpi small{font-size:6.8px}#generalPrint .rpx-kpi>span{font-size:7.4px}
+ #generalPrint .rpx-metrics{grid-template-columns:repeat(3,1fr);gap:6px}
+ #generalPrint .rpx-tile b{font-size:12.5px}#generalPrint .rpx-tile small{font-size:6.8px}
+ #generalPrint .rpx-pair{grid-template-columns:1fr;gap:0}
+ #generalPrint .rpx-ops{grid-template-columns:repeat(3,1fr)}
+ #generalPrint .rpx-op-hi{grid-column:1/-1}
+ #generalPrint .rpx-sec{padding:10px 11px}
+ html body #generalPrint .rpx .tablewrap table tbody td{font-size:8px!important;padding:4px 5px!important;line-height:1.25!important}
+ html body #generalPrint .rpx .tablewrap table thead th{font-size:6.8px!important;padding:5px 5px!important}
+ html body #generalPrint .rpx .tablewrap table td.rpx-c-txt{white-space:normal!important}
+ html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{padding-left:5px!important;padding-right:5px!important}
+ html body #generalPrint .rpx .tablewrap table td.rpx-c-num{padding-left:4px!important}
+ html body #generalPrint .rpx .tablewrap table tbody td:first-child{max-width:60px}
+ #fpnToast,#fpNotif,#fpUpdateBanner,#fpSideTip,#fpSideToggle,#fpBellBtn,.fpn-badge,.top,.side,.no-print,.head{display:none!important}
+}
+
+#generalPrint .rpx-op-hi{order:-1}
+@media print{
+ html body #generalPrint .rpx .tablewrap table td.rpx-c-name,html body #generalPrint .rpx .tablewrap table th.rpx-c-name{white-space:nowrap!important}
+ html body #generalPrint .rpx .tablewrap table td.rpx-c-txt:not(.rpx-c-name){min-width:70px}
+}
 
 </style>
 
