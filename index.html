@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.63</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.69</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5829,14 +5829,58 @@ function aggregateReportVehicles(vehicles){
  const sum=key=>vehicles.reduce((n,v)=>n+v[key],0),revenue=sum('revenue'),cost=sum('cost');
  return {placa:'',trips,expenses,freights:vehicles.flatMap(v=>v.freights),categories,revenue,cost,result:revenue-cost,km:sum('km'),lt:sum('lt'),un:sum('un'),ltCost:sum('ltCost'),unCost:sum('unCost'),motoristas:[...new Set(vehicles.flatMap(v=>v.motoristas))]};
 }
+function rpxNet(){
+ let s=7;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+ const W=1200,H=220,N=34,pts=[];
+ for(let i=0;i<N;i++)pts.push([r()*W,r()*H,1.6+r()*2.6]);
+ let lines='',dots='';
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],d=Math.sqrt(dx*dx+dy*dy);if(d<190)lines+=`<line x1="${pts[i][0].toFixed(0)}" y1="${pts[i][1].toFixed(0)}" x2="${pts[j][0].toFixed(0)}" y2="${pts[j][1].toFixed(0)}" stroke="#8fb4ff" stroke-opacity="${(0.34*(1-d/190)+0.05).toFixed(2)}" stroke-width="1"/>`}
+ pts.forEach((p,i)=>{dots+=`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${(p[2]*(i%7===0?2.1:1)).toFixed(1)}" fill="#a9c7ff" fill-opacity="${i%7===0?.95:.7}"${i%7===0?' filter="url(#rpxGlow)"':''}/>`});
+ return `<svg class="rpx-net" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="rpxGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>${lines}${dots}</svg>`;
+}
+function rpxAlign(root){
+ (root||document).querySelectorAll('#generalPrint .rpx table').forEach(t=>{
+  t.querySelectorAll('colgroup').forEach(c=>c.remove());
+  const rows=[...t.querySelectorAll('tbody tr')];if(!rows.length)return;
+  const ths=[...t.querySelectorAll('thead th')];
+  ths.forEach((th,i)=>{
+   const cells=rows.map(r=>r.children[i]).filter(Boolean);
+   const txt=c=>c.textContent.trim();
+   const isNum=c=>/^(R\$\s?)?-?[\d.]+(,\d+)?(\s?(km|L|UN|%|km\/L|\/km))*$/i.test(txt(c))||/^(—|Não calculável|R\$.*\/km)$/.test(txt(c));
+   const isDate=c=>/^\d{2}\/\d{2}\/\d{4}(\s?até \d{2}\/\d{2}\/\d{4})?$/.test(txt(c));
+   const isPlate=c=>!!c.querySelector('.rpx-plate');
+   const n=cells.length||1,num=cells.filter(isNum).length/n>=.8,date=cells.filter(isDate).length/n>=.8,pl=cells.filter(isPlate).length/n>=.8;
+   const first=/^viagem$/i.test(th.textContent.trim());const cls=first?'rpx-c-date':num?'rpx-c-num':date?'rpx-c-date':pl?'rpx-c-plate':'rpx-c-txt';
+   th.classList.add(cls);cells.forEach(c=>c.classList.add(cls));
+  });
+ });
+}
+function rpxMonthLabel(k){const m=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];const p=String(k).split('-');return (m[(+p[1]||1)-1]||'')+'/'+String(p[0]||'').slice(2)}
+function rpxInitials(n){const p=String(n||'').trim().split(/\s+/).filter(Boolean);return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase()}
+const RPX_COLORS=['#2f6fe4','#16a37f','#f5a524','#8b5cf6','#e5484d','#0ea5c6','#94a3b8'];
+function rpxDonut(items,totalValue,money){
+ if(!items.length||!totalValue)return '<div class="rpx-empty">Sem despesas no período.</div>';
+ let off=0;
+ const arcs=items.map((it,i)=>{const pc=it[1]/totalValue*100;const a=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${RPX_COLORS[i%RPX_COLORS.length]}" stroke-width="5.2" stroke-dasharray="${Math.max(pc-0.6,0.2).toFixed(2)} ${(100-pc+0.6).toFixed(2)}" stroke-dashoffset="${(25-off).toFixed(2)}"/>`;off+=pc;return a}).join('');
+ return `<div class="rpx-donut-wrap"><svg viewBox="0 0 42 42" class="rpx-donut" role="img" aria-label="Despesas por categoria"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#e8eef7" stroke-width="5.2"/>${arcs}<text x="21" y="20" text-anchor="middle" class="rpx-dn1">${items.length}</text><text x="21" y="25.2" text-anchor="middle" class="rpx-dn2">categorias</text></svg><ul class="rpx-legend">${items.map((it,i)=>`<li><i style="background:${RPX_COLORS[i%RPX_COLORS.length]}"></i><span>${esc(it[0])}</span><b>${(it[1]/totalValue*100).toFixed(1).replace('.',',')}%</b><em>${money(it[1])}</em></li>`).join('')}</ul></div>`;
+}
+function rpxMonthChart(rows,money){
+ if(!rows.length)return '<div class="rpx-empty">Sem viagens no período.</div>';
+ const W=620,H=210,pl=8,pb=30,pt=16,max=Math.max(1,...rows.flatMap(r=>[r.rev,r.cost])),n=rows.length,gw=(W-pl*2)/n,bw=Math.min(30,gw/3.2);
+ const short=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' mi':v>=1e3?Math.round(v/1e3)+' mil':Math.round(v);
+ const bars=rows.map((r,i)=>{const cx=pl+gw*i+gw/2,hr=(H-pb-pt)*r.rev/max,hc=(H-pb-pt)*r.cost/max,y0=H-pb;
+  return `<g><rect x="${(cx-bw-2).toFixed(1)}" y="${(y0-hr).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hr,1).toFixed(1)}" rx="4" fill="url(#rpxGr)"/><rect x="${(cx+2).toFixed(1)}" y="${(y0-hc).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hc,1).toFixed(1)}" rx="4" fill="url(#rpxGc)"/><text x="${(cx-bw/2-2).toFixed(1)}" y="${(y0-hr-5).toFixed(1)}" text-anchor="middle" class="rpx-bv">${short(r.rev)}</text><text x="${cx.toFixed(1)}" y="${H-10}" text-anchor="middle" class="rpx-bl">${rpxMonthLabel(r.k)}</text></g>`}).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" class="rpx-bars" role="img" aria-label="Receita e despesas por mês"><defs><linearGradient id="rpxGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><linearGradient id="rpxGc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><line x1="${pl}" x2="${W-pl}" y1="${H-pb}" y2="${H-pb}" stroke="#d5deec"/>${bars}</svg><div class="rpx-chart-key"><span><i style="background:#2563eb"></i>Receita</span><span><i style="background:#f59e0b"></i>Despesas</span></div>`;
+}
 function managerReportHTML(){
  const d=reportData(),fleet=reportPlate==='Todas',scope=fleet?'TODAS AS PLACAS':reportPlate||'Sem placa',fmt=n=>(Number(n)||0).toLocaleString('pt-BR',{maximumFractionDigits:2});
- const header=`<header class="mr-header"><div><div class="mr-brand">FROTA PRO · GESTÃO DE FROTAS</div><h1>RELATÓRIO GERENCIAL POR FATURAMENTO</h1><div class="mr-report-scope"><span>${fleet?'FROTA INTEIRA':'VEÍCULO'}</span><strong>${esc(scope)}</strong></div><p class="mr-period"><b>PERÍODO DE FATURAMENTO</b><br>${dateBR(reportStart)} até ${dateBR(reportEnd)}</p><p>Emitido em ${dateBR(today())}</p></div></header>`;
- if(!d.vehicles.length)return `<div class="manager-report fleet-manager-report">${header}<div class="empty">Nenhum lançamento encontrado para os filtros selecionados.</div></div>`;
+ const header=`<header class="rpx-cover">${rpxNet()}<div class="rpx-cover-l"><div><div class="rpx-brand">FROTA PRO · GESTÃO DE FROTAS</div><h1>Relatório gerencial por faturamento</h1><div class="rpx-chips"><span class="rpx-chip rpx-chip-scope"><small>${fleet?'FROTA INTEIRA':'VEÍCULO'}</small><b>${esc(scope)}</b></span><span class="rpx-chip"><small>PERÍODO DE FATURAMENTO</small><b>${dateBR(reportStart)} → ${dateBR(reportEnd)}</b></span><span class="rpx-chip"><small>EMITIDO EM</small><b>${dateBR(today())}</b></span></div></div></div></header>`;
+ if(!d.vehicles.length)return `<div class="rpx">${header}<div class="rpx-empty big">Nenhum lançamento encontrado para os filtros selecionados.</div></div>`;
  const v=fleet?aggregateReportVehicles(d.vehicles):d.vehicles[0];
- const plateCell=t=>fleet?`<td class="mr-plate">${esc(t.placa||'Sem placa')}</td>`:'';
+ const plateCell=t=>fleet?`<td class="mr-plate"><span class="rpx-plate">${esc(t.placa||'Sem placa')}</span></td>`:'';
  const tripMetrics=v.trips.map(t=>{const km=Math.max(0,(Number(t.kmFinal)||0)-(Number(t.kmInicial)||0)),expenses=t.despesas||[],cost=total(expenses),fuel=expenses.filter(x=>x.unidade==='LT'&&isFuelCategory(x.categoria)),liters=fuel.reduce((a,x)=>a+(Number(x.quantidade)||0),0),fuelCost=fuel.reduce((a,x)=>a+(Number(x.valor)||0),0);return {t,km,cost,liters,fuelCost,kmL:liters>0&&km>0?km/liters:null,costKm:km>0?cost/km:null}});
- const tripRows=tripMetrics.map(m=>{const t=m.t;return `<tr><td><b>${esc(t.numero||'Viagem')}</b></td>${plateCell(t)}<td>${dateBR(t.dataFaturamento||t.saida)}</td><td>${dateBR(t.saida)}${t.chegada?' a '+dateBR(t.chegada):''}</td><td>${esc(t.motorista||'—')}</td><td>${esc(t.cliente||'—')}</td><td>${esc(t.origem||'—')} → ${esc(t.destino||'—')}</td><td>${fmt(m.km)} km</td><td class="money">${money(t.receita)}</td><td class="money">${money(m.cost)}</td><td class="money">${money((Number(t.receita)||0)-m.cost)}</td></tr>`});
+ const sal=n=>`<td class="money ${n>=0?'rpx-pos':'rpx-neg'}">${money(n)}</td>`;
+ const tripRows=tripMetrics.map(m=>{const t=m.t;return `<tr><td><b>${esc(t.numero||'Viagem')}</b></td>${plateCell(t)}<td>${dateBR(t.dataFaturamento||t.saida)}</td><td>${dateBR(t.saida)}${t.chegada?'<br><span class="rpx-arr">até</span> '+dateBR(t.chegada):''}</td><td>${esc(t.motorista||'—')}</td><td>${esc(t.cliente||'—')}</td><td>${esc(t.origem||'—')} → ${esc(t.destino||'—')}</td><td>${fmt(m.km)} km</td><td class="money">${money(t.receita)}</td><td class="money">${money(m.cost)}</td>${sal((Number(t.receita)||0)-m.cost)}</tr>`});
  const tripMetricRows=tripMetrics.map(m=>`<tr><td><b>${esc(m.t.numero||'Viagem')}</b></td>${plateCell(m.t)}<td>${dateBR(m.t.saida)}</td><td>${fmt(m.km)} km</td><td>${fmt(m.liters)} L</td><td><b>${m.kmL!==null?fmt(m.kmL)+' km/L':'Não calculável'}</b></td><td class="money">${money(m.fuelCost)}</td><td class="money">${money(m.cost)}</td><td>${m.costKm!==null?money(m.costKm)+'/km':'—'}</td></tr>`);
  const tripExpenseRows=v.expenses.filter(x=>x.tripId).slice().sort((a,b)=>(a.tripName||'').localeCompare(b.tripName||'','pt-BR')||(a.data||'').localeCompare(b.data||'')||(a.categoria||'').localeCompare(b.categoria||'','pt-BR')).map(x=>{const q=Number(x.quantidade??1)||0,u=x.unidade==='LT'?'LT':'UN';return `<tr><td>${dateBR(x.data)}</td><td>${esc(x.tripName||'Viagem')}</td>${plateCell(x)}<td>${esc(x.categoria||'Sem categoria')}</td><td>${esc(x.detalhe||x.item||'—')}</td><td>${esc(x.descricao||x.fornecedor||'—')}</td><td>${u}</td><td>${fmt(q)}</td><td class="money">${q>0?money((Number(x.valor)||0)/q):'—'}</td><td class="money">${money(x.valor)}</td></tr>`});
  const freightRows=v.trips.filter(t=>Number(t.receita)).map(x=>`<tr><td>${dateBR(x.dataFaturamento||x.saida)}</td>${plateCell(x)}<td>Receita da viagem</td><td>${esc(x.cliente||x.numero||'—')}</td><td>${esc((x.origem||'')+' → '+(x.destino||''))}</td><td class="money">${money(x.receita)}</td></tr>`);
@@ -5850,46 +5894,75 @@ function managerReportHTML(){
  const dailyBase=paidDays*100;
  const containsArla=x=>[x.categoria,x.detalhe,x.item,x.descricao,x.fornecedor,x.obs].some(value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').includes('arla'));
  const arlaExpenses=v.expenses.filter(containsArla);
- // Inclui todos os lançamentos que contenham ARLA, mesmo se a categoria ou unidade foi cadastrada de outra forma.
  const arlaLiters=arlaExpenses.reduce((sum,x)=>sum+(Number(x.quantidade)||0),0);
  const arlaValue=arlaExpenses.reduce((sum,x)=>sum+(Number(x.valor)||0),0);
- const operationalSummary=`<div class="mr-summary-pair"><section><div class="mr-section-title">07 · CONSOLIDAÇÃO DAS DESPESAS POR CATEGORIA</div><div class="mr-category-summary">${managerTable(['Categoria','Lançamentos','% do custo','Valor total'],catRows,[44,16,18,22])}</div></section><section><div class="mr-section-title">08 · RESUMO OPERACIONAL GERAL DO PERÍODO</div><div class="mr-ops-grid">
- <div class="mr-ops-item"><small>GASTO GERAL DAS VIAGENS</small><b>${money(v.cost)}</b><span>${v.expenses.length} lançamentos somados de todas as viagens do período</span></div>
- <div class="mr-ops-item mr-ops-chapa"><small>VALOR TOTAL PAGO EM CHAPAS</small><b class="mr-chapa-value">${money(chapaValue)}</b><span class="mr-chapa-quantity">${fmt(chapaQty)} UN — entregas realizadas</span><span>${chapaExpenses.length} lançamento(s) de chapa · 1 UN = 1 entrega</span></div>
- <div class="mr-ops-item"><small>DIAS PAGOS</small><b>${fmt(paidDays)} dia(s)</b><span>Quantidade somada dos lançamentos de diária</span></div>
- <div class="mr-ops-item"><small>TOTAL DE DIÁRIAS · BASE R$ 100,00</small><b>${money(dailyBase)}</b><span>${fmt(paidDays)} dia(s) × R$ 100,00</span></div>
- <div class="mr-ops-item"><small>ARLA ABASTECIDO</small><b>${fmt(arlaLiters)} LT</b><span>${arlaExpenses.length} lançamento(s) de ARLA em litros</span></div>
- <div class="mr-ops-item"><small>VALOR TOTAL DO ARLA</small><b>${money(arlaValue)}</b><span>Soma dos valores dos abastecimentos de ARLA</span></div>
- </div></section></div>`;
  const average=v.lt>0&&v.km>0?v.km/v.lt:null;
- return `<div class="manager-report fleet-manager-report">${header}<p class="mr-note">${fleet?`${d.vehicles.length} grupo(s) de veículo no período. `:''}Motorista(s): ${v.motoristas.map(esc).join(', ')||'Não informado'}</p>
- <div class="mr-section-title">01 · RESUMO GERENCIAL ${fleet?'DA FROTA':'DO VEÍCULO'}</div><div class="mr-kpis"><div><small>VALOR TOTAL DAS VIAGENS</small><b>${money(v.revenue)}</b><span>Valores informados nas viagens</span></div><div><small>DESPESAS TOTAIS</small><b>${money(v.cost)}</b><span>${v.expenses.length} lançamentos</span></div><div><small>RESULTADO ${fleet?'DA FROTA':'DO VEÍCULO'}</small><b class="${v.result>=0?'positive':'negative'}">${money(v.result)}</b><span>Receitas menos despesas</span></div><div><small>VIAGENS NO PERÍODO</small><b>${v.trips.length}</b><span>${fmt(v.km)} km percorridos</span></div></div>
- <div class="mr-section-title">02 · INDICADORES E MÉDIAS DO PERÍODO</div><div class="mr-metrics"><div><small>KM RODADOS</small><b>${fmt(v.km)} km</b></div><div><small>COMBUSTÍVEL · ${reportPlate!=='Todas'&&vehicleFuelType(reportPlate)==='Gasolina'?'GASOLINA':'LITROS'}</small><b>${fmt(v.lt)} L</b></div><div><small>MÉDIA KM/L DO PERÍODO</small><b>${average!==null?fmt(average)+' km/L':'Não calculável'}</b></div><div><small>CUSTO POR KM</small><b>${v.km?money(v.cost/v.km)+'/km':'—'}</b></div><div><small>ITENS UN</small><b>${fmt(v.un)} UN</b></div><div><small>CUSTO MÉDIO / VIAGEM</small><b>${v.trips.length?money(v.cost/v.trips.length):'—'}</b></div></div>
- <div class="mr-section-title">03 · VIAGENS FATURADAS NO PERÍODO — CADA VIAGEM COM SEU CUSTO</div>${managerTable(['Viagem',...(fleet?['Placa']:[]),'Faturamento','Saída / chegada','Motorista','Empresa contratante','Origem → destino','KM','Receita','Despesas vinculadas','Saldo'],tripRows,fleet?[6,6,12,8,10,10,15,5,7,10,11]:[7,8,13,10,14,17,6,8,9,8],'mr-trip-table')}
- <div class="mr-section-title">04 · MÉDIA DE CONSUMO E CUSTO POR VIAGEM</div>${managerTable(['Viagem',...(fleet?['Placa']:[]),'Data','KM rodados','Litros LT','Média da viagem','Gasto combustível','Despesas totais','Custo por KM'],tripMetricRows,fleet?[8,7,8,8,8,11,16,17,17]:[9,9,9,9,12,17,17,18],'mr-consumption-table')}
- ${reportIncludeExpenses?`<div class="mr-section-title">05 · DESPESAS VINCULADAS ÀS VIAGENS</div>${managerTable(['Data da despesa','Viagem',...(fleet?['Placa']:[]),'Categoria','Peça / serviço','Fornecedor / local','Un.','Qtd.','Preço / un.','Valor total'],tripExpenseRows,fleet?[8,8,8,13,20,17,4,5,8,9]:[9,9,14,22,19,4,5,9,9])}`:''}
- <div class="mr-section-title">06 · RECEITAS DAS VIAGENS</div>${managerTable(['Data',...(fleet?['Placa']:[]),'Tipo','Empresa contratante','Rota / referência','Valor'],freightRows,fleet?[8,7,12,18,42,13]:[10,14,22,39,15],'mr-revenue-table')}
- ${operationalSummary}</div>`;
+ /* ---- derivados só para os gráficos (não alteram nenhum cálculo) ---- */
+ const byMonth={};tripMetrics.forEach(m=>{const k=String(m.t.dataFaturamento||m.t.saida||'').slice(0,7);if(!k)return;(byMonth[k]=byMonth[k]||{k,rev:0,cost:0});byMonth[k].rev+=Number(m.t.receita)||0;byMonth[k].cost+=m.cost});
+ const monthRows=Object.values(byMonth).sort((a,b)=>a.k.localeCompare(b.k));
+ const catSorted=Object.entries(v.categories).sort((a,b)=>b[1]-a[1]);
+ const catTop=catSorted.slice(0,6);const restCat=catSorted.slice(6).reduce((s,x)=>s+x[1],0);if(restCat>0)catTop.push(['Outras',restCat]);
+ const margin=v.revenue?v.result/v.revenue*100:0;
+ const plateRank=fleet?d.vehicles.slice().sort((a,b)=>b.revenue-a.revenue).slice(0,6):[];
+ const maxRev=Math.max(1,...plateRank.map(x=>x.revenue));
+ const rankHTML=plateRank.length?`<ul class="rpx-rank">${plateRank.map((x,i)=>`<li><span class="rpx-rk">${i+1}</span><div><div class="rpx-rkt"><b>${esc(x.placa||'Sem placa')}</b><em>${money(x.revenue)}</em></div><div class="rpx-track"><i style="width:${(x.revenue/maxRev*100).toFixed(1)}%"></i></div><small>${x.trips.length} viagem(ns) · despesas ${money(x.cost)} · <span class="${x.result>=0?'rpx-pos':'rpx-neg'}">${money(x.result)}</span></small></div></li>`).join('')}</ul>`:'';
+ const sec=(n,t,body,cls='')=>`<section class="rpx-sec ${cls}"><div class="rpx-sec-h"><span class="rpx-num">${n}</span><h2>${t}</h2></div>${body}</section>`;
+ const kpi=(cls,ic,lab,val,sub)=>`<div class="rpx-kpi ${cls}"><div class="rpx-kic">${ic}</div><small>${lab}</small><b>${val}</b><span>${sub}</span></div>`;
+ const ic={rev:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',cost:'<svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l3-3h10l3 3M9 13h6"/></svg>',res:'<svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg>',trip:'<svg viewBox="0 0 24 24"><path d="M3 15V7h11v8M14 10h4l3 3v2h-7M7 18a2 2 0 100-4 2 2 0 000 4zM17 18a2 2 0 100-4 2 2 0 000 4z"/></svg>'};
+ return `<div class="rpx">${header}<p class="rpx-note">${fleet?`<b>${d.vehicles.length}</b> grupo(s) de veículo no período · `:''}Motorista(s): ${v.motoristas.map(esc).join(', ')||'Não informado'}</p>
+ <div class="rpx-sec-h rpx-h01"><span class="rpx-num">01</span><h2>Resumo gerencial ${fleet?'da frota':'do veículo'}</h2></div><div class="rpx-kpis">${kpi('k-blue',ic.rev,'VALOR TOTAL DAS VIAGENS',money(v.revenue),'Valores informados nas viagens')}${kpi('k-amber',ic.cost,'DESPESAS TOTAIS',money(v.cost),v.expenses.length+' lançamentos')}${kpi(v.result>=0?'k-green':'k-red',ic.res,'RESULTADO '+(fleet?'DA FROTA':'DO VEÍCULO'),`<span class="${v.result>=0?'positive':'negative'}">${money(v.result)}</span>`,'Receitas menos despesas')}${kpi('k-navy',ic.trip,'VIAGENS NO PERÍODO',v.trips.length,fmt(v.km)+' km percorridos')}</div>
+ ${sec('02','Indicadores e médias do período',`<div class="rpx-metrics"><div class="rpx-tile t-blue"><span class="rpx-mic"><svg viewBox="0 0 24 24" class="rpx-mi"><path d="M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM8 17h6a3 3 0 000-6h-4a3 3 0 010-6h6"/></svg></span><div><small>KM RODADOS</small><b>${fmt(v.km)} km</b></div></div><div class="rpx-tile t-cyan"><span class="rpx-mic"><svg viewBox="0 0 24 24" class="rpx-mi"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span><div><small>COMBUSTÍVEL · ${reportPlate!=='Todas'&&vehicleFuelType(reportPlate)==='Gasolina'?'GASOLINA':'LITROS'}</small><b>${fmt(v.lt)} L</b></div></div><div class="rpx-tile t-green"><span class="rpx-mic"><svg viewBox="0 0 24 24" class="rpx-mi"><path d="M4 17a8 8 0 1116 0M12 17l4-6"/></svg></span><div><small>MÉDIA KM/L DO PERÍODO</small><b>${average!==null?fmt(average)+' km/L':'Não calculável'}</b></div></div><div class="rpx-tile t-amber"><span class="rpx-mic"><svg viewBox="0 0 24 24" class="rpx-mi"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10c0-1 1.2-1.5 2.5-1.5s2.5.5 2.5 1.5-1.2 1.4-2.5 1.6-2.5.6-2.5 1.6 1.2 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg></span><div><small>CUSTO POR KM</small><b>${v.km?money(v.cost/v.km)+'/km':'—'}</b></div></div><div class="rpx-tile t-violet"><span class="rpx-mic"><svg viewBox="0 0 24 24" class="rpx-mi"><path d="M3 8l9-5 9 5-9 5-9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span><div><small>ITENS UN</small><b>${fmt(v.un)} UN</b></div></div><div class="rpx-tile t-navy"><span class="rpx-mic"><svg viewBox="0 0 24 24" class="rpx-mi"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><small>CUSTO MÉDIO / VIAGEM</small><b>${v.trips.length?money(v.cost/v.trips.length):'—'}</b></div></div></div>`,'rpx-keep')}
+ ${sec('03','Viagens faturadas no período — cada viagem com seu custo',managerTable(['Viagem',...(fleet?['Placa']:[]),'Faturamento','Saída / chegada','Motorista','Empresa contratante','Origem → destino','KM','Receita','Despesas vinculadas','Saldo'],tripRows,fleet?[6,7,8,9,11,9,15,5,9,10,11]:[7,8,13,10,14,17,6,8,9,8],'mr-trip-table'))}
+ ${sec('04','Média de consumo e custo por viagem',managerTable(['Viagem',...(fleet?['Placa']:[]),'Data','KM rodados','Litros LT','Média da viagem','Gasto combustível','Despesas totais','Custo por KM'],tripMetricRows,fleet?[8,8,9,10,10,13,14,14,14]:[9,9,9,9,12,17,17,18],'mr-consumption-table'))}
+ ${reportIncludeExpenses?sec('05','Despesas vinculadas às viagens',managerTable(['Data da despesa','Viagem',...(fleet?['Placa']:[]),'Categoria','Peça / serviço','Fornecedor / local','Un.','Qtd.','Preço / un.','Valor total'],tripExpenseRows,fleet?[8,8,8,13,20,17,4,5,8,9]:[9,9,14,22,19,4,5,9,9])):''}
+ ${sec('06','Receitas das viagens',managerTable(['Data',...(fleet?['Placa']:[]),'Tipo','Empresa contratante','Rota / referência','Valor'],freightRows,fleet?[10,9,14,20,35,12]:[10,14,22,39,15],'mr-revenue-table'))}
+ <div class="rpx-pair">${sec('07','Consolidação das despesas por categoria',`<div class="mr-category-summary">${managerTable(['Categoria','Lançamentos','% do custo','Valor total'],catRows,[44,16,18,22])}</div>`)}${sec('08','Resumo operacional geral do período',`<div class="rpx-ops">
+ <div class="rpx-op"><small>GASTO GERAL DAS VIAGENS</small><b>${money(v.cost)}</b><span>${v.expenses.length} lançamentos somados de todas as viagens do período</span></div>
+ <div class="rpx-op rpx-op-hi"><small>VALOR TOTAL PAGO EM CHAPAS</small><b class="mr-chapa-value">${money(chapaValue)}</b><span class="mr-chapa-quantity">${fmt(chapaQty)} UN — entregas realizadas</span><span>${chapaExpenses.length} lançamento(s) de chapa · 1 UN = 1 entrega</span></div>
+ <div class="rpx-op"><small>DIAS PAGOS</small><b>${fmt(paidDays)} dia(s)</b><span>Quantidade somada dos lançamentos de diária</span></div>
+ <div class="rpx-op"><small>TOTAL DE DIÁRIAS · BASE R$ 100,00</small><b>${money(dailyBase)}</b><span>${fmt(paidDays)} dia(s) × R$ 100,00</span></div>
+ <div class="rpx-op"><small>ARLA ABASTECIDO</small><b>${fmt(arlaLiters)} LT</b><span>${arlaExpenses.length} lançamento(s) de ARLA em litros</span></div>
+ <div class="rpx-op"><small>VALOR TOTAL DO ARLA</small><b>${money(arlaValue)}</b><span>Soma dos valores dos abastecimentos de ARLA</span></div></div>`)}</div>
+ <footer class="rpx-foot"><span>FrotaPro · Gestão de Frotas</span><span>Relatório gerado em ${dateBR(today())} · período ${dateBR(reportStart)} a ${dateBR(reportEnd)}</span></footer></div>`;
 }
 function reportsPage(){
  const plates=reportPlates();
- const presets=[['month','Mês atual'],['previous','Mês anterior'],['7','Últimos 7 dias'],['30','Últimos 30 dias'],['90','Últimos 90 dias'],['year','Ano atual'],['custom','Personalizar período']];
- return head('Relatório gerencial por faturamento','Consulte a frota inteira ou um veículo no período selecionado.',`<button class="primary report-print-btn" onclick="printGeneralReport()">▧ Gerar PDF do relatório</button>`)+`<div class="card report-controls no-print">
- <div class="report-controls-title"><div><span class="eyebrow">FILTROS DO RELATÓRIO</span><h3>Período e veículo</h3><p>Escolha um período pronto ou personalize as datas sem perder a seleção.</p></div><div class="report-range-badge"><span class="range-dot"></span><span id="reportRangeLabel">${dateBR(reportStart)} — ${dateBR(reportEnd)}</span></div></div>
- <div class="report-filter-grid">
- <div class="field"><label for="reportPreset">PERÍODO</label><select id="reportPreset" onchange="applyReportPreset(this.value)">${presets.map(([v,l])=>`<option value="${v}" ${reportPreset===v?'selected':''}>${l}</option>`).join('')}</select></div>
- <div class="field"><label for="reportPlate">VEÍCULO / PLACA</label><select id="reportPlate" onchange="reportPlate=this.value;updateReportPreview()"><option value="Todas" ${reportPlate==='Todas'?'selected':''}>Todas as placas</option>${plates.map(x=>`<option value="${esc(x)}" ${reportPlate===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+ const presets=[['month','Mês atual'],['previous','Mês anterior'],['7','Últimos 7 dias'],['30','Últimos 30 dias'],['90','Últimos 90 dias'],['year','Ano atual'],['custom','Personalizar']];
+ setTimeout(()=>{rpxSync();rpxAlign()},0);
+ const ic=p=>`<svg viewBox="0 0 24 24" class="rpx-i">${p}</svg>`;
+ return head('Relatório gerencial por faturamento','Consulte a frota inteira ou um veículo no período selecionado.',`<button class="primary report-print-btn" onclick="printGeneralReport()">▧ Gerar PDF do relatório</button>`)+`<div class="card report-controls no-print rpx-controls">
+ <div class="rpx-fh"><div><span class="eyebrow">FILTROS DO RELATÓRIO</span><h3>Período e veículo</h3></div><div class="rpx-found" id="rpxFound"></div></div>
+ <div class="rpx-fgrid">
+  <div class="rpx-fbox"><label class="rpx-fl">${ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>')}PERÍODO DE FATURAMENTO</label>
+   <div class="rpx-presets" id="rpxPresets">${presets.map(([v,l])=>`<button type="button" class="rpx-pre ${reportPreset===v?'on':''}" data-v="${v}" onclick="rpxPreset('${v}')">${l}</button>`).join('')}</div>
+   <div class="rpx-dates"><div class="rpx-df"><small>DE</small><input id="reportStart" type="date" value="${reportStart}" onchange="rpxDate('start',this.value)" onkeydown="reportDateEnter(event)"></div><span class="rpx-arrow">→</span><div class="rpx-df"><small>ATÉ</small><input id="reportEnd" type="date" value="${reportEnd}" onchange="rpxDate('end',this.value)"></div></div>
+   <div id="reportPeriodStatus" class="report-period-status" aria-live="polite"></div>
+  </div>
+  <div class="rpx-fbox"><label class="rpx-fl">${ic('<path d="M3 15V7h11v8M14 10h4l3 3v2h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')}VEÍCULO / PLACA</label>
+   <div class="rpx-search">${ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input id="rpxPlateQ" type="search" placeholder="Digite a placa para filtrar…" autocomplete="off" oninput="rpxPlateFilter(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();rpxPlatePick()}if(event.key==='Escape'){this.value='';rpxPlateFilter('')}"><button type="button" class="rpx-clear" aria-label="Limpar busca" onclick="const q=document.getElementById('rpxPlateQ');q.value='';rpxPlateFilter('');q.focus()">×</button><kbd>Enter</kbd></div>
+   <div class="rpx-plates" id="rpxPlates"><button type="button" class="rpx-pl rpx-pl-all ${reportPlate==='Todas'?'on':''}" data-p="Todas" onclick="rpxPlate('Todas')"><span class="rpx-allic">${ic('<path d="M3 15V7h11v8M14 10h4l3 3v2h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')}</span><span class="rpx-allt"><b>Todas as placas</b><em class="rpx-pc" data-all></em></span></button>${plates.map(x=>`<button type="button" class="rpx-pl ${reportPlate===x?'on':''}" data-p="${esc(x)}" onclick="rpxPlate(this.dataset.p)"><span class="rpx-mp"><i>BRASIL</i><b>${esc(x)}</b></span><em class="rpx-pc" data-c></em></button>`).join('')}</div>
+   <div class="rpx-nomatch" id="rpxNoMatch" hidden>Nenhuma placa encontrada.</div>
+  </div>
  </div>
- <div id="customReportDates" class="custom-date-grid" ${reportPreset==='custom'?'':'hidden'}>
- <div class="field"><label for="reportStart">DATA INICIAL</label><input id="reportStart" type="date" value="${reportStart}" onchange="setReportDate('start',this.value)" onkeydown="reportDateEnter(event)"></div>
- <div class="field"><label for="reportEnd">DATA FINAL</label><input id="reportEnd" type="date" value="${reportEnd}" onchange="setReportDate('end',this.value)"></div>
- <div class="report-date-hint">Selecione as datas do faturamento. O relatório incluirá todas as despesas vinculadas às viagens faturadas nesse período, mesmo que lançadas em outro mês.</div>
- </div>
- <div class="report-expense-option"><label><input type="checkbox" id="reportIncludeExpenses" ${reportIncludeExpenses?'checked':''} onchange="reportIncludeExpenses=this.checked;updateReportPreview()"> Incluir detalhamento completo das despesas vinculadas às viagens no PDF (pode aumentar o número de páginas)</label></div>
- <div id="reportPeriodStatus" class="report-period-status" aria-live="polite"></div>
- <div class="notice report-notice"><b>Como funciona:</b> escolha um período rápido para preencher as datas automaticamente. Em “Personalizar período”, informe a data inicial e final. Em “Todas as placas”, a prévia e o PDF mostram um único relatório da frota, com totais gerais e tabelas unificadas identificadas por placa. O período deste relatório é filtrado pela data de faturamento do carregamento. Assim, todas as despesas vinculadas à viagem aparecem junto dela, mesmo que tenham sido lançadas em outro mês; a data original de cada despesa é preservada na tabela. Viagens antigas sem data de faturamento usam a data de saída como referência.</div>
+ <select id="reportPreset" hidden>${presets.map(([v,l])=>`<option value="${v}" ${reportPreset===v?'selected':''}>${l}</option>`).join('')}</select>
+ <select id="reportPlate" hidden><option value="Todas" ${reportPlate==='Todas'?'selected':''}>Todas as placas</option>${plates.map(x=>`<option value="${esc(x)}" ${reportPlate===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+ <div class="report-expense-option"><label class="rpx-sw"><input type="checkbox" id="reportIncludeExpenses" ${reportIncludeExpenses?'checked':''} onchange="reportIncludeExpenses=this.checked;updateReportPreview()"><i></i><span>Incluir detalhamento completo das despesas vinculadas às viagens no PDF <em>(pode aumentar o número de páginas)</em></span></label></div>
+ <details class="rpx-how"><summary>Como funciona</summary><div class="notice report-notice">Escolha um período rápido ou informe as datas em “De / Até”. Escolha uma placa na lista (ou pesquise) para ver só aquele veículo; em “Todas as placas” o relatório traz a frota inteira, com as tabelas identificadas por placa. O período é filtrado pela data de faturamento do carregamento, e todas as despesas vinculadas à viagem aparecem junto dela, mesmo que lançadas em outro mês. Viagens antigas sem data de faturamento usam a data de saída.</div></details>
  </div><div id="generalPrint">${managerReportHTML()}</div>`;
 }
+function rpxPreset(v){setTimeout(rpxSync,0);
+ const s=document.getElementById('reportPreset');if(s)s.value=v;
+ document.querySelectorAll('#rpxPresets .rpx-pre').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ applyReportPreset(v);
+}
+
+function rpxDate(which,v){reportPreset='custom';document.querySelectorAll('#rpxPresets .rpx-pre').forEach(b=>b.classList.toggle('on',b.dataset.v==='custom'));const s=document.getElementById('reportPreset');if(s)s.value='custom';setReportDate(which,v)}
+function rpxPlate(p){reportPlate=p;const s=document.getElementById('reportPlate');if(s)s.value=p;document.querySelectorAll('#rpxPlates .rpx-pl').forEach(b=>b.classList.toggle('on',b.dataset.p===p));updateReportPreview()}
+function rpxPlateFilter(q){q=String(q||'').trim().toLowerCase();let n=0;document.querySelectorAll('#rpxPlates .rpx-pl').forEach(b=>{const ok=!q||b.dataset.p.toLowerCase().includes(q);b.hidden=!ok;if(ok&&b.dataset.p!=='Todas')n++});const nm=document.getElementById('rpxNoMatch');if(nm)nm.hidden=!(q&&!n)}
+function rpxPlatePick(){const b=[...document.querySelectorAll('#rpxPlates .rpx-pl')].find(x=>!x.hidden&&x.dataset.p!=='Todas');if(b)rpxPlate(b.dataset.p)}
+function rpxSync(){const el=document.getElementById('rpxFound');if(!el)return;let n=0,k=0;try{const d=reportData();d.vehicles.forEach(v=>{n+=v.trips.length});k=d.vehicles.length}catch(e){}el.innerHTML=`<b>${n}</b> viagem(ns) · <b>${k}</b> veículo(s)`;try{const cnt={};let all=0;db.viagens.forEach(t=>{if(inReportPeriod(t.dataFaturamento||t.saida)){cnt[t.placa||'']=(cnt[t.placa||'']||0)+1;all++}});document.querySelectorAll('#rpxPlates .rpx-pl').forEach(b=>{const p=b.dataset.p,c=p==='Todas'?all:(cnt[p]||0),e=b.querySelector('.rpx-pc');if(e)e.textContent=c+(c===1?' viagem':' viagens');b.classList.toggle('rpx-zero',p!=='Todas'&&!c)})}catch(e){}const l=document.getElementById('reportRangeLabel');if(l)l.textContent=dateBR(reportStart)+' — '+dateBR(reportEnd)}
+(function(){const u=updateReportPreview;updateReportPreview=function(){u.apply(this,arguments);rpxSync();rpxAlign()}})();
+
 function isoLocalDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function applyReportPreset(preset){
  reportPreset=preset;
@@ -6472,7 +6545,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.63 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.69 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6502,7 +6575,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.63';
+  const APP_VERSION = '4.1.69';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11220,6 +11293,296 @@ html.fp-lock #rhReport .rhx-dirty,html.fpx-lock #rhReport .rhx-dirty{display:non
 }
 
 </style>
+<style id="fp-v4164-relatorios">
+/* ===== RELATÓRIOS · visual elite (tela + PDF) ===== */
+#generalPrint .rpx{--n:#0c2342;--b:#2f6fe4;--ink:#17243a;--mut:#64748b;--line:#e1e8f3;font-family:inherit;color:var(--ink);background:transparent;padding:0;border:0;box-shadow:none}
+#generalPrint .rpx *{box-sizing:border-box}
+#generalPrint .rpx-cover{position:relative;overflow:hidden;border-radius:22px;padding:30px 34px;color:#fff;background:radial-gradient(120% 160% at 100% 0%,#2f6fe4 0%,rgba(47,111,228,0) 52%),radial-gradient(90% 120% at 0% 100%,#3b2fc9 0%,rgba(59,47,201,0) 55%),linear-gradient(135deg,#0a1c3a,#0f2a55);box-shadow:0 18px 40px -18px rgba(12,35,66,.55);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#generalPrint .rpx-cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 1px,transparent 1px 22px);pointer-events:none}
+#generalPrint .rpx-cover-l{position:relative;z-index:1;display:flex;gap:22px;align-items:center}
+#generalPrint .rpx-logo{flex:0 0 74px;width:74px;height:46px;padding:9px 8px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-sizing:content-box}
+#generalPrint .rpx-brand{font-size:11px;font-weight:800;letter-spacing:.22em;color:#9ec3ff}
+#generalPrint .rpx-cover h1{margin:6px 0 14px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff;text-transform:none;border:0;padding:0}
+#generalPrint .rpx-chips{display:flex;flex-wrap:wrap;gap:10px}
+#generalPrint .rpx-chip{display:flex;flex-direction:column;gap:2px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+#generalPrint .rpx-chip small{font-size:9px;font-weight:700;letter-spacing:.14em;color:#b8cdf5}
+#generalPrint .rpx-chip b{font-size:14px;font-weight:700;color:#fff}
+#generalPrint .rpx-chip-scope{background:#fff;border-color:#fff}
+#generalPrint .rpx-chip-scope small{color:#2f6fe4}#generalPrint .rpx-chip-scope b{color:#0c2342;font-size:15px}
+#generalPrint .rpx-h01{margin:14px 4px 0}
+#generalPrint .rpx-note{margin:14px 4px 4px;font-size:12px;color:var(--mut);line-height:1.5}
+#generalPrint .rpx-note b{color:var(--ink)}
+#generalPrint .rpx-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
+#generalPrint .rpx-kpi{position:relative;overflow:hidden;padding:18px 18px 16px;border-radius:18px;background:#fbfcfe;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(12,35,66,.35);display:flex;flex-direction:column;gap:5px;min-width:0}
+#generalPrint .rpx-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+#generalPrint .rpx-kpi.k-blue{--c:#2f6fe4}#generalPrint .rpx-kpi.k-amber{--c:#f5a524}#generalPrint .rpx-kpi.k-green{--c:#16a37f}#generalPrint .rpx-kpi.k-red{--c:#e5484d}#generalPrint .rpx-kpi.k-navy{--c:#0c2342}
+#generalPrint .rpx-kic{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,#fff)}
+#generalPrint .rpx-kic svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#generalPrint .rpx-kpi small{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--mut);padding-right:40px}
+#generalPrint .rpx-kpi b{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+#generalPrint .rpx-kpi b .positive{color:#0f8a68}#generalPrint .rpx-kpi b .negative{color:#d13438}
+#generalPrint .rpx-kpi>span{font-size:11px;color:var(--mut)}
+#generalPrint .rpx-grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:14px}
+#generalPrint .rpx-card{padding:18px 20px;border-radius:18px;background:#fbfcfe;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(12,35,66,.3);min-width:0}
+#generalPrint .rpx-ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+#generalPrint .rpx-ch h3{margin:0;font-size:14px;font-weight:800;color:var(--n)}
+#generalPrint .rpx-ch small{font-size:10.5px;color:var(--mut);font-weight:600}
+#generalPrint .rpx-bars{width:100%;height:auto;display:block}
+#generalPrint .rpx-bl{font-size:10.5px;fill:#64748b;font-weight:600}#generalPrint .rpx-bv{font-size:9px;fill:#2f4a73;font-weight:700}
+#generalPrint .rpx-chart-key{display:flex;gap:16px;justify-content:center;font-size:11px;color:var(--mut);margin-top:4px}
+#generalPrint .rpx-chart-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#generalPrint .rpx-donut-wrap{display:flex;gap:16px;align-items:center}
+#generalPrint .rpx-donut{flex:0 0 138px;width:138px;height:138px;transform:rotate(0)}
+#generalPrint .rpx-dn1{font-size:8px;font-weight:800;fill:#0c2342}#generalPrint .rpx-dn2{font-size:2.6px;fill:#64748b;font-weight:600}
+#generalPrint .rpx-legend{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:5px;min-width:0}
+#generalPrint .rpx-legend li{display:grid;grid-template-columns:10px 1fr auto auto;gap:7px;align-items:center;font-size:11px}
+#generalPrint .rpx-legend i{width:10px;height:10px;border-radius:3px}
+#generalPrint .rpx-legend span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#generalPrint .rpx-legend b{font-weight:800;color:var(--ink)}#generalPrint .rpx-legend em{font-style:normal;color:var(--mut);min-width:78px;text-align:right}
+#generalPrint .rpx-card-rank{margin-bottom:14px}
+#generalPrint .rpx-rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+#generalPrint .rpx-rank li{display:flex;gap:12px;align-items:flex-start}
+#generalPrint .rpx-rk{flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2f6fe4,#1e40af)}
+#generalPrint .rpx-rank li>div{flex:1;min-width:0}
+#generalPrint .rpx-rkt{display:flex;justify-content:space-between;font-size:12.5px}#generalPrint .rpx-rkt em{font-style:normal;font-weight:700}
+#generalPrint .rpx-track{height:8px;border-radius:9px;background:#e8eef7;margin:5px 0;overflow:hidden}
+#generalPrint .rpx-track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2f6fe4,#7aa7f5)}
+#generalPrint .rpx-rank small{font-size:10.5px;color:var(--mut)}
+#generalPrint .rpx-pos{color:#0f8a68!important}#generalPrint .rpx-neg{color:#d13438!important}
+#generalPrint .rpx-sec{margin:14px 0 0;padding:18px 20px 20px;border-radius:18px;background:#fbfcfe;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(12,35,66,.3)}
+#generalPrint .rpx-sec-h{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+#generalPrint .rpx-num{min-width:34px;height:26px;padding:0 8px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#0c2342,#2f4a8a)}
+#generalPrint .rpx-sec-h h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.01em;color:var(--n);text-transform:none;background:none;border:0;padding:0}
+#generalPrint .rpx-metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+#generalPrint .rpx-metrics>div{padding:12px 13px;border-radius:14px;background:#f2f6fc;border:1px solid var(--line);min-width:0}
+#generalPrint .rpx-metrics small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--mut);margin-bottom:5px}
+#generalPrint .rpx-metrics b{font-size:16px;font-weight:800;color:var(--n);white-space:nowrap}
+#generalPrint .rpx .tablewrap{overflow:visible;border:1px solid var(--line);border-radius:14px;background:#fff}
+#generalPrint .rpx table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:11px;background:#fff}
+#generalPrint .rpx th{position:static;background:#0f2a55!important;color:#fff!important;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:9px 8px;border:0;white-space:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#generalPrint .rpx th:first-child{border-top-left-radius:13px}#generalPrint .rpx th:last-child{border-top-right-radius:13px}
+#generalPrint .rpx td{padding:7px 8px;border:0;border-bottom:1px solid #edf1f8;vertical-align:middle;color:var(--ink);word-break:break-word;background:transparent}
+#generalPrint .rpx tbody tr:nth-child(even) td{background:#f6f9fd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#generalPrint .rpx tbody tr:last-child td{border-bottom:0}
+#generalPrint .rpx td.money,#generalPrint .rpx th:last-child.money{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+#generalPrint .rpx-plate{display:inline-block;padding:2px 7px;border-radius:7px;background:#e8f0fe;color:#1e3a8a;font-weight:800;font-size:10px;letter-spacing:.05em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#generalPrint .rpx .empty,#generalPrint .rpx-empty{padding:22px;text-align:center;color:var(--mut);font-size:12px;border:1px dashed #cdd8ea;border-radius:14px;background:#f8fafd}
+#generalPrint .rpx-empty.big{margin-top:16px;padding:40px;font-size:14px}
+#generalPrint .rpx-pair{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
+#generalPrint .rpx-pair .rpx-sec{margin-top:14px}
+#generalPrint .rpx-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#generalPrint .rpx-op{padding:13px 14px;border-radius:14px;background:#f2f6fc;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+#generalPrint .rpx-op small{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
+#generalPrint .rpx-op b{font-size:18px;font-weight:800;color:var(--n);white-space:nowrap}
+#generalPrint .rpx-op span{font-size:10.5px;color:var(--mut);line-height:1.35}
+#generalPrint .rpx-op-hi{grid-column:1/-1;background:linear-gradient(135deg,#0f2a55,#1e4aa8);border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#generalPrint .rpx-op-hi small,#generalPrint .rpx-op-hi span{color:#c4d6f7}#generalPrint .rpx-op-hi b{color:#fff;font-size:24px}
+#generalPrint .rpx-op-hi .mr-chapa-quantity{color:#fff;font-weight:700;font-size:12px}
+#generalPrint .rpx-foot{display:flex;justify-content:space-between;gap:12px;margin:16px 4px 0;padding-top:10px;border-top:2px solid #0f2a55;font-size:10.5px;color:var(--mut)}
+/* filtros */
+.rpx-presets{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.rpx-pre{border:1px solid #cfdaee;background:#fff;color:#1f3a63;border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .18s}
+.rpx-pre:hover{transform:translateY(-1px);border-color:#2f6fe4;color:#2f6fe4}
+.rpx-pre.on{background:linear-gradient(135deg,#0f2a55,#2f6fe4);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(47,111,228,.7)}
+.rpx-controls .report-notice{margin-top:10px}
+.rpx-how{margin-top:10px}.rpx-how summary{cursor:pointer;font-weight:700;color:#2f6fe4;font-size:13px;padding:4px 0}
+.rpx-sw{display:flex!important;align-items:center;gap:12px;cursor:pointer}
+.rpx-sw input{position:absolute;opacity:0;width:0;height:0}
+.rpx-sw i{flex:0 0 42px;height:24px;border-radius:99px;background:#cbd5e5;position:relative;transition:background .2s}
+.rpx-sw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.rpx-sw input:checked+i{background:linear-gradient(135deg,#2f6fe4,#1e40af)}.rpx-sw input:checked+i::after{transform:translateX(18px)}
+.rpx-sw em{font-style:normal;color:#64748b}
+@media screen{#generalPrint .rpx{animation:rpxIn .5s ease both}@keyframes rpxIn{from{opacity:0;transform:translateY(10px)}}}
+@media screen and (max-width:1100px){#generalPrint .rpx-kpis{grid-template-columns:1fr 1fr}#generalPrint .rpx-grid2,#generalPrint .rpx-pair,#generalPrint .rpx-rank{grid-template-columns:1fr}#generalPrint .rpx-metrics{grid-template-columns:1fr 1fr 1fr}#generalPrint .rpx .tablewrap{overflow-x:auto}#generalPrint .rpx table{min-width:900px!important}}
+@media screen and (max-width:640px){#generalPrint .rpx-cover{padding:20px}#generalPrint .rpx-cover-l{flex-direction:column;align-items:flex-start}#generalPrint .rpx-cover h1{font-size:22px}#generalPrint .rpx-kpis{grid-template-columns:1fr}#generalPrint .rpx-metrics{grid-template-columns:1fr 1fr}}
+/* ===== PDF ===== */
+@media print{
+#fpnToast,#fpNotif,#fpUpdateBanner,#fpSideTip,#fpSideToggle{display:none!important}
+#generalPrint .rpx-keep{break-inside:avoid;page-break-inside:avoid}
+@page frotapro-gerencial{size:A4 landscape;margin:8mm 9mm 10mm}
+@page rpxpage{size:A4 landscape;margin:8mm 9mm 10mm}
+body:has(#generalPrint .rpx){page:rpxpage!important}
+#generalPrint .rpx{font-size:9px}
+#generalPrint .rpx-cover{border-radius:14px;padding:16px 22px;box-shadow:none}
+#generalPrint .rpx-cover h1{font-size:21px;margin:3px 0 9px}
+#generalPrint .rpx-logo{flex-basis:56px;width:56px;height:36px;padding:7px}
+#generalPrint .rpx-chip{padding:6px 10px}#generalPrint .rpx-chip b{font-size:11px}#generalPrint .rpx-chip small{font-size:7.5px}
+#generalPrint .rpx-note{font-size:8.5px;margin:7px 2px 2px}
+#generalPrint .rpx-kpis{gap:8px;margin:8px 0;break-inside:avoid}
+#generalPrint .rpx-kpi{padding:10px 12px;border-radius:12px;box-shadow:none}#generalPrint .rpx-kpi b{font-size:17px}#generalPrint .rpx-kpi small{font-size:7.5px;padding-right:28px}#generalPrint .rpx-kpi>span{font-size:8px}
+#generalPrint .rpx-kic{width:24px;height:24px;right:10px;top:10px;border-radius:8px}#generalPrint .rpx-kic svg{width:13px;height:13px}
+#generalPrint .rpx-grid2{gap:8px;margin-bottom:8px;break-inside:avoid}
+#generalPrint .rpx-card,#generalPrint .rpx-sec{box-shadow:none;border-radius:12px;padding:11px 13px}
+#generalPrint .rpx-card{break-inside:avoid}
+#generalPrint .rpx-ch h3{font-size:10.5px}#generalPrint .rpx-ch small{font-size:8px}
+#generalPrint .rpx-bars{max-height:150px}
+#generalPrint .rpx-donut{flex-basis:104px;width:104px;height:104px}#generalPrint .rpx-legend li{font-size:8.5px}#generalPrint .rpx-legend em{min-width:62px}
+#generalPrint .rpx-rank{gap:8px 20px}#generalPrint .rpx-rkt{font-size:9.5px}#generalPrint .rpx-rank small{font-size:8px}#generalPrint .rpx-rk{flex-basis:20px;height:20px;font-size:10px;border-radius:7px}
+#generalPrint .rpx-sec{margin-top:8px}
+#generalPrint .rpx-sec-h{break-after:avoid;margin-bottom:8px}#generalPrint .rpx-sec-h h2{font-size:10.5px}#generalPrint .rpx-num{height:20px;min-width:28px;font-size:9px}
+#generalPrint .rpx-metrics{gap:7px}#generalPrint .rpx-metrics>div{padding:8px 10px;border-radius:10px}#generalPrint .rpx-metrics small{font-size:7.5px}#generalPrint .rpx-metrics b{font-size:12.5px}
+#generalPrint .rpx table{font-size:8px}
+#generalPrint .rpx th{font-size:7px;padding:6px 5px}
+#generalPrint .rpx td{padding:4.5px 5px}
+#generalPrint .rpx thead{display:table-header-group}
+#generalPrint .rpx tr{break-inside:avoid;page-break-inside:avoid}
+#generalPrint .rpx-plate{font-size:7.5px;padding:1px 5px}
+#generalPrint .rpx-pair{gap:8px;break-inside:avoid}
+#generalPrint .rpx-op{padding:8px 10px;border-radius:10px}#generalPrint .rpx-op b{font-size:13px}#generalPrint .rpx-op small{font-size:7.5px}#generalPrint .rpx-op span{font-size:8px}#generalPrint .rpx-op-hi b{font-size:17px}
+#generalPrint .rpx-foot{font-size:8px;margin-top:10px}
+#generalPrint .rpx-cover,#generalPrint .rpx-kpi,#generalPrint .rpx-rk,#generalPrint .rpx-num,#generalPrint .rpx-track i,#generalPrint .rpx-bars,#generalPrint .rpx-donut{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ===== reforço de especificidade contra camadas antigas ===== */
+html body #generalPrint .rpx .tablewrap table{width:100%!important;min-width:0!important;table-layout:fixed!important;font-size:10.5px!important;border-collapse:separate!important;border-spacing:0!important}
+html body #generalPrint .rpx .tablewrap table thead th{position:static!important;background:#0f2a55!important;color:#fff!important;font-size:9px!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;padding:9px 7px!important;white-space:normal!important;border:0!important;box-shadow:none!important;line-height:1.2!important}
+html body #generalPrint .rpx .tablewrap table tbody td{padding:7px 7px!important;white-space:normal!important;font-size:10.5px!important;line-height:1.25!important;overflow-wrap:anywhere;color:#17243a!important;border-bottom:1px solid #edf1f8!important}
+html body #generalPrint .rpx .tablewrap table tbody tr:nth-child(even) td{background:#f4f8fd!important}
+html body #generalPrint .rpx .tablewrap table tbody tr:nth-child(odd) td{background:#fff!important}
+html body #generalPrint .rpx .tablewrap table td.money{text-align:right!important;white-space:nowrap!important;font-weight:700!important}
+html body #generalPrint .rpx .tablewrap table th:last-child{text-align:right!important}
+html body #generalPrint .rpx .tablewrap table td.rpx-pos{color:#0f8a68!important}html body #generalPrint .rpx .tablewrap table td.rpx-neg{color:#d13438!important}
+html body #generalPrint .rpx .mr-category-summary .tablewrap table th:nth-child(n+2){text-align:right!important}
+html body #generalPrint .rpx .mr-category-summary .tablewrap table td:nth-child(n+2){text-align:right!important}
+@media print{
+html body #generalPrint .rpx .tablewrap table{font-size:7.6px!important}
+html body #generalPrint .rpx .tablewrap table thead th{font-size:6.6px!important;padding:5px 4px!important}
+html body #generalPrint .rpx .tablewrap table tbody td{font-size:7.6px!important;padding:3.6px 4px!important}
+html body #generalPrint .rpx .tablewrap table thead{display:table-header-group!important}
+}
+
+/* ===== painel de filtros ===== */
+.rpx-controls{padding:22px 24px!important}
+.rpx-fh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.rpx-fh h3{margin:2px 0 0!important}
+.rpx-found{padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#0f2a55,#2f6fe4);color:#dbe8ff;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(47,111,228,.8)}
+.rpx-found b{color:#fff;font-weight:800;font-size:14px}
+.rpx-fgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.rpx-fbox{padding:16px 18px;border-radius:16px;background:#fff;border:1px solid #dfe7f3;box-shadow:0 8px 20px -16px rgba(12,35,66,.4);min-width:0}
+.rpx-fl{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#2f4a73;margin-bottom:12px}
+.rpx-i{width:16px;height:16px;fill:none;stroke:#2f6fe4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.rpx-presets{margin:0 0 14px!important}
+.rpx-dates{display:flex;align-items:flex-end;gap:12px}
+.rpx-df{flex:1;display:flex;flex-direction:column;gap:5px}
+.rpx-df small{font-size:10px;font-weight:800;letter-spacing:.12em;color:#64748b}
+.rpx-df input{width:100%;height:46px;border-radius:13px;border:1px solid #cfdaee;background:#f6f9fd;padding:0 14px;font:inherit;font-weight:700;color:#0c2342}
+.rpx-df input:focus{outline:0;border-color:#2f6fe4;box-shadow:0 0 0 4px rgba(47,111,228,.15);background:#fff}
+.rpx-arrow{padding-bottom:13px;color:#2f6fe4;font-weight:800;font-size:18px}
+.rpx-search{position:relative;margin-bottom:12px}
+.rpx-search .rpx-i{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px}
+.rpx-search input{width:100%;height:46px;border-radius:13px;border:1px solid #cfdaee;background:#f6f9fd;padding:0 14px 0 42px;font:inherit;font-weight:600;color:#0c2342}
+.rpx-search input:focus{outline:0;border-color:#2f6fe4;box-shadow:0 0 0 4px rgba(47,111,228,.15);background:#fff}
+.rpx-plates{display:flex;flex-wrap:wrap;gap:7px;max-height:132px;overflow:auto;padding:2px}
+.rpx-pl{border:1px solid #cfdaee;background:#fff;color:#1f3a63;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:all .16s}
+.rpx-pl:hover{border-color:#2f6fe4;color:#2f6fe4;transform:translateY(-1px)}
+.rpx-pl.on{background:linear-gradient(135deg,#0f2a55,#2f6fe4);color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px rgba(47,111,228,.7)}
+.rpx-pl[hidden]{display:none}
+.rpx-nomatch{margin-top:8px;font-size:12px;color:#64748b}
+.rpx-controls .report-expense-option{margin-top:16px}
+@media (max-width:1000px){.rpx-fgrid{grid-template-columns:1fr}}
+
+/* ===== capa com rede de pontos ===== */
+#generalPrint .rpx-cover{padding:34px 38px;background:radial-gradient(70% 140% at 88% 10%,rgba(47,111,228,.55) 0%,rgba(47,111,228,0) 60%),radial-gradient(60% 120% at 0% 100%,rgba(61,70,200,.45) 0%,rgba(61,70,200,0) 60%),linear-gradient(135deg,#071a35,#0d2a52)}
+#generalPrint .rpx-cover::after{display:none}
+#generalPrint .rpx-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#generalPrint .rpx-cover-l{position:relative;z-index:1}
+#generalPrint .rpx-cover h1{font-size:32px}
+/* ===== tabelas alinhadas, sem espremer ===== */
+html body #generalPrint .rpx .tablewrap{overflow-x:auto!important}
+html body #generalPrint .rpx .tablewrap table{table-layout:auto!important;width:100%!important;min-width:max-content!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-num,html body #generalPrint .rpx .tablewrap table td.rpx-c-num{text-align:right!important;white-space:nowrap!important;font-variant-numeric:tabular-nums;padding-left:14px!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-date,html body #generalPrint .rpx .tablewrap table td.rpx-c-date,html body #generalPrint .rpx .tablewrap table th.rpx-c-plate,html body #generalPrint .rpx .tablewrap table td.rpx-c-plate{text-align:left!important;white-space:nowrap!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-txt,html body #generalPrint .rpx .tablewrap table td.rpx-c-txt{text-align:left!important;white-space:normal!important;min-width:90px}
+html body #generalPrint .rpx .tablewrap table td.rpx-c-num{font-weight:700}
+html body #generalPrint .rpx .tablewrap table th{white-space:nowrap!important}
+html body #generalPrint .rpx .tablewrap table th:last-child:not(.rpx-c-num){text-align:left!important}
+html body #generalPrint .rpx .mr-category-summary .tablewrap table{min-width:0!important}
+@media print{
+html body #generalPrint .rpx .tablewrap{overflow:visible!important}
+html body #generalPrint .rpx .tablewrap table{min-width:0!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-num,html body #generalPrint .rpx .tablewrap table td.rpx-c-num{padding-left:8px!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-txt,html body #generalPrint .rpx .tablewrap table td.rpx-c-txt{min-width:0}
+#generalPrint .rpx-cover{padding:20px 26px}#generalPrint .rpx-cover h1{font-size:23px}
+}
+
+html body #generalPrint .rpx .tablewrap table{min-width:0!important}
+html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{padding-left:9px!important;padding-right:9px!important}
+html body #generalPrint .rpx .tablewrap table tbody td,html body #generalPrint .rpx .tablewrap table thead th{font-size:10px!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-txt,html body #generalPrint .rpx .tablewrap table td.rpx-c-txt{min-width:0}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-num,html body #generalPrint .rpx .tablewrap table td.rpx-c-num{padding-left:9px!important}
+#generalPrint .rpx-net{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 0%,#000 55%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 0%,#000 55%)}
+@media print{html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{padding-left:5px!important;padding-right:5px!important}
+html body #generalPrint .rpx .tablewrap table tbody td{font-size:7.4px!important}html body #generalPrint .rpx .tablewrap table thead th{font-size:6.4px!important}}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-txt,html body #generalPrint .rpx .tablewrap table td.rpx-c-txt{white-space:nowrap!important}
+html body #generalPrint .rpx .tablewrap table thead th{white-space:normal!important;line-height:1.2!important;vertical-align:middle}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-txt,html body #generalPrint .rpx .tablewrap table th.rpx-c-date,html body #generalPrint .rpx .tablewrap table th.rpx-c-plate{white-space:nowrap!important}
+html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{padding-left:7px!important;padding-right:7px!important}
+@media print{html body #generalPrint .rpx .tablewrap table td.rpx-c-txt{white-space:normal!important}}
+#generalPrint .rpx-arr{color:#7a8da8;font-weight:600;font-size:.9em}
+html body #generalPrint .rpx .tablewrap table tbody td,html body #generalPrint .rpx .tablewrap table thead th{font-size:9.8px!important}
+html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{padding-left:6px!important;padding-right:6px!important}
+@media print{html body #generalPrint .rpx .tablewrap table tbody td{font-size:7.4px!important}html body #generalPrint .rpx .tablewrap table thead th{font-size:6.4px!important}html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{padding-left:4px!important;padding-right:4px!important}}
+html body #generalPrint .rpx .tablewrap table thead th,html body #generalPrint .rpx .tablewrap table thead th.rpx-c-txt,html body #generalPrint .rpx .tablewrap table thead th.rpx-c-date,html body #generalPrint .rpx .tablewrap table thead th.rpx-c-plate{white-space:normal!important}
+html body #generalPrint .rpx .tablewrap table tbody td:first-child{white-space:normal!important;max-width:110px;word-break:normal!important;overflow-wrap:normal!important}
+html body #generalPrint .rpx .tablewrap table td.rpx-c-txt{overflow-wrap:normal!important;word-break:normal!important}
+html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{min-width:0!important;width:auto!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-num,html body #generalPrint .rpx .tablewrap table th.rpx-c-date,html body #generalPrint .rpx .tablewrap table th.rpx-c-plate{width:1%!important}
+html body #generalPrint .rpx .tablewrap table th.rpx-c-num,html body #generalPrint .rpx .tablewrap table thead th.rpx-c-num{white-space:normal!important}
+html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .tablewrap table td{border-left:0!important;border-right:0!important}
+/* ===== busca de placas · placas Mercosul ===== */
+.rpx-search{display:flex;align-items:center;margin-bottom:14px}
+.rpx-search input{height:52px;border-radius:16px;padding:0 120px 0 46px;font-size:14px;background:linear-gradient(180deg,#f8fbff,#eef4fc);border:1.5px solid #cfdcf0;transition:all .2s}
+.rpx-search input::placeholder{color:#8a9bb5;font-weight:600}
+.rpx-search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 10px inherit;padding:4px 8px;border-radius:7px;background:#e3ecf9;color:#4a628a;border:1px solid #cbd9ef;letter-spacing:.06em;pointer-events:none}
+.rpx-clear{position:absolute;right:62px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:#dbe6f6;color:#355;font-size:17px;line-height:1;cursor:pointer;display:none}
+.rpx-search input:not(:placeholder-shown)~.rpx-clear{display:block}
+.rpx-plates{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px!important;max-height:270px!important;padding:6px 4px 8px!important}
+.rpx-pl{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 9px!important;border-radius:14px!important;border:1.5px solid #dbe5f4!important;background:#fff!important;box-shadow:0 6px 14px -12px rgba(12,35,66,.5);transition:transform .18s,box-shadow .18s,border-color .18s!important}
+.rpx-pl:hover{transform:translateY(-3px)!important;border-color:#2f6fe4!important;box-shadow:0 14px 22px -14px rgba(47,111,228,.65)}
+.rpx-pl.on{background:linear-gradient(180deg,#eef4ff,#e0ebff)!important;border-color:#2f6fe4!important;box-shadow:0 0 0 3px rgba(47,111,228,.22),0 16px 26px -14px rgba(47,111,228,.75)!important;color:inherit!important}
+.rpx-pl.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#2f6fe4,#1e40af);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 10px rgba(30,64,175,.5)}
+.rpx-mp{display:flex;flex-direction:column;width:100%;border-radius:7px;overflow:hidden;border:2px solid #1c2b45;background:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+.rpx-mp i{display:block;font-style:normal;font-size:6.5px;line-height:1;font-weight:800;letter-spacing:.3em;text-align:center;color:#fff;background:linear-gradient(90deg,#1d4ed8,#2f6fe4);padding:3px 0 2.5px}
+.rpx-mp b{display:block;text-align:center;font:800 17px/1.15 "SF Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.07em;color:#101c30;padding:4px 0 5px}
+.rpx-pc{font-style:normal;font-size:10.5px;font-weight:700;color:#5b7094}
+.rpx-pl.on .rpx-pc{color:#1d4ed8}
+.rpx-pl.rpx-zero{opacity:.5}.rpx-pl.rpx-zero:hover{opacity:1}
+.rpx-pl-all{grid-column:1/-1;flex-direction:row!important;justify-content:flex-start;gap:14px!important;padding:12px 16px!important;background:linear-gradient(135deg,#0f2a55,#1e4aa8)!important;border-color:transparent!important;color:#fff}
+.rpx-pl-all.on{background:linear-gradient(135deg,#1d4ed8,#3b82f6)!important}
+.rpx-allic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.rpx-allic .rpx-i{stroke:#fff;width:22px;height:22px}
+.rpx-allt{display:flex;flex-direction:column;align-items:flex-start;gap:1px}.rpx-allt b{font-size:14px;font-weight:800;color:#fff}.rpx-pl-all .rpx-pc{color:#bcd3ff!important}
+.rpx-pl-all::after{right:12px!important;top:50%!important;transform:translateY(-50%);border:2px solid #fff}
+/* ===== KPIs com vida ===== */
+#generalPrint .rpx-kpi{padding:20px 20px 18px;border:1px solid color-mix(in srgb,var(--c) 22%,#e1e8f3);background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--c) 14%,#fff) 0%,#fff 62%);box-shadow:0 16px 30px -20px color-mix(in srgb,var(--c) 70%,#0c2342),0 2px 0 rgba(255,255,255,.8) inset;transition:transform .2s,box-shadow .2s}
+#generalPrint .rpx-kpi:hover{transform:translateY(-3px)}
+#generalPrint .rpx-kpi::before{width:100%;height:4px;bottom:auto;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,#fff))}
+#generalPrint .rpx-kic{right:-8px;top:auto;bottom:-14px;width:96px;height:96px;border-radius:0;background:none}
+#generalPrint .rpx-kic svg{width:96px;height:96px;stroke-width:1.4;opacity:.14}
+#generalPrint .rpx-kpi small{padding-right:0;color:color-mix(in srgb,var(--c) 70%,#334155);font-size:10.5px}
+#generalPrint .rpx-kpi b{font-size:29px;letter-spacing:-.03em;position:relative;z-index:1}
+#generalPrint .rpx-kpi>span{position:relative;z-index:1;font-weight:600}
+/* ===== indicadores ===== */
+#generalPrint .rpx-metrics{gap:12px}
+#generalPrint .rpx-tile{--c:#2f6fe4;display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 11%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--c) 20%,#e1e8f3);transition:transform .2s,box-shadow .2s;min-width:0}
+#generalPrint .rpx-tile:hover{transform:translateY(-3px);box-shadow:0 14px 24px -16px var(--c)}
+#generalPrint .rpx-tile.t-cyan{--c:#0ea5c6}#generalPrint .rpx-tile.t-green{--c:#16a37f}#generalPrint .rpx-tile.t-amber{--c:#f59e0b}#generalPrint .rpx-tile.t-violet{--c:#8b5cf6}#generalPrint .rpx-tile.t-navy{--c:#0f2a55}
+#generalPrint .rpx-mic{flex:0 0 42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));box-shadow:0 8px 16px -8px var(--c)}
+#generalPrint .rpx-mi{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#generalPrint .rpx-tile small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#64748b;margin-bottom:3px;white-space:normal;line-height:1.2}
+#generalPrint .rpx-tile b{font-size:18px;font-weight:800;color:var(--n);white-space:nowrap;letter-spacing:-.02em}
+#generalPrint .rpx-metrics>div:not(.rpx-tile){display:none}
+@media print{
+ #generalPrint .rpx-kpi{box-shadow:none;padding:10px 12px}#generalPrint .rpx-kpi b{font-size:17px}#generalPrint .rpx-kic{width:60px;height:60px;right:-6px;bottom:-10px}#generalPrint .rpx-kic svg{width:60px;height:60px}
+ #generalPrint .rpx-tile{padding:7px 9px;gap:8px;border-radius:10px}#generalPrint .rpx-mic{flex-basis:26px;height:26px;border-radius:8px;box-shadow:none}#generalPrint .rpx-mi{width:14px;height:14px}#generalPrint .rpx-tile b{font-size:12px}#generalPrint .rpx-tile small{font-size:6.8px}
+ #generalPrint .rpx-kpi,#generalPrint .rpx-tile,#generalPrint .rpx-mic{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.rpx-fgrid{align-items:start}
+#generalPrint .rpx-tile b{font-size:16.5px}
+#generalPrint .rpx-tile{gap:10px;padding:13px 12px}
+@media print{#generalPrint .rpx-tile b{font-size:12px}}
+
+</style>
+
 <script id="fp-v4158-rh-js">
 /* Controle RH: extras visuais (só apresentação; as contas continuam em rhUpdateTotals/rhSave) */
 (function(){

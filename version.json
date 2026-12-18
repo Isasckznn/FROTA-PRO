@@ -1,7 +1,13 @@
 {
-  "version": "4.1.63",
+  "version": "4.1.69",
   "releaseDate": "2026-12-17",
   "notes": [
+    "Busca de placas com placas Mercosul e contagem de viagens por placa; cards de resumo e indicadores com mais vida",
+    "Capa dos Relatórios com rede de pontos (sem caminhão) e colunas das tabelas alinhadas, sem quebrar linha",
+    "Filtros dos Relatórios: pesquisa por placa, datas De/Até sempre visíveis e contador de viagens",
+    "Relatórios PDF com visual novo: capa, resumo, tabelas e resumo operacional redesenhados, com os mesmos dados de antes",
+    "PDF em A4 paisagem, mais legível, com cabeçalho repetido nas tabelas",
+    "Atalhos de período (mês atual, anterior, 7/30/90 dias, ano)",
     "Tela de Backup com visual novo, arrastar e soltar arquivos e aviso do último backup"
   ]
 }
