@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.71</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.72</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6545,7 +6545,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.71 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.72 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6575,7 +6575,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.71';
+  const APP_VERSION = '4.1.72';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11623,7 +11623,34 @@ html body #generalPrint .rpx .tablewrap table th,html body #generalPrint .rpx .t
  html body #generalPrint .rpx .tablewrap table td.rpx-c-txt:not(.rpx-c-name){min-width:70px}
 }
 
+</style><style id="fp-kpi-v2">
+@keyframes kpiIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kpiGlow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes kpiShine{0%,70%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes kpiFloat{50%{transform:translateY(-4px) rotate(3deg)}}
+html body #view .fp-kpi-grid .fp-kpi{--k1:#1e3a8a;--k2:#4f46e5;--kg:99,102,241;min-height:150px;padding:18px 20px 16px;border-radius:22px!important;color:#fff!important;border:1px solid rgba(255,255,255,.22);isolation:isolate;
+ background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.24),transparent 55%),radial-gradient(90% 80% at 0% 110%,rgba(0,0,0,.28),transparent 60%),linear-gradient(135deg,var(--k1),var(--k2))!important;
+ box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 18px 34px -16px rgba(var(--kg),.85),0 4px 10px -4px rgba(10,20,50,.35)!important;animation:kpiIn .6s cubic-bezier(.2,.8,.2,1) both!important}
+html body #view .fp-kpi-grid .fp-kpi:nth-child(2){animation-delay:.08s!important}html body #view .fp-kpi-grid .fp-kpi:nth-child(3){animation-delay:.16s!important}html body #view .fp-kpi-grid .fp-kpi:nth-child(4){animation-delay:.24s!important}
+html body #view .fp-kpi-grid .kpi-trips{--k1:#172554;--k2:#4338ca;--kg:67,56,202}
+html body #view .fp-kpi-grid .kpi-revenue{--k1:#0369a1;--k2:#0ea5e9;--kg:14,165,233}
+html body #view .fp-kpi-grid .kpi-expenses{--k1:#c2410c;--k2:#fb923c;--kg:249,115,22}
+html body #view .fp-kpi-grid .kpi-result{--k1:#047857;--k2:#2dd4bf;--kg:16,185,129}
+html body #view .fp-kpi-grid .fp-kpi::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.4px);background-size:14px 14px;-webkit-mask-image:linear-gradient(120deg,transparent 35%,#000);mask-image:linear-gradient(120deg,transparent 35%,#000)}
+html body #view .fp-kpi-grid .fp-kpi::after{width:170px;height:170px;right:-40px;bottom:-90px;border:0;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%);box-shadow:none;animation:kpiGlow 3.4s ease-in-out infinite;z-index:-1}
+html body #view .fp-kpi-grid .fp-kpi:hover{transform:translateY(-5px) scale(1.012)!important}
+html body #view .fp-kpi-grid .fp-kpi:hover .fp-kpi-top svg{animation:kpiFloat 1.4s ease-in-out infinite}
+html body #view .fp-kpi-grid .fp-kpi-top{font-size:13px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:rgba(255,255,255,.92)}
+html body #view .fp-kpi-grid .fp-kpi-top svg{box-sizing:content-box;width:22px;height:22px;padding:9px;border-radius:14px;opacity:1;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 14px -8px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+html body #view .fp-kpi-grid .fp-kpi>strong{font-size:clamp(19px,1.85vw,28px);font-weight:900;letter-spacing:-.8px;margin:14px 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.28)}
+html body #view .fp-kpi-grid .fp-kpi>small{font-size:11.5px;color:rgba(255,255,255,.88)}
+html body #view .fp-kpi-grid .fp-var{box-shadow:0 4px 10px -4px rgba(0,0,0,.35);font-weight:800}
+html body #view .fp-kpi-grid .fp-kpi-line{height:4px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);background-size:60% 100%;background-repeat:no-repeat;animation:kpiSweep 3.2s ease-in-out infinite;opacity:.85}
+@keyframes kpiSweep{0%{background-position:-60% 0}100%{background-position:160% 0}}
+html body #view .fp-kpi-grid .fp-kpi-top::after{content:"";position:absolute;top:0;left:0;width:34%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:kpiShine 5.5s ease-in-out infinite;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html body #view .fp-kpi-grid .fp-kpi,html body #view .fp-kpi-grid .fp-kpi::after,html body #view .fp-kpi-grid .fp-kpi-line,html body #view .fp-kpi-grid .fp-kpi-top::after{animation:none!important}}
 </style>
+
 
 <script id="fp-v4158-rh-js">
 /* Controle RH: extras visuais (só apresentação; as contas continuam em rhUpdateTotals/rhSave) */
