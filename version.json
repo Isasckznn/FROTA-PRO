@@ -3,7 +3,7 @@
   "releaseDate": "2026-12-19",
   "notes": [
     "Barra lateral com caminhão real: de lado (rodas girando e fumaça) com a barra aberta e de frente (logo FIBRASOL na placa) quando recolhida",
-    "Farol do caminhão pisca como luz alta de 2 em 2 minutos com a barra recolhida",
+    "Farol do caminhão pisca como luz alta ao recolher a barra e depois de 10 em 10 segundos",
     "Relatórios: placa selecionada com cor destacada e pulsação leve",
     "Impressão dos Relatórios em A4 retrato, limpa e sem espremer os dados",
     "Busca de placas com placas Mercosul e contagem de viagens por placa; cards de resumo e indicadores com mais vida",

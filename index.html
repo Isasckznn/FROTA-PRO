@@ -11710,7 +11710,7 @@ body aside.side.side .brand .brandicon:hover .fx2-tfront{transform:scale(1.28);t
 <script id="fp-v4173-caminhao-js">
 (function(){
   'use strict';
-  /* FrotaPro 4.1.73 · farol do caminhão (barra recolhida) pisca como luz alta de 2 em 2 minutos */
+  /* FrotaPro 4.1.73 · farol do caminhão (barra recolhida) pisca como luz alta de 10 em 10 segundos e ao recolher a barra */
   var root=document.documentElement, iv=null;
   function truck(){ return document.querySelector('aside.side .brandicon .fx-truck.fx2'); }
   window.fpTruckFlash=function(){
@@ -11723,13 +11723,13 @@ body aside.side.side .brand .brandicon:hover .fx2-tfront{transform:scale(1.28);t
     if(root.classList.contains('fp-side-collapsed')){
       iv=setInterval(function(){
         if(!document.hidden && root.classList.contains('fp-side-collapsed')) window.fpTruckFlash();
-      },120000);
+      },10000);
     }
   }
   var last=root.classList.contains('fp-side-collapsed');
   new MutationObserver(function(){
     var c=root.classList.contains('fp-side-collapsed');
-    if(c!==last){ last=c; arm(); }
+    if(c!==last){ last=c; arm(); if(c) setTimeout(function(){ if(root.classList.contains('fp-side-collapsed')) window.fpTruckFlash(); },450); }
   }).observe(root,{attributes:true,attributeFilter:['class']});
   arm();
 })();
