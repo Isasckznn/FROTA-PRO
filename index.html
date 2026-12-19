@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.74</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.75</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6545,7 +6545,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.74 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.75 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6575,7 +6575,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.74';
+  const APP_VERSION = '4.1.75';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11675,8 +11675,8 @@ html.fp-side-collapsed .fx2 .fx2-s-side{opacity:0;transform:scale(.7) translateX
 .fx2 .fx2-hl.a{left:13.6%;top:56.4%}.fx2 .fx2-hl.b{left:88.3%;top:56%}
 .fx2 .fx2-hl.c{left:20.8%;top:57.7%;width:9%}.fx2 .fx2-hl.d{left:81.2%;top:57.7%;width:9%}
 .fx2 .fx2-glow{position:absolute;left:-30%;right:-30%;bottom:-30%;height:75%;border-radius:50%;opacity:0;background:radial-gradient(ellipse at 50% 25%,rgba(255,244,190,.55),rgba(255,244,190,0) 68%)}
-.fx2.fx2-flash .fx2-hl{animation:fx2Hl 1.7s ease-in-out 1 both}
-.fx2.fx2-flash .fx2-glow{animation:fx2Hl 1.7s ease-in-out 1 both}
+.fx2.fx2-flash .fx2-hl{animation:fx2Hl .85s linear 1 both}
+.fx2.fx2-flash .fx2-glow{animation:fx2Hl .85s linear 1 both}
 /* --- ao abrir/fechar a barra: mais rápido --- */
 html.fp-side-closing .fx2 .fx2-hub,html.fp-side-opening .fx2 .fx2-hub{animation-duration:.16s}
 html.fp-side-closing .fx2 .fx2-road,html.fp-side-opening .fx2 .fx2-road{animation-duration:.18s}
@@ -11690,7 +11690,7 @@ body aside.side.side .brand .brandicon:hover .fx2-tfront{transform:scale(1.28);t
 @keyframes fx2BobF{from{transform:translateY(0) scale(1)}to{transform:translateY(-.7px) scale(1.012)}}
 @keyframes fx2Puff{0%{opacity:.6;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(15px,-12px) scale(2.2)}}
 @keyframes fx2Lane{0%{opacity:0;transform:translateY(0) scaleY(.4)}15%{opacity:.8}100%{opacity:0;transform:translateY(8px) scaleY(1.6)}}
-@keyframes fx2Hl{0%{opacity:0}10%{opacity:1}26%{opacity:.08}42%{opacity:1}58%{opacity:.08}74%,80%{opacity:.85}100%{opacity:0}}
+@keyframes fx2Hl{0%{opacity:0}6%{opacity:1}30%{opacity:1}36%{opacity:0}50%{opacity:0}56%{opacity:1}82%{opacity:1}90%,100%{opacity:0}}
 }
 @media screen and (max-width:760px){html body aside.side.side .brand .brandicon{width:58px!important;flex-basis:58px!important}}
 @media (prefers-reduced-motion:reduce){.fx2 *{animation:none!important}}
@@ -11711,12 +11711,12 @@ body aside.side.side .brand .brandicon:hover .fx2-tfront{transform:scale(1.28);t
 (function(){
   'use strict';
   /* FrotaPro 4.1.73 · farol do caminhão (barra recolhida) pisca como luz alta de 10 em 10 segundos e ao recolher a barra */
-  var root=document.documentElement, iv=null;
+  var root=document.documentElement, iv=null, rm=null;
   function truck(){ return document.querySelector('aside.side .brandicon .fx-truck.fx2'); }
   window.fpTruckFlash=function(){
     var t=truck(); if(!t) return;
     t.classList.remove('fx2-flash'); void t.offsetWidth; t.classList.add('fx2-flash');
-    setTimeout(function(){ t.classList.remove('fx2-flash'); },1900);
+    clearTimeout(rm); rm=setTimeout(function(){ t.classList.remove('fx2-flash'); },1100);
   };
   function arm(){
     if(iv){ clearInterval(iv); iv=null; }
