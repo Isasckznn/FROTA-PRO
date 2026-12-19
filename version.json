@@ -1,14 +1,14 @@
 {
-  "version": "4.1.72",
-  "releaseDate": "2026-12-17",
+  "version": "4.1.73",
+  "releaseDate": "2026-12-19",
   "notes": [
+    "Barra lateral com caminhão real: de lado (rodas girando e fumaça) com a barra aberta e de frente (logo FIBRASOL na placa) quando recolhida",
+    "Farol do caminhão pisca como luz alta de 2 em 2 minutos com a barra recolhida",
+    "Relatórios: placa selecionada com cor destacada e pulsação leve",
     "Impressão dos Relatórios em A4 retrato, limpa e sem espremer os dados",
     "Busca de placas com placas Mercosul e contagem de viagens por placa; cards de resumo e indicadores com mais vida",
     "Capa dos Relatórios com rede de pontos (sem caminhão) e colunas das tabelas alinhadas, sem quebrar linha",
     "Filtros dos Relatórios: pesquisa por placa, datas De/Até sempre visíveis e contador de viagens",
-    "Relatórios PDF com visual novo: capa, resumo, tabelas e resumo operacional redesenhados, com os mesmos dados de antes",
-    "PDF em A4 paisagem, mais legível, com cabeçalho repetido nas tabelas",
-    "Atalhos de período (mês atual, anterior, 7/30/90 dias, ano)",
-    "Tela de Backup com visual novo, arrastar e soltar arquivos e aviso do último backup"
+    "Relatórios PDF com visual novo: capa, resumo, tabelas e resumo operacional redesenhados, com os mesmos dados de antes"
   ]
 }
