@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.78</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.82</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5780,6 +5780,27 @@ function simpleRegister(title,fields,key,id=null){$('#modalSave').textContent=id
 function editRegister(key,id){let cfg={veiculos:['Editar veículo',[['Placa','placa','text',true],['Modelo / descrição','modelo'],['Tipo de veículo','tipo','select',true,['Passeio','Utilitário','Caminhão']],['Combustível','combustivel','select',true,['Gasolina','Flex','Etanol','Diesel']],['Ano','ano']]],motoristas:['Editar motorista',[['Nome','nome','text',true],['CPF','cpf'],['Telefone','telefone']]],fornecedores:['Editar fornecedor',[['Nome','nome','text',true],['CNPJ / CPF','cnpj'],['Telefone','telefone']]],clientes:['Editar cliente',[['Nome do cliente','nome','text',true]]],origens:['Editar origem',[['Nome da origem','nome','text',true]]],destinos:['Editar destino',[['Nome do destino','nome','text',true]]],combustiveis:['Editar combustível',[['Nome do combustível','nome','text',true]]]};if(cfg[key])simpleRegister(cfg[key][0],cfg[key][1],key,id)}
 function registerIcon(key){const paths={veiculos:'<path d="M3 13l2-5h14l2 5v6h-3v-2H6v2H3z"/><path d="M5 13h14M7 16h.01M17 16h.01M7 8l1-3h8l1 3"/>',motoristas:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0M18 5l2 2 3-3"/>',fornecedores:'<path d="M4 21V5l8-2 8 2v16M8 8h2m4 0h2M8 12h2m4 0h2M8 16h2m4 0h2M10 21v-3h4v3"/>',clientes:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 6"/>',origens:'<circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2"/><path d="M8 15l4 7 4-7"/>',destinos:'<path d="M4 5h12a4 4 0 0 1 0 8H8m0 0 4-4m-4 4 4 4M4 19h7"/>',categorias:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/>',add:'<path d="M12 5v14M5 12h14"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[key]||paths.categorias}</svg>`}function masterCard(title,rows,cols,key,addHTML=''){return `<section class="card master-card"><div class="master-head"><div class="master-title-wrap"><span class="master-symbol icon-${key}">${registerIcon(key)}</span><div><h3>${title}</h3><small>${rows.length?`${rows.length} cadastro(s) disponível(is)`:'Nenhum cadastro ainda'}</small></div></div><div class="master-head-actions">${addHTML}</div></div><button type="button" class="master-toggle-btn" aria-expanded="false" onclick="toggleMasterList(this)"><span>＋ Abrir lista completa</span><span class="master-toggle-count">${rows.length}</span></button><div class="master-list-panel" hidden>${generic(rows,cols,key)}</div></section>`}
 function registerPage(){return head('Cadastros','Os registros ficam guardados e aparecem nas sugestões automaticamente. Abra uma categoria somente quando precisar consultar a lista.')+`<div class="notice">Cada cadastro tem sua própria busca: digite placa, modelo, nome, documento ou qualquer informação disponível para localizar rapidamente o registro. Fornecedores reúne também os antigos cadastros de postos.</div><div class="grid two">${masterCard('Veículos',db.veiculos,[['placa','Placa'],['modelo','Modelo'],['tipo','Tipo'],['combustivel','Combustível'],['ano','Ano']],'veiculos',`<button class="soft small" onclick="simpleRegister('Novo veículo',[['Placa','placa','text',true],['Modelo / descrição','modelo'],['Tipo de veículo','tipo','select',true,['Passeio','Utilitário','Caminhão']],['Combustível','combustivel','select',true,['Gasolina','Flex','Etanol','Diesel']],['Ano','ano']],'veiculos')">＋ Adicionar</button>`)}${masterCard('Motoristas',db.motoristas,[['nome','Nome'],['cpf','CPF'],['telefone','Telefone']],'motoristas',`<button class="soft small" onclick="simpleRegister('Novo motorista',[['Nome','nome','text',true],['CPF','cpf'],['Telefone','telefone']],'motoristas')">＋ Adicionar</button>`)}${masterCard('Fornecedores',db.fornecedores,[['nome','Nome'],['cnpj','CNPJ'],['telefone','Telefone']],'fornecedores',`<button class="soft small" onclick="simpleRegister('Novo fornecedor',[['Nome','nome','text',true],['CNPJ / CPF','cnpj'],['Telefone','telefone']],'fornecedores')">＋ Adicionar</button>`)}${masterCard('Clientes',db.clientes,[['nome','Cliente']],'clientes',`<button class="soft small" onclick="simpleRegister('Novo cliente',[['Nome do cliente','nome','text',true]],'clientes')">＋ Adicionar</button>`)}${masterCard('Origens',db.origens,[['nome','Origem']],'origens',`<button class="soft small" onclick="simpleRegister('Nova origem',[['Nome da origem','nome','text',true]],'origens')">＋ Adicionar</button>`)}${masterCard('Destinos',db.destinos,[['nome','Destino']],'destinos',`<button class="soft small" onclick="simpleRegister('Novo destino',[['Nome do destino','nome','text',true]],'destinos')">＋ Adicionar</button>`)}<section class="card master-card"><div class="master-head"><div class="master-title-wrap"><span class="master-symbol icon-categorias">${registerIcon('categorias')}</span><div><h3>Categorias de despesas</h3><small>${db.categorias.length?`${db.categorias.length} cadastro(s) disponível(is)`:'Nenhum cadastro ainda'}</small></div></div><div class="master-head-actions"><button class="soft small" onclick="openNewCategory()">＋ Adicionar</button></div></div><button type="button" class="master-toggle-btn" aria-expanded="false" onclick="toggleMasterList(this)"><span>＋ Abrir lista completa</span><span class="master-toggle-count">${db.categorias.length}</span></button><div class="master-list-panel" hidden><div class="master-content"><div class="filter master-search"><input type="search" placeholder="Buscar nesta lista..." aria-label="Buscar categorias" oninput="filterCategories(this.value)"></div><div id="category-list">${categoryListHTML()}</div></div></div></section></div>`}
+const _fpRegisterPageOrig=registerPage;
+registerPage=function(){const h=_fpRegisterPageOrig();const it=[['Veículos',db.veiculos,'#7dd3fc'],['Motoristas',db.motoristas,'#6ee7b7'],['Fornecedores',db.fornecedores,'#fdba74'],['Clientes',db.clientes,'#c4b5fd'],['Origens',db.origens,'#5eead4'],['Destinos',db.destinos,'#fda4af'],['Categorias',db.categorias,'#cbd5e1']];
+const total=it.reduce((s,x)=>s+(x[1]||[]).length,0);
+const hero=`<section class="cd-hero"><div><span class="cd-tag"><i></i>Base de dados</span><h2>Central de cadastros</h2><p>${total.toLocaleString('pt-BR')} registros organizados em ${it.length} categorias, prontos para as sugestões automáticas.</p></div><div class="cd-stats">${it.map(([n,a,c])=>`<div class="cd-stat" style="--c:${c}"><b>${(a||[]).length.toLocaleString('pt-BR')}</b><span>${n}</span></div>`).join('')}</div></section>`;
+return h.replace('<div class="notice">',hero.replace('</section>','<img alt="" style="display:none" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="fpCdNet(this.parentNode)"></section>')+'<div class="notice">')};
+const _fpIc={veiculos:'<path d="M2 6.5h11V16H2z"/><path d="M13 9.5h4.2L21 13v3h-8z"/><circle cx="6.5" cy="17.5" r="2.1"/><circle cx="17" cy="17.5" r="2.1"/>',
+motoristas:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.3"/><path d="M12 9.7V3.2M10 13.2 4 16.6M14 13.2l6 3.4"/>',
+fornecedores:'<path d="M4 10v10h16V10"/><path d="M2.5 10 4.5 4h15l2 6z"/><path d="M10 20v-6h4v6"/>',
+clientes:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.8 0 4.5 2 4.5 5"/>',
+origens:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+destinos:'<path d="M5 21V3.5"/><path d="M5 4h13l-3 4.5 3 4.5H5"/>',
+categorias:'<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/>'};
+registerIcon=function(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${_fpIc[k]||_fpIc.categorias}</svg>`};
+function fpCdNet(hero){if(!hero||hero._net)return;hero._net=1;const cv=document.createElement('canvas');cv.className='cd-net';hero.prepend(cv);const x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W=0,H=0,P=[],E=[],pulse=[],t0=0;
+function setup(){const r=hero.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);const n=Math.max(22,Math.min(58,Math.round(W/26)));let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;P=Array.from({length:n},(_,i)=>({x:rnd()*W,y:rnd()*H,vx:(rnd()-.5)*.22,vy:(rnd()-.5)*.22,r:1.6+rnd()*2.6,c:i%7===0?'94,234,212':i%5===0?'165,180,252':'147,197,253'}))}
+function frame(t){if(!hero.isConnected)return;x.clearRect(0,0,W,H);const L=Math.min(240,W/3.3);E=[];for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){E.push([a,b]);x.strokeStyle=`rgba(147,180,255,${(1-d/L)*.6})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+if(!still){P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});if(t-t0>900&&E.length){t0=t;pulse.push({e:E[Math.floor(Math.random()*E.length)],k:0})}}
+pulse=pulse.filter(q=>q.k<1);pulse.forEach(q=>{q.k+=.012;const a=q.e[0],b=q.e[1],px=a.x+(b.x-a.x)*q.k,py=a.y+(b.y-a.y)*q.k,g=x.createRadialGradient(px,py,0,px,py,12);g.addColorStop(0,'rgba(94,234,212,.95)');g.addColorStop(1,'rgba(94,234,212,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,12,0,7);x.fill()});
+P.forEach(p=>{const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(${p.c},.9)`);g.addColorStop(.35,`rgba(${p.c},.35)`);g.addColorStop(1,`rgba(${p.c},0)`);x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,7);x.fill();x.fillStyle=`rgb(${p.c})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+if(!still)requestAnimationFrame(frame)}
+setup();new ResizeObserver(()=>{if(hero.isConnected){setup();if(still)frame(0)}}).observe(hero);requestAnimationFrame(frame)}
 function toggleMasterList(btn){const panel=btn.nextElementSibling;if(!panel)return;const card=btn.closest('.master-card');const opening=panel.hidden;if(opening){$$('#view .master-card.is-expanded').forEach(other=>{if(other===card)return;const otherPanel=other.querySelector('.master-list-panel');const otherBtn=other.querySelector('.master-toggle-btn');if(otherPanel)otherPanel.hidden=true;if(otherBtn){otherBtn.setAttribute('aria-expanded','false');const label=otherBtn.querySelector('span');if(label)label.textContent='＋ Abrir lista completa'}other.classList.remove('is-expanded')})}panel.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));const label=btn.querySelector('span');if(label)label.textContent=opening?'− Fechar lista':'＋ Abrir lista completa';card?.classList.toggle('is-expanded',opening)}
 function toggleCategoryList(btn){const panel=btn.nextElementSibling;if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));btn.querySelector('span').textContent=opening?'− Fechar lista':'＋ Ver todas as categorias';btn.closest('.master-card')?.classList.toggle('is-expanded',opening);if(opening){const input=panel.querySelector('input[type=search]');if(input)input.focus()}}
 function openNewCategory(){const value='';$('#modalTitle').textContent='Nova categoria de despesa';$('#modalBody').innerHTML=`<form id="categoryEditForm"><div class="field"><label>Nome da categoria</label><input name="categoria" value="${esc(value)}" maxlength="60" required autofocus></div></form>`;$('#modalSave').textContent='Adicionar categoria';$('#modalSave').onclick=()=>{const f=$('#categoryEditForm');if(!f.reportValidity())return;const name=f.elements.categoria.value.trim();if(!name)return;if(db.categorias.some(c=>c.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'))){fpMessage('Esta categoria já está cadastrada.',f.elements.categoria);return}db.categorias.push(name);persist();closeModal();render();notify('Categoria adicionada!')};$('#modal').classList.add('show');setTimeout(()=>$('#categoryEditForm input')?.focus(),50)}
@@ -6545,7 +6566,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.78 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.82 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6575,7 +6596,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.78';
+  const APP_VERSION = '4.1.82';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11704,7 +11725,72 @@ body aside.side.side .brand .brandicon:hover .fx2-tfront{transform:scale(1.28);t
 @media (prefers-reduced-motion:reduce){.rpx-pl.on::after{animation:none!important}}
 @media print{.rpx-pl::after{display:none!important}}
 
+</style><style id="fp-cad-v2">
+@keyframes cdIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cdDrift{to{background-position:60px 60px}}
+@keyframes cdGlow{50%{opacity:.35}}
+.cd-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:26px;align-items:center;margin:0 0 18px;padding:28px 32px;border-radius:26px;color:#fff;background:radial-gradient(90% 120% at 100% 0%,rgba(56,189,248,.35),transparent 55%),radial-gradient(70% 90% at 0% 100%,rgba(16,185,129,.25),transparent 60%),linear-gradient(135deg,#0b1530,#142d63);box-shadow:0 22px 44px -20px #0b1530aa}
+.cd-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px);background-size:22px 22px;opacity:.35;animation:cdDrift 14s linear infinite;-webkit-mask-image:linear-gradient(110deg,transparent 30%,#000);mask-image:linear-gradient(110deg,transparent 30%,#000)}
+.cd-hero>*{position:relative}.cd-hero h2{margin:12px 0 8px;font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.02em;color:#fff}.cd-hero p{margin:0;color:#b9c8ea;max-width:46ch}
+.cd-tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:#ffffff16;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.cd-tag i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:cdGlow 2s ease-in-out infinite}
+.cd-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cd-stat{padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:1px solid #ffffff22;backdrop-filter:blur(6px);animation:cdIn .6s both}
+.cd-stat:nth-child(2){animation-delay:.05s}.cd-stat:nth-child(3){animation-delay:.1s}.cd-stat:nth-child(4){animation-delay:.15s}.cd-stat:nth-child(5){animation-delay:.2s}.cd-stat:nth-child(6){animation-delay:.25s}.cd-stat:nth-child(7){animation-delay:.3s}
+.cd-stat b{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--c)}.cd-stat span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c8d6f2}
+html body #view>.notice{border-radius:16px;font-size:13px}
+html body #view .grid.two:has(>.master-card){gap:18px}
+html body #view .grid.two:has(>.master-card)>.master-card{--ac:#2563eb;--ac2:#60a5fa;border:1px solid color-mix(in srgb,var(--ac) 22%,#dbe5f2)!important;border-radius:20px!important;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 55%),linear-gradient(180deg,#fff,#f6f9fe)!important;box-shadow:0 1px 2px #0f234614,0 18px 36px -20px color-mix(in srgb,var(--ac) 65%,transparent)!important;animation:cdIn .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s,box-shadow .25s}
+html body #view .grid.two:has(>.master-card)>.master-card:hover{transform:translateY(-4px);box-shadow:0 1px 2px #0f234614,0 26px 44px -18px color-mix(in srgb,var(--ac) 80%,transparent)!important}
+html body #view .grid.two:has(>.master-card)>.master-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--ac),var(--ac2));height:auto;right:auto;opacity:1}
+html body #view .grid.two:has(>.master-card)>.master-card:nth-child(1){--ac:#2563eb;--ac2:#38bdf8}
+html body #view .grid.two:has(>.master-card)>.master-card:nth-child(2){--ac:#059669;--ac2:#34d399;animation-delay:.05s}
+html body #view .grid.two:has(>.master-card)>.master-card:nth-child(3){--ac:#ea580c;--ac2:#fb923c;animation-delay:.1s}
+html body #view .grid.two:has(>.master-card)>.master-card:nth-child(4){--ac:#7c3aed;--ac2:#a78bfa;animation-delay:.15s}
+html body #view .grid.two:has(>.master-card)>.master-card:nth-child(5){--ac:#0d9488;--ac2:#2dd4bf;animation-delay:.2s}
+html body #view .grid.two:has(>.master-card)>.master-card:nth-child(6){--ac:#e11d48;--ac2:#fb7185;animation-delay:.25s}
+html body #view .grid.two:has(>.master-card)>.master-card:nth-child(7){--ac:#475569;--ac2:#94a3b8;animation-delay:.3s}
+html body #view .master-card .master-symbol{width:50px;height:50px;flex-basis:50px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 10px 20px -8px color-mix(in srgb,var(--ac) 85%,transparent),inset 0 1px 0 #ffffff55}
+html body #view .master-card .master-symbol svg{color:#fff;stroke:#fff;width:24px;height:24px}
+html body #view .master-card .master-title-wrap h3{font-size:18px;font-weight:800;color:#10233f}
+html body #view .grid.two:has(>.master-card)>.master-card .master-head-actions button.soft{background:linear-gradient(135deg,var(--ac),var(--ac2))!important;color:#fff!important;border:0!important;box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 90%,transparent),inset 0 1px 0 #ffffff55!important}
+html body #view .grid.two:has(>.master-card)>.master-card::before{background:linear-gradient(180deg,var(--ac),var(--ac2))!important;width:5px!important;height:100%!important;right:auto!important;border-radius:20px 0 0 20px!important}
+html body #view .master-card .master-head-actions .soft{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff;box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 90%,transparent),inset 0 1px 0 #ffffff55}
+html body #view .master-card .master-toggle-btn{background:color-mix(in srgb,var(--ac) 7%,#f4f8fd);border-top:1px solid color-mix(in srgb,var(--ac) 16%,#dbe5f2);color:color-mix(in srgb,var(--ac) 70%,#10233f);padding-left:22px}
+html body #view .master-card .master-toggle-btn:hover,html body #view .master-card .master-toggle-btn[aria-expanded=true]{background:color-mix(in srgb,var(--ac) 14%,#f4f8fd)}
+html body #view .master-card .master-toggle-count{height:30px;min-width:40px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:15px;font-weight:800;box-shadow:0 6px 12px -6px color-mix(in srgb,var(--ac) 90%,transparent)}
+html body #view .master-card.is-expanded{border-color:var(--ac)!important}
+@media(max-width:980px){.cd-hero{grid-template-columns:1fr;padding:22px}.cd-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.cd-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.cd-hero::before,.cd-tag i,.cd-stat,html body #view .master-card{animation:none!important}}
+</style><style id="fp-cad-v3">
+.cd-hero{background:linear-gradient(100deg,#081733 0%,#0b2250 52%,#1a4aa0 100%)!important}
+.cd-hero::before{display:none!important}
+.cd-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 120% at 100% 0%,rgba(94,234,212,.16),transparent 60%),linear-gradient(180deg,transparent 60%,rgba(5,12,30,.35))}
+.cd-hero>.cd-net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.cd-hero>:not(.cd-net){position:relative;z-index:1}
+html body #view .master-card .master-symbol svg{width:27px!important;height:27px!important;stroke-width:1.9}
+/* lista aberta: cartão, barra e painel formam um bloco só, na cor da categoria */
+html body #view .grid.two:has(>.master-card)>.master-card.is-expanded{border-radius:20px 20px 0 0!important;border-color:var(--ac)!important;border-bottom:0!important;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--ac) 70%,transparent)!important;transform:none!important}
+html body #view .master-card.is-expanded .master-toggle-btn{border-radius:0!important;border-top:1px solid color-mix(in srgb,var(--ac) 30%,#dbe5f2)!important;border-bottom:0!important;background:color-mix(in srgb,var(--ac) 14%,#f4f8fd)!important}
+html body #view .grid.two:has(>.master-card)>.master-card>.master-list-panel{border:1px solid var(--ac)!important;border-top:0!important;border-radius:0 0 20px 20px!important;left:-1px!important;right:-1px!important;width:calc(100% + 2px)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 6%,#fff),#fff)!important;box-shadow:0 26px 44px -20px color-mix(in srgb,var(--ac) 60%,transparent)!important}
+html body #view .master-list-panel .tablewrap th{background:color-mix(in srgb,var(--ac) 12%,#eef4fb)!important;color:color-mix(in srgb,var(--ac) 65%,#10233f)!important}
+</style><style id="fp-cad-v4">
+/* Faixa-margem: acompanha o cartão e continua ao lado da lista aberta */
+html body #view .grid.two:has(>.master-card)>.master-card.is-expanded>.master-list-panel{box-shadow:inset 5px 0 0 var(--ac2),0 26px 44px -20px color-mix(in srgb,var(--ac) 60%,transparent)!important;padding-left:24px!important;border-top:0!important}
+html body #view .grid.two:has(>.master-card)>.master-card.is-expanded{border-bottom:0!important}
+html body #view .grid.two:has(>.master-card)>.master-card::before{left:0!important;top:0!important;bottom:auto!important;width:5px!important;height:100%!important;border-radius:20px 0 0 20px!important;z-index:2}
+html body #view .grid.two:has(>.master-card)>.master-card.is-expanded::before{border-radius:20px 0 0 0!important}
+html body #view .master-card.is-expanded .master-toggle-btn{border:0!important;border-top:1px solid color-mix(in srgb,var(--ac) 30%,#dbe5f2)!important;box-shadow:none!important;margin:0!important}
+html body #view .master-card.is-expanded .master-toggle-btn::before,html body #view .master-card.is-expanded .master-toggle-btn::after,html body #view .master-card.is-expanded>.master-list-panel::before,html body #view .master-card.is-expanded>.master-list-panel::after{content:none!important;display:none!important}
+html body #view .grid.two:has(>.master-card)>.master-card.is-expanded::after{content:none!important;display:none!important}
+</style><style id="fp-cad-v5">
+/* Faixa-margem que segue o arredondamento: sombra interna em camada própria */
+html body #view .grid.two:has(>.master-card)>.master-card::before,html body #view .grid.two:has(>.master-card)>.master-card.is-expanded::before{content:""!important;display:block!important;position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;border-radius:inherit!important;box-shadow:inset 5px 0 0 var(--ac)!important;pointer-events:none;z-index:3;opacity:1}
+html body #view .master-card:not(.is-expanded) .master-toggle-btn{border-radius:0 0 19px 19px!important}
+html body #view .grid.two:has(>.master-card)>.master-card.is-expanded>.master-list-panel{box-shadow:inset 5px 0 0 var(--ac),0 26px 44px -20px color-mix(in srgb,var(--ac) 60%,transparent)!important}
 </style>
+
+
 <script id="fp-v4173-caminhao-js">
 (function(){
   'use strict';
