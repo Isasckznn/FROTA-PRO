@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.83</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.84</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6566,7 +6566,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.83 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.84 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6596,7 +6596,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.83';
+  const APP_VERSION = '4.1.84';
   const APP_BUILD_DATE = '29/11/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -6955,8 +6955,9 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
       </div>
     </div>
 
+    <img alt="" style="display:none" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="fpCdNet(this.previousElementSibling)">
     <div class="cfgx" data-tab="${tab}">
-      <nav class="cfgx-nav" aria-label="Seções das configurações">${nav}</nav>
+      <aside class="cfgx-rail"><div class="cfgx-rail-in"><div class="cfgx-who"><div class="cfgx-who-av">${cfg.photo ? `<img src="${cfg.photo}" alt="">` : esc(cfg.gestorSigla || 'GP')}</div><div><b>${esc(cfg.gestorNome || 'Gestão')}</b><small>FrotaPro v${APP_VERSION}</small></div></div><nav class="cfgx-nav" aria-label="Seções das configurações">${nav}</nav><div class="cfgx-rail-foot"><i></i>Tudo é salvo automaticamente neste computador</div></div></aside>
       <div class="cfgx-body cfgx-in">
 
         <section class="cfgx-pane" data-p="perfil">
@@ -8792,25 +8793,43 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   var DEF={mode:'claro',accent:'#2866d8',side:'padrao',cards:'padrao',panels:'padrao',tables:'padrao',alerts:'padrao',header:'padrao',size:'m',caps:'normal',font:'padrao',radius:'arred',density:'confortavel'};
   var AREAS=[['side','Barra lateral'],['cards','Cards'],['panels','Painéis do painel'],['tables','Tabelas'],['alerts','Avisos e balões'],['header','Cabeçalho']];
   var SWATCHES=['#2866d8','#0ea5e9','#14b8a6','#10b981','#8b5cf6','#e11d48','#f97316','#f59e0b','#475569'];
+  var EXTRA=['#6366f1','#ec4899','#84cc16','#06b6d4','#d946ef','#f43f5e','#22d3ee','#a855f7','#eab308','#0d9488','#ef4444','#3b82f6','#a16207','#64748b','#fb7185'];
+  var fpaAllT=false,fpaAllC=false;
   var THEMES=[
     ['executivo','Executivo','#2866d8','padrao'],
+    ['aurora','Aurora','#22d3ee','aurora'],
+    ['neon','Neon city','#a855f7','neon'],
+    ['carbono','Carbono','#ef4444','carbono'],
+    ['estrelada','Noite estrelada','#6366f1','estrelas'],
+    ['estrada','Estrada','#f59e0b','rota'],
+    ['esmeralda','Esmeralda','#10b981','padrao'],
+    ['vinho','Vinho','#e11d48','padrao'],
     ['oceano','Oceano','#0ea5e9','padrao'],
     ['turquesa','Turquesa','#14b8a6','padrao'],
-    ['esmeralda','Esmeralda','#10b981','padrao'],
     ['violeta','Violeta','#8b5cf6','padrao'],
-    ['vinho','Vinho','#e11d48','padrao'],
     ['cobre','Cobre','#f97316','padrao'],
     ['ouro','Ouro','#f59e0b','padrao'],
     ['grafite','Grafite','#475569','padrao'],
     ['claro','Claro','#2866d8','claro'],
     ['floresta','Floresta','#10b981','cor'],
-    ['porsol','Pôr do sol','#f97316','cor']
+    ['porsol','Pôr do sol','#f97316','cor'],
+    ['boreal','Boreal','#34d399','aurora'],
+    ['cyber','Cyber lima','#84cc16','neon'],
+    ['racing','Racing','#f43f5e','carbono'],
+    ['galaxia','Galáxia','#d946ef','estrelas'],
+    ['asfalto','Asfalto azul','#3b82f6','rota'],
+    ['rosa','Rosa','#ec4899','cor'],
+    ['indigo','Índigo','#6366f1','padrao'],
+    ['menta','Menta','#2dd4bf','claro'],
+    ['sakura','Sakura','#f472b6','claro'],
+    ['cafe','Café','#a16207','cor'],
+    ['lima','Lima','#65a30d','padrao']
   ];
-  var SIDES=[['padrao','Escura','Azul-marinho clássico'],['claro','Clara','Fundo branco e leve'],['cor','Cor do tema','Usa a cor de destaque']];
+  var SIDES=[['padrao','Escura','Azul-marinho clássico'],['claro','Clara','Fundo branco e leve'],['cor','Cor do tema','Usa a cor de destaque'],['aurora','Aurora','Luzes que se movem devagar'],['neon','Neon','Grade luminosa em movimento'],['carbono','Carbono','Fibra escura com brilho'],['estrelas','Noite estrelada','Céu profundo com estrelas'],['rota','Estrada','Faixa da pista em movimento']];
   var PRESETS={}; THEMES.forEach(function(t){ PRESETS[t[0]]=Object.assign({},DEF,{accent:t[2],side:t[3]}); });
   function load(){
     var L; try{ L=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY))||{}); }catch(e){ L=Object.assign({},DEF); }
-    L.mode='claro'; if(L.side==='escuro') L.side='padrao';
+    L.mode='claro'; if(L.side==='escuro'||SIDES.map(function(x){return x[0]}).indexOf(L.side)<0) L.side='padrao';
     ['cards','panels','tables','alerts','header'].forEach(function(k){ L[k]='padrao'; });
     return L;
   }
@@ -8820,13 +8839,20 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
     h.removeAttribute('data-mode');
     h.style.setProperty('--fp-a',L.accent);
     h.style.setProperty('--fp-a2','color-mix(in srgb, '+L.accent+' 72%, #000000)');
+    h.style.setProperty('--fp-sidebg',sideBg(L.side,L.accent));
     AREAS.forEach(function(a){ h.setAttribute('data-a-'+a[0], L[a[0]]); });
     h.setAttribute('data-size',L.size); h.setAttribute('data-case',L.caps); h.setAttribute('data-font',L.font);
     h.setAttribute('data-radius',L.radius); h.setAttribute('data-density',L.density);
   }
   function sideBg(style,c){
+    var m=function(p,col){return 'color-mix(in srgb,'+col+' '+p+'%,transparent)'};
     if(style==='claro') return 'linear-gradient(170deg,#ffffff,#e9eff8)';
     if(style==='cor') return 'linear-gradient(170deg,'+c+',color-mix(in srgb,'+c+' 70%,#000))';
+    if(style==='aurora') return 'radial-gradient(65% 45% at 15% 10%,'+m(75,c)+',transparent 70%),radial-gradient(55% 45% at 90% 50%,'+m(55,'#34d399')+',transparent 70%),radial-gradient(60% 40% at 30% 95%,'+m(50,'#a78bfa')+',transparent 70%),linear-gradient(180deg,#06101f,#050b16)';
+    if(style==='neon') return 'linear-gradient('+m(30,c)+' 1px,transparent 1px),linear-gradient(90deg,'+m(30,c)+' 1px,transparent 1px),radial-gradient(90% 35% at 50% 0%,'+m(55,c)+',transparent),linear-gradient(180deg,#0a0820,#05040f)';
+    if(style==='carbono') return 'linear-gradient(115deg,transparent 42%,'+m(38,c)+' 50%,transparent 58%),radial-gradient(90% 30% at 50% 100%,'+m(40,c)+',transparent),repeating-linear-gradient(-45deg,rgba(255,255,255,.04) 0 3px,transparent 3px 6px),repeating-linear-gradient(45deg,#0e1014 0 3px,#171a21 3px 6px)';
+    if(style==='estrelas') return 'radial-gradient(2.2px 2.2px at 20% 12%,#fff 55%,transparent),radial-gradient(1.6px 1.6px at 70% 22%,#fff 55%,transparent),radial-gradient(3px 3px at 40% 48%,#fff 55%,transparent),radial-gradient(1.6px 1.6px at 85% 62%,#fff 55%,transparent),radial-gradient(2.2px 2.2px at 15% 78%,#fff 55%,transparent),radial-gradient(1.6px 1.6px at 60% 90%,#fff 55%,transparent),radial-gradient(80% 40% at 50% 105%,'+m(55,c)+',transparent),linear-gradient(180deg,#070b1f,#0d1740)';
+    if(style==='rota') return 'repeating-linear-gradient(180deg,#facc15 0 40px,transparent 40px 80px),radial-gradient(90% 30% at 50% 100%,'+m(50,c)+',transparent),linear-gradient(180deg,#1b1e26,#0f1117)';
     return 'linear-gradient(170deg,#183a6b,#0a1a33)';
   }
   function panelHTML(L){
@@ -8836,20 +8862,22 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
       }).join('')+'</div>';
     }
     function card(t,d,body){ return '<div class="cfgx-card"><div class="cfgx-ch"><h3>'+t+'</h3><p>'+d+'</p></div>'+body+'</div>'; }
-    var themes=THEMES.map(function(t){
+    var themes=THEMES.slice(0,fpaAllT?THEMES.length:10).map(function(t){
       var on=(L.accent.toLowerCase()===t[2] && L.side===t[3]);
-      return '<button type="button" class="cfgx-th'+(on?' on':'')+'" data-fa="preset" data-fv="'+t[0]+'" style="--c:'+t[2]+';--sb:'+sideBg(t[3],t[2])+'" aria-pressed="'+on+'">'+
+      return '<button type="button" class="cfgx-th'+(on?' on':'')+'" data-fa="preset" data-fv="'+t[0]+'" data-sd="'+t[3]+'" style="--c:'+t[2]+';--sb:'+sideBg(t[3],t[2])+'" aria-pressed="'+on+'">'+
         '<span class="cfgx-mini"><i class="s"></i><i class="h"></i><i class="k"></i><i class="k2"></i><i class="b"></i></span><b>'+t[1]+'</b></button>';
     }).join('');
-    var sw=SWATCHES.map(function(c){
+    var sw=(fpaAllC?SWATCHES.concat(EXTRA):SWATCHES).map(function(c){
       return '<button type="button" class="fpa-sw'+(L.accent.toLowerCase()===c?' on':'')+'" data-fa="accent" data-fv="'+c+'" style="background:'+c+';--fpa-c:'+c+'" aria-label="Cor '+c+'"></button>';
     }).join('');
+    var moreT='<button type="button" class="cfgx-more" data-fa="more" data-fv="themes" aria-expanded="'+fpaAllT+'"><i>'+(fpaAllT?'−':'+')+'</i>'+(fpaAllT?'Mostrar menos temas':'Ver todos os temas <em>+'+(THEMES.length-10)+'</em>')+'</button>';
+    var moreC='<button type="button" class="cfgx-more cfgx-more-c" data-fa="more" data-fv="colors" aria-expanded="'+fpaAllC+'" title="'+(fpaAllC?'Menos cores':'Mais cores')+'"><i>'+(fpaAllC?'−':'+')+'</i>'+(fpaAllC?'':'<em>'+EXTRA.length+'</em>')+'</button>';
     var sides=SIDES.map(function(s){
-      return '<button type="button" class="cfgx-sd'+(L.side===s[0]?' on':'')+'" data-fa="side" data-fv="'+s[0]+'" style="--c:'+L.accent+';--sb:'+sideBg(s[0],L.accent)+'" aria-pressed="'+(L.side===s[0])+'">'+
+      return '<button type="button" class="cfgx-sd'+(L.side===s[0]?' on':'')+'" data-fa="side" data-fv="'+s[0]+'" data-sd="'+s[0]+'" style="--c:'+L.accent+';--sb:'+sideBg(s[0],L.accent)+'" aria-pressed="'+(L.side===s[0])+'">'+
         '<span class="cfgx-mini cfgx-mini-s"><i class="s"></i><i class="k"></i><i class="k2"></i></span><b>'+s[1]+'</b><small>'+s[2]+'</small></button>';
     }).join('');
-    return card('Temas prontos','Escolha um visual completo: cor de destaque e estilo da barra lateral.','<div class="cfgx-themes">'+themes+'</div>')+
-      card('Cor de destaque','Pinte botões, indicadores e detalhes com a cor da sua marca.','<div class="fpa-swatches">'+sw+'<label class="cfgx-pick">Outra cor<input type="color" class="fpa-color" data-fa-color="1" value="'+L.accent+'" aria-label="Escolher outra cor"></label></div>')+
+    return card('Temas prontos','Escolha um visual completo: cor de destaque e estilo da barra lateral.','<div class="cfgx-themes">'+themes+'</div>'+moreT)+
+      card('Cor de destaque','Pinte botões, indicadores e detalhes com a cor da sua marca.','<div class="fpa-swatches">'+sw+moreC+'<label class="cfgx-pick">Outra cor<input type="color" class="fpa-color" data-fa-color="1" value="'+L.accent+'" aria-label="Escolher outra cor"></label></div>')+
       card('Barra lateral','Estilo do menu à esquerda.','<div class="cfgx-sides">'+sides+'</div>')+
       '<div class="cfgx-two">'+
       card('Textos','Leitura confortável do jeito que você prefere.',
@@ -8876,6 +8904,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
   document.addEventListener('click',function(e){
     var b=e.target.closest && e.target.closest('[data-fa]'); if(!b) return;
     var k=b.getAttribute('data-fa'), v=b.getAttribute('data-fv');
+    if(k==='more'){ if(v==='themes') fpaAllT=!fpaAllT; else fpaAllC=!fpaAllC; var sl=document.getElementById('fpAparenciaSlot'); if(sl){ sl.removeAttribute('data-ready'); renderSlot(); } return; }
     var L=load();
     if(k==='reset'){ L=Object.assign({},DEF); }
     else if(k==='preset'){ L=Object.assign({},PRESETS[v]); }
@@ -9596,7 +9625,16 @@ html[data-a-side="cor"] body .side.side .brandicon::before{display:none!importan
 }
 @media (prefers-reduced-motion:reduce){html body #view .cfgx-body.cfgx-in{animation:none}}
 </style>
-</body>
+<script id="fp-cfg-fall">
+(function(){var x=0,v=0,run=false,last=0,lastT=null;
+function rail(){return document.querySelector('.cfgx-rail-in')}
+function step(t){var r=rail();if(!r){run=false;return}var dt=Math.min(.033,((t-(lastT||t))/1000)||.016);lastT=t;
+var a=-170*x-13*v;v+=a*dt;x+=v*dt;r.style.transform='translateY('+x.toFixed(2)+'px) rotate('+(x*-.03).toFixed(3)+'deg)';
+if(Math.abs(x)<.05&&Math.abs(v)<.05){x=v=0;r.style.transform='';run=false;lastT=null;return}requestAnimationFrame(step)}
+document.addEventListener('scroll',function(e){var tg=e.target,y=(tg===document||tg===document.body||tg===document.documentElement)?(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop):tg.scrollTop;
+var d=y-last;last=y;if(!rail()||!d||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+x+=Math.max(-70,Math.min(70,-d*.9));if(!run){run=true;lastT=null;requestAnimationFrame(step)}},true)})();
+</script></body>
 </html>
 
 <!-- FrotaPro mobile navigation rebuild: drawer, full-width content, touch-first controls -->
@@ -11992,6 +12030,80 @@ html body #view .master-card .master-toggle-btn:active{transform:scale(.995)}
 html body #view .master-card .master-toggle-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 50%,transparent);outline-offset:-3px}
 html body #view .master-card .master-toggle-count{height:32px!important;min-width:44px!important;padding:0 12px!important;font-size:15px!important}
 @media(prefers-reduced-motion:reduce){html body #view .master-card .master-toggle-btn:hover::after,html body #view .master-card .master-toggle-btn:hover>span:first-child::before{animation:none!important}}
+</style><style id="fp-cfg-v3">
+/* ===== Barras laterais com efeito ===== */
+html[data-a-side="aurora"] .side,html[data-a-side="neon"] .side,html[data-a-side="carbono"] .side,html[data-a-side="estrelas"] .side,html[data-a-side="rota"] .side{background-color:#06101f!important;background-image:var(--fp-sidebg)!important;color:#dce8f8!important}
+html[data-a-side="aurora"] .side{background-size:220% 220%!important}
+html[data-a-side="neon"] .side{background-size:26px 26px,26px 26px,100% 100%,100% 100%!important}
+html[data-a-side="carbono"] .side{background-size:300% 100%,100% 100%,auto,auto!important;background-color:#0e1014!important}
+html[data-a-side="estrelas"] .side{background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,140% 140%,100% 100%!important}
+html[data-a-side="rota"] .side{background-size:4px 80px,100% 100%,100% 100%!important;background-repeat:repeat-y,no-repeat,no-repeat!important;background-position:14px 0,0 0,0 0!important}
+@media(prefers-reduced-motion:no-preference){
+html[data-a-side="aurora"] .side{animation:sbAurora 16s ease-in-out infinite alternate}
+html[data-a-side="neon"] .side{animation:sbGrid 3.2s linear infinite}
+html[data-a-side="carbono"] .side{animation:sbSheen 7s ease-in-out infinite}
+html[data-a-side="estrelas"] .side{animation:sbStars 22s ease-in-out infinite alternate}
+html[data-a-side="rota"] .side{animation:sbRoad 1.1s linear infinite}}
+@keyframes sbAurora{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes sbGrid{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 26px,26px 0,0 0,0 0}}
+@keyframes sbSheen{from{background-position:0% 0,0 0,0 0,0 0}to{background-position:100% 0,0 0,0 0,0 0}}
+@keyframes sbStars{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 0%,0 0}to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 100%,0 0}}
+@keyframes sbRoad{from{background-position:14px 0,0 0,0 0}to{background-position:14px 80px,0 0,0 0}}
+/* prévias nos cartões */
+html body #view .cfgx-th .s,html body #view .cfgx-sd .s{background-image:var(--sb)!important;background-color:#0b1a33}
+.cfgx-th[data-sd="aurora"] .s,.cfgx-sd[data-sd="aurora"] .s{background-size:220% 220%}
+.cfgx-th[data-sd="neon"] .s,.cfgx-sd[data-sd="neon"] .s{background-size:8px 8px,8px 8px,100% 100%,100% 100%}
+.cfgx-th[data-sd="rota"] .s,.cfgx-sd[data-sd="rota"] .s{background-image:linear-gradient(90deg,transparent 46%,#facc15 46% 54%,transparent 54%),linear-gradient(180deg,#1b1e26,#0f1117)!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:0 0!important}
+.cfgx-th[data-sd="carbono"] .s,.cfgx-sd[data-sd="carbono"] .s{background-size:300% 100%,100% 100%,auto,auto}
+.cfgx-th[data-sd="estrelas"] .s,.cfgx-sd[data-sd="estrelas"] .s{background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,140% 140%,100% 100%}
+.cfgx-themes,.cfgx-sides{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+html body #view .cfgx-more{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:13px 18px;width:100%;border-radius:16px;cursor:pointer;font-weight:800;font-size:13.5px;color:var(--fp-a,#2866d8);border:2px dashed color-mix(in srgb,var(--fp-a,#2866d8) 45%,#fff);background:color-mix(in srgb,var(--fp-a,#2866d8) 6%,#fff);transition:transform .2s,background .2s,border-color .2s}
+html body #view .cfgx-more:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--fp-a,#2866d8) 12%,#fff);border-style:solid}
+html body #view .cfgx-more i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--fp-a,#2866d8),var(--fp-a2,#1d4fa8));color:#fff;font-size:17px;line-height:1}
+html body #view .cfgx-more em{font-style:normal;padding:2px 9px;border-radius:99px;background:var(--fp-a,#2866d8);color:#fff;font-size:12px}
+html body #view .cfgx-more-c{width:auto;margin:0;padding:3px 10px 3px 3px;border-radius:12px;font-size:12px;gap:6px;height:30px}
+html body #view .cfgx-more-c i{width:22px;height:22px;font-size:15px}
+/* ===== Configurações: painel lateral premium ===== */
+@keyframes cfgxDrop{0%{opacity:0;transform:translateY(-70px) scale(.96)}55%{opacity:1;transform:translateY(10px)}75%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes cfgxPulse{50%{opacity:.4}}
+html body #view .cfgx{grid-template-columns:262px minmax(0,1fr);gap:22px}
+html body #view .cfgx-rail{position:sticky;top:14px;align-self:start}
+html body #view .cfgx-rail-in{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:26px;color:#fff;will-change:transform;animation:cfgxDrop .9s cubic-bezier(.2,.8,.2,1) both;
+ background:radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--fp-a,#2866d8) 45%,transparent),transparent 60%),radial-gradient(90% 50% at 100% 100%,color-mix(in srgb,var(--fp-a,#2866d8) 30%,transparent),transparent 65%),linear-gradient(170deg,#0f2447,#07101f);
+ border:1px solid #ffffff1f;box-shadow:0 24px 44px -22px #040a18,inset 0 1px 0 #ffffff26}
+html body #view .cfgx-rail-in::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.4px);background-size:18px 18px;opacity:.28;-webkit-mask-image:linear-gradient(160deg,#000,transparent 60%);mask-image:linear-gradient(160deg,#000,transparent 60%);pointer-events:none}
+html body #view .cfgx-rail-in>*{position:relative}
+html body #view .cfgx-who{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:linear-gradient(150deg,#ffffff1f,#ffffff0a);border:1px solid #ffffff22}
+html body #view .cfgx-who-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-weight:900;font-size:15px;background:linear-gradient(135deg,var(--fp-a,#2866d8),var(--fp-a2,#1d4fa8));box-shadow:0 0 0 3px #ffffff30,0 10px 18px -8px var(--fp-a,#2866d8)}
+html body #view .cfgx-who-av img{width:100%;height:100%;object-fit:cover}
+html body #view .cfgx-who b{display:block;font-size:14.5px;font-weight:800;color:#fff}
+html body #view .cfgx-who small{display:block;margin-top:2px;font-size:11px;color:#a9bde0;letter-spacing:.04em}
+html body #view .cfgx-nav{position:static;padding:0;background:none;border:0;box-shadow:none;gap:6px}
+html body #view .cfgx-rail .cfgx-nav button{color:#d6e2f7;padding:10px 12px;position:relative;overflow:hidden}
+html body #view .cfgx-rail .cfgx-nav button:hover{background:#ffffff14;transform:translateX(4px)}
+html body #view .cfgx-rail .cfgx-nav button i{background:#ffffff16;color:#cfe0ff;box-shadow:inset 0 1px 0 #ffffff22}
+html body #view .cfgx-rail .cfgx-nav button small{color:#9fb4d8}
+html body #view .cfgx-rail .cfgx-nav button.on{color:#fff;background:linear-gradient(135deg,var(--fp-a,#2866d8),var(--fp-a2,#1d4fa8));box-shadow:0 14px 26px -12px var(--fp-a,#2866d8),inset 0 1px 0 #ffffff55}
+html body #view .cfgx-rail .cfgx-nav button.on::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:cfgxPulse 1.8s ease-in-out infinite}
+html body #view .cfgx-rail .cfgx-nav button.on i{background:#ffffff30}
+html body #view .cfgx-rail-foot{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:14px;background:#ffffff0d;border:1px dashed #ffffff2b;font-size:11.5px;line-height:1.35;color:#b4c6e6}
+html body #view .cfgx-rail-foot i{flex:none;width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:cfgxPulse 2s ease-in-out infinite}
+/* hero com rede, acompanha o tema */
+html body #view .fp-cfg-hero{position:relative;overflow:hidden;border-radius:26px!important;padding:26px 30px!important;background:radial-gradient(60% 120% at 100% 0%,color-mix(in srgb,var(--fp-a,#38bdf8) 32%,transparent),transparent 60%),linear-gradient(100deg,#07142d 0%,color-mix(in srgb,var(--fp-a,#2866d8) 38%,#0b1f45) 100%)!important;box-shadow:0 22px 44px -22px #040a18}
+html body #view .fp-cfg-hero>.cd-net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+html body #view .fp-cfg-hero>:not(.cd-net){position:relative;z-index:1}
+/* cartões com cor por aba */
+html body #view .cfgx[data-tab="perfil"]{--ac:#2563eb;--ac2:#38bdf8}
+html body #view .cfgx[data-tab="aparencia"]{--ac:#7c3aed;--ac2:#c084fc}
+html body #view .cfgx[data-tab="sistema"]{--ac:#059669;--ac2:#34d399}
+html body #view .cfgx[data-tab="dados"]{--ac:#ea580c;--ac2:#fb923c}
+html body #view .cfgx-card{border-radius:22px;border:1px solid color-mix(in srgb,var(--ac,#2563eb) 22%,#dbe5f2);background:radial-gradient(110% 70% at 100% 0%,color-mix(in srgb,var(--ac,#2563eb) 9%,transparent),transparent 55%),linear-gradient(180deg,#fff,#f5f8fd);box-shadow:0 1px 2px #0f234614,0 18px 36px -22px color-mix(in srgb,var(--ac,#2563eb) 60%,transparent)}
+html body #view .cfgx-card::before{inset:0;height:auto;right:0;background:none;opacity:1;border-radius:inherit;box-shadow:inset 5px 0 0 var(--ac,#2563eb);pointer-events:none}
+html body #view .cfgx-ch h3{display:flex;align-items:center;gap:10px;font-size:17px}
+html body #view .cfgx-ch h3::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--ac,#2563eb),var(--ac2,#38bdf8));box-shadow:0 0 0 4px color-mix(in srgb,var(--ac,#2563eb) 18%,transparent)}
+html body #view .cfgx-card .primary{background:linear-gradient(135deg,var(--ac,#2563eb),var(--ac2,#38bdf8));color:#fff;border:0;box-shadow:0 10px 18px -10px var(--ac,#2563eb)}
+@media(max-width:1000px){html body #view .cfgx{grid-template-columns:1fr}html body #view .cfgx-rail{position:static}html body #view .cfgx-rail .cfgx-nav{flex-direction:row;overflow-x:auto}html body #view .cfgx-who,html body #view .cfgx-rail-foot{display:none}}
+@media(prefers-reduced-motion:reduce){html body #view .cfgx-rail-in,.cfgx-rail .cfgx-nav button.on::after,.cfgx-rail-foot i{animation:none!important}}
 </style>
 
 

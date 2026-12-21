@@ -1,7 +1,8 @@
 {
-  "version": "4.1.83",
+  "version": "4.1.84",
   "releaseDate": "2026-12-19",
   "notes": [
+    "Configurações: menu lateral premium que acompanha a rolagem com efeito de queda, temas com efeitos na barra lateral, mais cores e botão para ver todos os temas",
     "Fumaça do caminhão em feixes finos que saem de vez em quando e se dissipam, sempre com trajetória diferente",
     "Caminhão de lado mais devagar e com as rodas girando no sentido certo (rolando para a frente)",
     "Barra lateral com caminhão real: de lado (rodas girando e fumaça) com a barra aberta e de frente (logo FIBRASOL na placa) quando recolhida",
