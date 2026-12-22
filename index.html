@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.2.0</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.2.3</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6773,7 +6773,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.2.0 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.2.3 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6803,7 +6803,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.0';
+  const APP_VERSION = '4.2.3';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -10527,6 +10527,62 @@ html body #view .fpx .head .actions button.primary{background:linear-gradient(13
 @container (max-width:860px){html body #view .fpx .fpx-hero>.fpx-nav{grid-column:1/-1;border:1px solid #ffffff1f;border-radius:18px;flex-wrap:wrap}html body #view .fpx .head>.actions{grid-column:1/-1;grid-row:3;justify-content:flex-start;flex-wrap:wrap;border:1px solid #ffffff1f;border-radius:18px}#view .fpx .fpx-nav>span{display:none}}
 #view .fpx .fpx-truck{width:54px}html body #view .fpx svg.fpx-tk.fpx-tk{width:36px;height:27px}
 #view .fpx .fpx-truck{width:80px}html body #view .fpx .fpx-truck svg.fpx-tk.fpx-tk{width:68px;height:26px}html body #view .fpx :is(.fp-kpi-top,.fpx-fleet) svg.fpx-tk.fpx-tk{width:58px;height:22px}
+/* tema da barra, tela cheia, caminhão virado */
+html body #view .fpx svg.fpx-tk.fpx-tk{transform:scaleX(-1)}
+.main:has(.fpx){--p1:var(--fp-s1);--p2:var(--fp-s2);--p3:var(--fp-s3);--lz:color-mix(in srgb,var(--fp-a) 68%,#fff);background:var(--p3)!important}
+html[data-a-side="cor"] .main:has(.fpx){--p1:color-mix(in srgb,var(--fp-a2) 80%,#000);--p2:color-mix(in srgb,var(--fp-a2) 62%,#000);--p3:color-mix(in srgb,var(--fp-a2) 42%,#000)}
+html[data-a-side="escuro"] .main:has(.fpx){--p1:#132742;--p2:#0e1e35;--p3:#0a1628}
+html[data-a-side="claro"] .main:has(.fpx){--p1:#fff;--p2:#f5f8fd;--p3:#eaf0f9;--lz:var(--fp-a)}
+html body .main:has(.fpx)>.top{background:var(--p1)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body .main:has(.fpx)>.top :is(#crumb,#today,.user>b){color:#fff!important;-webkit-text-fill-color:#fff}
+html body .main:has(.fpx)>.top .fp-tool{background:#ffffff14!important;border-color:#ffffff2b!important;color:#fff!important}
+html body .main:has(.fpx)>.top .fp-tool :is(span,kbd){color:#fff!important}
+html body .main>.content:has(.fpx){padding:0!important;margin:0!important;max-width:none!important;background:var(--p1)}
+html body #view .fpx{margin:0;min-height:calc(100vh - 68px);border-radius:30px 0 0 0;position:relative;overflow:hidden;background:radial-gradient(70% 640px at 85% 0,color-mix(in srgb,var(--fp-a) 34%,transparent),transparent),radial-gradient(55% 700px at 0 60%,color-mix(in srgb,var(--fp-a) 16%,transparent),transparent),linear-gradient(180deg,var(--p1),var(--p2) 45%,var(--p3));border:1px solid color-mix(in srgb,var(--lz) 45%,transparent);border-width:1px 0 0 1px;box-shadow:inset 14px 14px 40px -28px var(--lz)}
+#view .fpx::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--lz),#fff,var(--lz),transparent) 0 0/45% 100% no-repeat;animation:fpxBorda 6s linear infinite}
+@keyframes fpxBorda{from{background-position:-80% 0}to{background-position:180% 0}}
+@media (prefers-reduced-motion:reduce){#view .fpx::before{animation:none}}
+html body #view .fpx .head .actions button.primary{background:linear-gradient(135deg,var(--fp-a),var(--fp-a2))!important;border-color:var(--lz)!important;box-shadow:0 10px 24px -10px var(--fp-a)}
+html body #view .fpx .head>div:not(.actions)::before{background-color:var(--fp-a)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19a10 10 0 1 1 16 0M12 14l4-5'/%3E%3Ccircle cx='12' cy='14' r='1.5'/%3E%3C/svg%3E"),linear-gradient(145deg,var(--fp-a),var(--fp-a2))!important;box-shadow:0 12px 28px -10px var(--fp-a)}
+#view .fpx .kpi-revenue{--c:var(--lz)!important}#view .fpx-chart svg path.r-l{stroke:var(--lz);filter:drop-shadow(0 0 7px var(--fp-a))}#view .fpx-chart svg path.r-a{fill:color-mix(in srgb,var(--fp-a) 24%,transparent)}#view .fpx-chart svg path.r-d{stroke:var(--lz)}
+#view .fpx .fpx-chart header span i:first-child{background:var(--lz)!important}
+#view .fpx .fpx-card h3::before{background:linear-gradient(var(--lz),var(--fp-a2));box-shadow:0 0 12px var(--fp-a)}
+#view .fpx .fpx-truck,#view .fpx .fp-mini-icon{background:color-mix(in srgb,var(--fp-a) 18%,transparent)!important;border-color:color-mix(in srgb,var(--fp-a) 45%,transparent);color:var(--lz)!important}
+html body #view .fpx .fpx-trip{background:linear-gradient(155deg,color-mix(in srgb,var(--fp-a) 14%,transparent),#ffffff08 55%)}
+html body #view .fpx .fpx-trip:hover{border-color:var(--lz)}
+#view .fpx-ring{background:radial-gradient(closest-side,var(--p2) 79%,transparent 80% 99%,#0000),conic-gradient(#34d399 calc(var(--p)*1%),#7f9cc433 0)}
+html[data-a-side="claro"] #view .fpx *:not(.primary):not(.fpx-mg):not(.fp-var):not(.fpx-margin b):not(i){color:#1b3157!important;-webkit-text-fill-color:currentColor}
+html[data-a-side="claro"] #view .fpx .fpx-nums>span:nth-child(2) b,html[data-a-side="claro"] #view .fpx-months small{color:#c2410c!important}
+html[data-a-side="claro"] #view .fpx .fpx-nums>span:nth-child(3) b{color:#047857!important}
+html[data-a-side="claro"] #view .fpx :is(.fpx-card,.fpx-trip,.fp-kpi,.fp-mini-metric,.fpx-fleet button,.head .actions,.fpx-nav,.fpx-nav input,.actions button:not(.primary)){border-color:#14325a26!important}
+html[data-a-side="claro"] #view .fpx :is(.fpx-card,.fp-kpi){box-shadow:0 14px 30px -22px #12335c66}
+html[data-a-side="claro"] #view .fpx :is(.fpx-nav input,.actions button:not(.primary),.fpx-fleet button,.fp-mini-metric){background-color:#14325a0a!important}
+html[data-a-side="claro"] #view .fpx .fp-var.fp-var{background:#fff!important}
+html[data-a-side="claro"] #view .fpx .fp-var.good{color:#047857!important}html[data-a-side="claro"] #view .fpx .fp-var.bad{color:#be123c!important}html[data-a-side="claro"] #view .fpx .fpx-mg{color:#047857}
+html[data-a-side="claro"] .main:has(.fpx)>.top :is(#crumb,#today,.user>b,.fp-tool,.fp-tool span,.fp-tool kbd){color:#1b3157!important;-webkit-text-fill-color:currentColor}
+html[data-a-side="claro"] body #view .fpx .head .actions :is(#fpPanelBtn#fpPanelBtn,#fpCompareBtn#fpCompareBtn){color:#1b3157!important;background:#14325a0a!important;border-color:#14325a33!important}
+html[data-a-side="claro"] body #view .fpx .fp-kpi .fp-var.fp-var.fp-var{background:#fff!important}
+html[data-a-side="claro"] body #view .fpx .fpx-nav input{color-scheme:light!important;color:#1b3157!important;background:#fff!important}
+html body #view .fpx .fpx-truck{color:#fff!important}html body #view .fpx svg.fpx-tk.fpx-tk{stroke-width:1.35}
+html[data-a-side="claro"] body #view .fpx .fpx-truck{color:#1b3157!important}
+/* cores de análise fixas em qualquer tema */
+.main:has(.fpx){--d:#0b1a33;--rc:#60a5fa}
+html[data-a-side="claro"] .main:has(.fpx){--d:#fff;--rc:#2563eb}
+html body #view .fpx:not(#_) .kpi-result{--c:#2dd4bf!important}html body #view .fpx:not(#_) .kpi-revenue{--c:#60a5fa!important}html body #view .fpx:not(#_) .kpi-expenses{--c:#fb923c!important}html body #view .fpx:not(#_) .kpi-trips{--c:#a78bfa!important}
+html body #view .fpx:not(#_) :is(.fpx-kpis .fp-kpi,.fpx-fleet button){background:linear-gradient(160deg,color-mix(in srgb,var(--c) 28%,var(--d)),color-mix(in srgb,var(--c) 7%,var(--d)) 75%)!important;border-color:color-mix(in srgb,var(--c) 55%,transparent)!important}
+html body #view .fpx:not(#_) :is(.fpx-card,.fpx-chart){background:var(--d)!important}
+html body #view .fpx:not(#_) .fpx-chart{padding:18px;border-radius:22px;border:1px solid #7f9cc433}
+html body #view .fpx:not(#_) .fpx-trip{background:linear-gradient(155deg,#7f9cc41f,#7f9cc40a)!important}
+html body #view .fpx:not(#_) .fpx-chart svg path.r-l{stroke:var(--rc);filter:drop-shadow(0 0 7px var(--rc))}html body #view .fpx:not(#_) .fpx-chart svg path.r-a{fill:color-mix(in srgb,var(--rc) 20%,transparent)}html body #view .fpx:not(#_) .fpx-chart svg path.r-d{stroke:var(--rc)}
+html body #view .fpx:not(#_) .fpx-chart header span i:first-child{background:var(--rc)!important}
+html body #view .fpx:not(#_) .fp-mini-metric .fp-mini-icon{background:#60a5fa26!important;color:#60a5fa!important}
+html body #view .fpx:not(#_) .fp-mini-metric.red .fp-mini-icon{background:#fb718526!important;color:#fb7185!important}
+html body #view .fpx:not(#_) .fp-mini-metric.navy .fp-mini-icon{background:#a78bfa26!important;color:#a78bfa!important}
+html body #view .fpx:not(#_) .fpx-ring{background:radial-gradient(closest-side,var(--d) 79%,transparent 80% 99%,#0000),conic-gradient(#34d399 calc(var(--p)*1%),#7f9cc433 0)}
+html[data-a-side="claro"] body #view .fpx:not(#_) .fpx-card>header button:not(#__){color:#1b3157!important;background:#14325a0d!important;border-color:#14325a33!important}
+html[data-a-side="claro"] body #view .fpx:not(#_) .fpx-margin b{color:#047857!important}
+html body #view .fpx:not(#_){border-radius:0!important;border:0!important;box-shadow:none!important}
+html body .main:has(.fpx)>.content:not(#_):has(.fpx),html body .main:has(.fpx) #view:not(#_){background:var(--p1)!important;margin:0!important;padding:0!important}
 </style>
 </body>
 </html>
