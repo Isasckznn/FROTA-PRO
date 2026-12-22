@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.93</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.2.0</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -5366,26 +5366,56 @@ function dashboard(){
  window.__fpDashboardSnapshot={period,ts:ts.slice(),expenses:expenses.slice(),revenue,cost,result,km,avgRevenue,avgCost,chapa:chapa.slice(),chapaQty,chapaValue,daily:daily.slice(),paidDays,dailyValue,arla:arla.slice(),arlaQty,arlaValue,diesel:diesel.slice(),dieselLiters,dieselValue,avgKmL,costPerKm};
  const icon=(name)=>`<span class="fp-panel-icon">${dashboardIcon(name)}</span>`;
  const mini=(label,value,sub,ico,color='blue')=>`<div class="fp-mini-metric ${color}"><span class="fp-mini-icon">${dashboardIcon(ico)}</span><div><small>${label}</small><b>${value}</b><em>${sub}</em></div></div>`;
- return head('Painel gerencial','Acompanhamento financeiro e operacional da frota.',`<button class="primary" onclick="openTrip()">＋ Nova viagem</button>`)
- +`<section class="fp-dashboard">
- <div class="fp-periodbar"><div><span class="fp-period-icon">${dashboardIcon('average')}</span><div><b>Visão do período</b><small>Indicadores por data de faturamento · despesas vinculadas acompanham a viagem</small></div></div><div class="fp-period-control"><label for="fpDashMonth">Mês de faturamento</label><input id="fpDashMonth" type="month" value="${esc(period)}" onchange="dashMonth=this.value;render()"><button class="soft small" onclick="dashMonth=month();render()">Mês atual</button></div></div>
- <div class="fp-kpi-grid">
- <div class="fp-kpi kpi-trips"><div class="fp-kpi-top"><span>Viagens faturadas</span>${dashboardIcon('trips')}</div><strong>${ts.length}</strong><small>Viagens no período selecionado</small><i class="fp-kpi-line"></i></div>
- <div class="fp-kpi kpi-revenue"><div class="fp-kpi-top"><span>Receita faturada</span>${dashboardIcon('revenue')}</div><strong>${money(revenue)}</strong><small>Valor total das viagens</small><i class="fp-kpi-line"></i></div>
- <div class="fp-kpi kpi-expenses"><div class="fp-kpi-top"><span>Despesas vinculadas</span>${dashboardIcon('expenses')}</div><strong>${money(cost)}</strong><small>${expenses.length} lançamento(s) · saída de recursos</small><i class="fp-kpi-line"></i></div>
- <div class="fp-kpi kpi-result"><div class="fp-kpi-top"><span>Resultado do período</span>${dashboardIcon('balance')}</div><strong>${money(result)}</strong><small>${result>=0?'Receita acima das despesas':'Despesas acima da receita'}</small><i class="fp-kpi-line"></i></div>
+ const nf=(n,d=2)=>n.toLocaleString('pt-BR',{maximumFractionDigits:d});
+ const prevKey=monthKeys[4],prevRows=db.viagens.filter(t=>billingDate(t).startsWith(prevKey)),prev=trend[4];
+ const nome=k=>new Date(k+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const curto=k=>new Date(k+'-15T12:00').toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+ const passo=n=>{const d=new Date(Number(period.slice(0,4)),Number(period.slice(5,7))-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+ const x=i=>(i+.5)*100, y=v=>190-v/maxTrend*170;
+ const pts=k=>trend.map((m,i)=>x(i)+','+y(m[k])).join(' ');
+ const curva=p=>p.map((q,i)=>i?`C${p[i-1][0]+(q[0]-p[i-1][0])/2} ${p[i-1][1]} ${p[i-1][0]+(q[0]-p[i-1][0])/2} ${q[1]} ${q[0]} ${q[1]}`:`M${q[0]} ${q[1]}`).join('');
+ const serie=(k,c)=>{const p=trend.map((m,i)=>[x(i),y(m[k])]),d=curva(p);return `<path class="${c}-a" d="${d}V190H50Z"/><path class="${c}-l" d="${d}"/><path class="${c}-d" d="${p.map(q=>`M${q[0]} ${q[1]}h.01`).join('')}"/>`};
+ const spark=v=>{const hi=Math.max(...v),lo=Math.min(0,...v),d=curva(v.map((n,i)=>[i*40,34-(n-lo)/Math.max(1,hi-lo)*30]));return `<svg class="fpx-spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="${d}V36H0Z"/><path d="${d}"/></svg>`};
+ const series={result:trend.map(m=>m.revenue-m.expenses),revenue:trend.map(m=>m.revenue),expenses:trend.map(m=>m.expenses),trips:monthKeys.map(k=>db.viagens.filter(t=>billingDate(t).startsWith(k)).length)};
+ const truck='<svg class="fpx-tk" viewBox="0 0 65 24.500" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"><path d="M1 18.500V11.500L3.500 4Q4.200 1.800 6.500 1.800H16.200V15M1 18.500H8.700M17.800 15H16.200M5.600 4.200H13.800V9.200H4.200ZM11.800 11.500h1.700M3.500 4.500H2.800v4M8.700 19.500a4.500 4.500 0 0 1 9 0M17.800 15V1.800H20.400V9.400M17.800 4H20.400M17.800 6.200H20.400M20.400 2L25.800 9.400M17.800 9.400H63.800V14.400H17.800M17.800 11.400H63.800M25 9.400v5M32 9.400v5M38.500 9.400v5M45 9.400v5M51.500 9.400v5M58 9.400v5M17.700 17H42.800M59.500 17h3.500v-2.600M22 15v4h2.500v-4M28 17v2.800h8V17"/><circle cx="13.200" cy="19.500" r="3.800"/><circle cx="13.200" cy="19.500" r="1.200"/><circle cx="47" cy="19.500" r="3.800"/><circle cx="47" cy="19.500" r="1.200"/><circle cx="55.300" cy="19.500" r="3.800"/><circle cx="55.300" cy="19.500" r="1.200"/></svg>';
+ const viagens=ts.slice().sort((p,q)=>billingDate(q).localeCompare(billingDate(p))).slice(0,10);
+ const cartao=t=>{const rec=Number(t.receita)||0,desp=total(t.despesas||[]),res=rec-desp,mg=rec>0?res/rec*100:0,d=Math.max(0,(Number(t.kmFinal)||0)-(Number(t.kmInicial)||0));
+  return `<button type="button" class="fpx-trip" onclick="editTrip('${String(t.id).replace(/'/g,'&#39;')}')">
+  <span class="fpx-truck">${truck}</span><span class="fpx-route"><small>Viagem ${esc(t.numero||'—')} · ${esc(dateBR(t.dataFaturamento||t.saida))}</small><b>${esc(t.origem||'—')} → ${esc(t.destino||'—')}</b></span><span class="fpx-mg${res<0?' neg':''}">${nf(mg,1)}%</span>
+  <span class="fpx-who"><i>${esc(t.placa||'Sem placa')}</i>${esc(t.motorista||'Motorista não informado')}<em>${d?nf(d)+' km':'KM não informado'}</em></span>
+  <span class="fpx-nums"><span><small>Receita</small><b>${money(rec)}</b></span><span><small>Despesas</small><b>${money(desp)}</b></span><span><small>Resultado</small><b>${money(res)}</b></span></span>
+  <span class="fpx-bar"><i style="width:${Math.max(0,Math.min(100,mg))}%"></i></span></button>`};
+ const kpi=(cls,label,value,ico,sub,antes)=>`<div class="fp-kpi kpi-${cls}"><div class="fp-kpi-top"><span>${label}</span>${ico==='trips'?truck:dashboardIcon(ico)}</div><strong>${value}</strong><small>${sub}</small><p class="fpx-prev">${curto(prevKey)}: <b>${antes}</b></p>${spark(series[cls])}</div>`;
+ const all=Object.entries(categories).sort((p,q)=>q[1]-p[1]),rest=all.slice(6).reduce((s,c)=>s+c[1],0);
+ const parts=rest>0?[...cat,['Outras',rest]]:cat;
+ const cores=['#2563eb','#06b6d4','#10b981','#84cc16','#f59e0b','#f97316','#94a3b8'];
+ const sobra=revenue>0?result/revenue*100:0;
+ const frota=(ico,n,l,e,p)=>`<button onclick="go('${p}')">${ico==='route'?truck:dashboardIcon(ico)}<b>${n}</b><span>${l}</span><em>${e}</em></button>`;
+ return `<section class="fp-dashboard fpx">
+ <div class="fpx-hero">
+  ${head('Painel gerencial','Acompanhamento financeiro e operacional da frota.',`<button class="primary" onclick="openTrip()">＋ Nova viagem</button>`)}
+  <div class="fpx-nav"><button aria-label="Mês anterior" onclick="dashMonth='${passo(-1)}';render()">‹</button><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onchange="dashMonth=this.value;render()"><button aria-label="Próximo mês" onclick="dashMonth='${passo(1)}';render()">›</button><button onclick="dashMonth=month();render()">Mês atual</button><span>Por data de faturamento da viagem</span></div>
+  <div class="fpx-kpis">
+   ${kpi('result','Resultado do período',money(result),'balance',result>=0?'Receita acima das despesas':'Despesas acima da receita',money(prev.revenue-prev.expenses))}
+   ${kpi('revenue','Receita faturada',money(revenue),'revenue','Média de '+money(avgRevenue)+' por viagem',money(prev.revenue))}
+   ${kpi('expenses','Despesas vinculadas',money(cost),'expenses',expenses.length+' lançamento(s)',money(prev.expenses))}
+   ${kpi('trips','Viagens faturadas',ts.length,'trips','No período selecionado',prevRows.length)}
+  </div>
+  <div class="fpx-chart">
+   <header><b>Evolução em 6 meses</b><span><i style="background:#60a5fa"></i>Receita <i style="background:#fb923c"></i>Despesas</span></header>
+   <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 20H600M0 77H600M0 133H600M0 190H600"/>${serie('revenue','r')}${serie('expenses','e')}</svg>
+   <div class="fpx-months">${trend.map(m=>`<button class="${m.key===period?'on':''}" title="Ver ${nome(m.key)}" onclick="dashMonth='${m.key}';render()"><span>${curto(m.key)}</span><b>${money(m.revenue)}</b><small>${money(m.expenses)}</small></button>`).join('')}</div>
+  </div>
  </div>
- <div class="fp-mid-grid">
- <article class="fp-panel fp-finance-panel"><header>${icon('income')}<div><b>Análise financeira</b><small>Distribuição dos valores no período</small></div></header><div class="fp-finance-body"><div class="fp-donut" style="--rev:${revenue>0?Math.max(0,Math.min(100,revenue/Math.max(1,revenue+cost)*100)):0}%"><div><b>${revenue>0?((result/revenue)*100).toLocaleString('pt-BR',{maximumFractionDigits:1}):'0'}%</b><small>Margem</small></div></div><div class="fp-finance-legend"><div><i class="dot-blue"></i><span>Receita</span><b>${money(revenue)}</b></div><div><i class="dot-red"></i><span>Despesas</span><b>${money(cost)}</b></div><div><i class="dot-green"></i><span>Resultado</span><b>${money(result)}</b></div></div></div><div class="fp-finance-foot"><span>Receita média por viagem</span><b>${money(avgRevenue)}</b></div></article>
- <article class="fp-panel"><header>${icon('average')}<div><b>Consumo e custos</b><small>Eficiência operacional</small></div></header><div class="fp-metric-grid">${mini('Média de consumo',avgKmL===null?'—':avgKmL.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM ÷ litros de diesel','average','blue')}${mini('Custo por KM',costPerKm===null?'—':money(costPerKm),'Despesas ÷ KM rodados','balance','red')}${mini('Quilometragem total',km.toLocaleString('pt-BR')+' km','Percurso das viagens','distance','navy')}${mini('Custo médio por viagem',money(avgCost),'Despesas ÷ viagens','expenses','red')}</div></article>
- <article class="fp-panel fp-fleet-panel"><header>${icon('fleet')}<div><b>Resumo da frota</b><small>Cadastros disponíveis no sistema</small></div></header><div class="fp-fleet-grid"><div>${dashboardIcon('fleet')}<b>${vehicles.length}</b><small>Veículos</small><em>${fleetVehicles} ativos</em></div><div>${dashboardIcon('average')}<b>${drivers.length}</b><small>Motoristas</small><em>${fleetDrivers} ativos</em></div><div>${dashboardIcon('expenses')}<b>${expenses.length}</b><small>Lançamentos</small><em>No período</em></div></div><div class="fp-fleet-bottom"><span>Chapas / entregas</span><b>${chapaQty.toLocaleString('pt-BR',{maximumFractionDigits:2})} UN</b><span>Diárias registradas</span><b>${paidDays.toLocaleString('pt-BR',{maximumFractionDigits:2})}</b></div></article>
+ <div class="fpx-grid">
+  <article class="fpx-card fpx-wide"><header><h3>Para onde vai o dinheiro</h3><button class="soft small" onclick="go('despesas')">Abrir despesas</button></header>
+   <div class="fpx-money"><div class="fpx-margin"><div class="fpx-ring" style="--p:${Math.max(0,Math.min(100,sobra))}"><div><b>${nf(sobra,1)}%</b><span>de margem</span></div></div><p>${revenue>0?`De cada R$ 100 faturados, ${result>=0?'sobram':'faltam'} <strong>${money(Math.abs(sobra))}</strong>.`:'Sem faturamento neste mês.'}</p></div>
+   <div>${parts.length?`<div class="fpx-stack">${parts.map(([k,n],i)=>`<i style="flex:${n};background:${cores[i]}" title="${esc(k)}: ${money(n)}"></i>`).join('')}</div><ul>${parts.map(([k,n],i)=>`<li><i style="background:${cores[i]}"></i><span>${esc(k)}</span><b>${money(n)}</b><em>${nf(n/Math.max(1,cost)*100,1)}%</em></li>`).join('')}</ul>`:'<div class="fp-empty">Nenhuma despesa vinculada às viagens deste período.</div>'}</div></div>
+  </article>
+  <article class="fpx-card"><header><h3>Consumo e custos</h3></header><div class="fpx-metrics">${mini('Média de consumo',avgKmL===null?'—':avgKmL.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM ÷ litros de diesel','average')}${mini('Custo por KM',costPerKm===null?'—':money(costPerKm),'Despesas ÷ KM rodados','balance','red')}${mini('Quilometragem total',nf(km)+' km','Percurso das viagens','distance','navy')}${mini('Custo médio por viagem',money(avgCost),'Despesas ÷ viagens','expenses','red')}</div></article>
+  <article class="fpx-card"><header><h3>Resumo da frota</h3></header><div class="fpx-fleet">${frota('fleet',vehicles.length,'Veículos',fleetVehicles+' ativos','cadastros')}${frota('average',drivers.length,'Motoristas',fleetDrivers+' ativos','cadastros')}${frota('expenses',expenses.length,'Lançamentos','no período','despesas')}${frota('route',nf(chapaQty),'Chapas / entregas','unidades','rh')}${frota('income',nf(paidDays),'Diárias','registradas','rh')}</div></article>
+  <article class="fpx-card fpx-wide fp-recent-panel"><header><h3>Últimas viagens <small>${viagens.length} de ${ts.length}</small></h3><button class="soft small" onclick="go('viagens')">Ver todas</button></header>${viagens.length?`<div class="fpx-trips">${viagens.map(cartao).join('')}</div>`:'<div class="fp-empty">Nenhuma viagem faturada neste período.</div>'}</article>
  </div>
- <div class="fp-bottom-grid">
- <article class="fp-panel fp-trend-panel"><header>${icon('balance')}<div><b>Evolução mensal</b><small>Receita e despesas · últimos 6 meses</small></div><div class="fp-chart-legend"><span><i class="dot-blue"></i>Receita</span><span><i class="dot-red"></i>Despesas</span></div></header><div class="fp-trend-chart"><div class="fp-chart-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0</span></div><div class="fp-chart-area"><div class="fp-chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div><div class="fp-month-row">${trendBars}</div></div></div><div class="fp-trend-note">Comparação mensal com base nas viagens e despesas efetivamente cadastradas.</div></article>
- <article class="fp-panel fp-recent-panel"><header>${icon('trips')}<div><b>Últimas viagens</b><small>Faturadas em ${esc(monthLabel)}</small></div><button class="soft small" onclick="go('viagens')">Ver todas →</button></header>${recentTripList(recent)}</article>
- <article class="fp-panel fp-category-panel"><header>${icon('expenses')}<div><b>Despesas por categoria</b><small>Participação nos gastos</small></div></header>${cat.length?`<div class="fp-category-list">${cat.map(([k,n],i)=>`<div class="fp-category-row"><div><b>${esc(k)}</b><strong>${(n/Math.max(1,cost)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</strong></div><div class="fp-category-track"><i style="width:${Math.min(100,n/max*100)}%"></i></div><small>${money(n)}</small></div>`).join('')}</div>`:'<div class="fp-empty">Nenhuma despesa vinculada às viagens deste período.</div>'}<button class="soft small" onclick="go('despesas')">Abrir despesas →</button></article>
- </div>
- <div class="fp-footnote"><span>Competência: <b>${esc(monthLabel)}</b></span><span>Despesas vinculadas às viagens faturadas, independentemente da data do lançamento.</span></div>
  </section>`;
 }
 function recentTripList(rows){
@@ -6743,7 +6773,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.93 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.2.0 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6773,7 +6803,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.93';
+  const APP_VERSION = '4.2.0';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -10374,6 +10404,130 @@ html body #view .cfgx-navfoot b{color:#fff}
   new MutationObserver(function(){ if(document.querySelector('.cfgx-nav') && document.querySelector('.cfgx-nav')!==cur) kick(); }).observe(document.getElementById('view')||document.body,{childList:true});
 })();
 </script>
+<style id="fp-central-comando">
+html body #view .fpx{display:grid;gap:18px;container-type:inline-size;font-variant-numeric:tabular-nums}
+#view .fpx-hero{display:grid;gap:18px;padding:28px;border-radius:28px;color:#fff;background:radial-gradient(90% 70% at 75% 0,color-mix(in srgb,var(--fp-a,#2866d8) 55%,transparent),transparent),#0a1a33;box-shadow:0 24px 48px -24px #06142acc}
+html body #view .fpx .head{margin:0;padding:0;background:none;border:0;box-shadow:none;flex-wrap:wrap;gap:12px}
+html body #view .fpx .head :is(h1,p){color:#fff!important;-webkit-text-fill-color:#fff}
+html body #view .fpx .head .actions{flex-wrap:wrap}
+html body #view .fpx .head .actions button,html body #view .fpx-nav :is(button,input){background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff30!important;border-radius:12px;box-shadow:none;width:auto;margin:0;min-height:40px;padding:0 14px;color-scheme:dark}
+html body #view .fpx .head .actions button.primary{background:#fff!important;color:#0a1a33!important}
+#view .fpx-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#view .fpx-nav span{margin-left:auto;font-size:12px;color:#9fb6d8}
+#view .fpx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body #view .fpx .fp-kpi{--c:#2dd4bf;position:relative;min-width:0;padding:20px;border-radius:20px!important;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),#ffffff08 70%)!important;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)!important;color:#fff!important;cursor:pointer}
+html body #view .fpx .fp-kpi:hover{transform:translateY(-3px)}
+#view .fpx .kpi-revenue{--c:#60a5fa!important}#view .fpx .kpi-expenses{--c:#fb923c!important}#view .fpx .kpi-trips{--c:#a78bfa!important}
+#view .fpx .fp-kpi-top{display:flex;justify-content:space-between;font-size:13px;color:#dbe7f8}#view .fpx .fp-kpi-top svg{width:24px;height:24px;color:var(--c)}
+html body #view .fpx .fp-kpi>strong{display:block;margin:14px 0 8px;font-size:clamp(20px,2.7cqw,34px);font-weight:850;letter-spacing:-.03em;white-space:nowrap;color:#fff}
+#view .fpx .fp-kpi>small{display:block;font-size:12px;color:#b7c9e6}
+html body #view .fpx .fp-var{display:inline-block!important;font-style:normal;font-size:13px;font-weight:800;margin:0 0 8px;padding:4px 10px;border-radius:99px;background:#ffffff1c;color:#dbe7f8!important}
+html body #view .fpx .fp-var.good{color:#6ee7b7!important}html body #view .fpx .fp-var.bad{color:#fda4af!important}
+#view .fpx-prev{display:none;margin:10px 0 0;padding-top:10px;border-top:1px dashed #ffffff40;font-size:12px;color:#b7c9e6}body.fp-compare-on #view .fpx-prev{display:block}
+#view .fpx :is(.fp-kpi,.fp-mini-metric)::after{display:none!important}
+#view .fpx-chart header{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}#view .fpx-chart header i{display:inline-block;width:9px;height:9px;border-radius:9px;margin:0 4px 0 12px}
+#view .fpx-chart svg{display:block;width:100%;height:220px}#view .fpx-chart :is(path,polyline){fill:none;stroke-width:3;vector-effect:non-scaling-stroke}
+#view .fpx-chart .grid{stroke:#ffffff17;stroke-width:1}#view .fpx-chart .r-l{stroke:#60a5fa}#view .fpx-chart .e-l{stroke:#fb923c}#view .fpx-chart .r-a{fill:#60a5fa30}#view .fpx-chart .e-a{fill:#fb923c30}
+#view .fpx-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+html body #view .fpx-months button{display:grid;gap:2px;background:none;border:1px solid transparent;border-radius:12px;padding:8px 2px;margin:0;color:#fff;box-shadow:none;cursor:pointer}
+html body #view .fpx-months button:is(.on,:hover){background:#ffffff14;border-color:#ffffff30}
+#view .fpx-months span{text-transform:capitalize;font-size:12px;color:#9fb6d8}#view .fpx-months b{font-size:12px}#view .fpx-months small{font-size:11px;color:#fdba74}
+#view .fpx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#view .fpx-card{--bg:#fff;--soft:#f3f6fb;--ink:#12274a;--mute:#64779a;background:var(--bg);color:var(--ink);border:1px solid #7f9cc433;border-radius:22px;padding:24px;box-shadow:0 14px 30px -22px #12335c80;min-width:0}
+html[data-mode="dark"] #view .fpx-card,html[data-a-panels="escuro"] #view .fpx-card{--bg:#0f1d31;--soft:#172942;--ink:#e3ecfa;--mute:#93a8c8}
+#view .fpx-wide{grid-column:1/-1}#view .fpx-card>header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}#view .fpx-card h3{margin:0;font-size:18px;color:var(--ink)}
+#view .fpx-money{display:grid;grid-template-columns:minmax(200px,1fr) 2.4fr;gap:32px;align-items:center}
+#view .fpx-margin b{display:block;font-size:56px;line-height:1;letter-spacing:-.04em;color:#059669}#view .fpx-margin span,#view .fpx-margin p{color:var(--mute)}
+#view .fpx-stack{display:flex;gap:3px;height:22px;border-radius:99px;overflow:hidden;margin-bottom:16px}#view .fpx-stack i{min-width:4px}
+#view .fpx-money ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));column-gap:28px}
+#view .fpx-money li{display:grid;grid-template-columns:10px 1fr auto 52px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #7f9cc426;font-size:13px}#view .fpx-money li i{width:10px;height:10px;border-radius:3px}#view .fpx-money li em{font-style:normal;text-align:right;color:var(--mute)}
+#view .fpx-metrics{display:grid;gap:10px}
+html body #view .fpx .fp-mini-metric{display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;border-radius:16px;background:var(--soft);cursor:pointer}
+#view .fpx .fp-mini-metric>div{display:grid;grid-template-columns:1fr auto;flex:1;column-gap:12px;align-items:center}
+#view .fpx .fp-mini-metric small{font-size:14px;font-weight:700;color:var(--ink)}#view .fpx .fp-mini-metric b{grid-column:2;grid-row:1/3;font-size:21px;color:var(--ink);margin:0}#view .fpx .fp-mini-metric em{font-size:12px;font-style:normal;color:var(--mute)}
+#view .fpx-fleet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+html body #view .fpx-fleet button{grid-column:span 2;display:grid;justify-items:start;gap:4px;margin:0;padding:16px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);box-shadow:none;cursor:pointer;text-align:left}
+html body #view .fpx-fleet button:nth-child(n+4){grid-column:span 3}
+#view .fpx-fleet svg{width:24px;height:24px;color:var(--fp-a,#2866d8)}#view .fpx-fleet b{font-size:28px}#view .fpx-fleet span{font-size:13px}#view .fpx-fleet em{font-style:normal;font-size:12px;color:var(--mute)}
+@container (max-width:980px){#view .fpx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#view .fpx-grid,#view .fpx-money{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:560px){#view .fpx-kpis{grid-template-columns:minmax(0,1fr)}#view .fpx-hero{padding:16px}#view .fpx-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body #view .fpx .fp-kpi .fp-var.fp-var{background:#06142a!important;border:1px solid currentColor!important}
+html body #view .fpx .head .actions #fpPanelBtn#fpPanelBtn,html body #view .fpx .head .actions #fpCompareBtn#fpCompareBtn{background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff30!important}
+html body #view .fpx .fp-recent-panel,html body #view .fpx .fp-recent-list{height:auto!important;max-height:none!important;overflow:visible!important}
+html body #view .fpx .fp-var small{color:#c3d3ee!important;opacity:1}
+@media (max-width:600px){html body #view .fpx-nav input{flex:1 1 0;min-width:0}html body #view .fpx-nav button:nth-of-type(3),#view .fpx-nav span{flex:1 0 100%}}
+/* painel único */
+html body #view .fpx{gap:0;padding:28px;border-radius:28px;color:#fff;background:radial-gradient(80% 700px at 80% 0,color-mix(in srgb,var(--fp-a,#2866d8) 55%,transparent),transparent),radial-gradient(60% 600px at 0 70%,#0e74903d,transparent),radial-gradient(60% 600px at 100% 100%,#4c1d953d,transparent),#0a1a33;box-shadow:0 24px 48px -24px #06142acc}
+html body #view .fpx .fpx-hero{padding:0;background:none;box-shadow:none;border-radius:0}
+#view .fpx .fpx-grid{gap:16px;margin-top:22px;padding-top:22px;border-top:1px solid #ffffff1f}
+html body #view .fpx .fpx-card{--bg:#ffffff0b;--soft:#ffffff0f;--ink:#f1f6ff;--mute:#9fb6d8;border:1px solid #ffffff1c;box-shadow:inset 0 1px #ffffff12}
+#view .fpx .fpx-margin b{color:#34d399;text-shadow:0 0 30px #34d39955}
+#view .fpx .fpx-card h3{color:#fff;-webkit-text-fill-color:#fff}
+html body #view .fpx .fpx-card>header button:not(#_):not(#__){background:#ffffff14!important;color:#fff!important;border:1px solid #ffffff30!important}
+#view .fpx .fpx-margin strong{color:#fff}
+html body #view .fpx .fp-mini-metric{border:1px solid #ffffff14}
+#view .fpx .fp-mini-icon{background:#60a5fa26!important;color:#93c5fd!important}
+#view .fpx .fp-mini-metric.red .fp-mini-icon{background:#fb718526!important;color:#fda4af!important}
+#view .fpx .fp-mini-metric.navy .fp-mini-icon{background:#a78bfa26!important;color:#c4b5fd!important}
+html body #view .fpx-fleet button{--c:#60a5fa;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,transparent),#ffffff08)}
+html body #view .fpx-fleet button:nth-child(2){--c:#2dd4bf}html body #view .fpx-fleet button:nth-child(3){--c:#fb923c}html body #view .fpx-fleet button:nth-child(4){--c:#a78bfa}html body #view .fpx-fleet button:nth-child(5){--c:#34d399}
+#view .fpx .fpx-fleet svg{color:var(--c)}
+html body #view .fpx .fp-recent-list>*{background:#ffffff0d!important;border-color:#ffffff1c!important;box-shadow:none!important}
+html body #view .fpx .fp-recent-list>*:hover{background:#ffffff1a!important}
+html body #view .fpx .fp-recent-list *{color:#e8f0ff!important;-webkit-text-fill-color:currentColor}
+html body #view .fpx .fp-recent-list :is(small,em){color:#9fb6d8!important}
+html body #view .fpx .fp-recent-list svg{color:#93c5fd!important}
+html body #view .fpx .fp-recent-list :has(>svg){background:#60a5fa1f!important;border-color:#60a5fa40!important}
+#view .fpx .fp-empty{background:none;color:#9fb6d8}
+@media (max-width:600px){html body #view .fpx{padding:16px}}
+/* acabamento */
+#view .fpx .fpx-kpis .fp-kpi{overflow:hidden;padding-bottom:58px}
+#view .fpx-spark{position:absolute;left:0;bottom:0;width:100%;height:44px}
+#view .fpx .fpx-spark path{fill:var(--c);opacity:.14;stroke:none}#view .fpx .fpx-spark path+path{fill:none;stroke:var(--c);stroke-width:2;opacity:.9;vector-effect:non-scaling-stroke}
+#view .fpx-chart svg path.r-l{filter:drop-shadow(0 0 7px #60a5faaa)}#view .fpx-chart svg path.e-l{filter:drop-shadow(0 0 7px #fb923caa)}
+#view .fpx-chart svg :is(.r-d,.e-d){stroke-width:11;stroke-linecap:round}#view .fpx-chart .r-d{stroke:#bfdbfe}#view .fpx-chart .e-d{stroke:#fed7aa}
+#view .fpx .fpx-card h3{display:flex;align-items:center;gap:10px}#view .fpx .fpx-card h3::before{content:"";width:4px;height:20px;border-radius:4px;background:linear-gradient(#60a5fa,#2dd4bf);box-shadow:0 0 12px #60a5fa}
+#view .fpx h3 small{font-size:12px;font-weight:600;-webkit-text-fill-color:#9fb6d8;padding:3px 10px;border-radius:99px;background:#ffffff12}
+#view .fpx-ring{width:188px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#0e2245 79%,transparent 80% 99%,#0000),conic-gradient(#34d399 calc(var(--p)*1%),#ffffff1a 0);filter:drop-shadow(0 0 16px #34d39940);text-align:center;margin:0 auto}
+#view .fpx .fpx-ring b{font-size:34px}#view .fpx-ring span{font-size:12px}#view .fpx-margin p{text-align:center}
+#view .fpx-stack{height:26px}#view .fpx-stack i{box-shadow:inset 0 1px #ffffff59}
+#view .fpx-trips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html body #view .fpx .fpx-trip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin:0;padding:16px;text-align:left;color:#f1f6ff!important;border:1px solid #ffffff1c;border-radius:18px;background:linear-gradient(155deg,#60a5fa1c,#ffffff08 55%);box-shadow:none;cursor:pointer;transition:transform .18s,border-color .18s}
+html body #view .fpx .fpx-trip:hover{transform:translateY(-3px);border-color:#60a5fa99}
+html body #view .fpx .fpx-trip:focus-visible{outline:2px solid #93c5fd}
+#view .fpx-truck{display:grid;place-items:center;width:58px;height:46px;border-radius:14px;color:#fff;background:linear-gradient(145deg,#3b82f6,#1d4ed8);box-shadow:0 8px 18px -8px #3b82f6}
+#view .fpx .fpx-truck svg{width:40px;height:26px}
+#view .fpx-route{display:grid;gap:3px;min-width:0}#view .fpx-route small,#view .fpx-nums small{font-size:11px;color:#9fb6d8}#view .fpx-route b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+#view .fpx-mg{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;color:#6ee7b7;background:#10b98122}#view .fpx-mg.neg{color:#fda4af;background:#f43f5e22}
+#view .fpx-who,#view .fpx-nums,#view .fpx-bar{grid-column:1/-1}
+#view .fpx-who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:#c9d8f0}#view .fpx-who i{font-style:normal;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:6px;background:#fff;color:#0a1a33}#view .fpx-who em{font-style:normal;margin-left:auto;color:#9fb6d8}
+#view .fpx-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:12px;border-top:1px solid #ffffff17}#view .fpx-nums>span{display:grid}#view .fpx-nums b{font-size:14px}
+#view .fpx-nums>span:nth-child(2) b{color:#fdba74}#view .fpx-nums>span:nth-child(3) b{color:#6ee7b7}
+#view .fpx-bar{height:5px;border-radius:9px;background:#fb923c8c;overflow:hidden}#view .fpx-bar i{display:block;height:100%;background:linear-gradient(90deg,#059669,#34d399)}
+@container (max-width:860px){#view .fpx-trips{grid-template-columns:minmax(0,1fr)}}
+/* caminhão em traço e cabeçalho */
+#view .fpx .fpx-truck{width:48px;height:48px;background:#60a5fa1f;border:1px solid #60a5fa55;color:#bfdbfe;box-shadow:none}#view .fpx .fpx-truck svg{width:27px;height:27px}
+#view .fpx .fpx-kpis .fp-kpi-top svg,#view .fpx .fpx-fleet svg{width:25px;height:25px}
+html body #view .fpx .fpx-hero{position:relative;grid-template-columns:auto minmax(0,1fr);column-gap:0}
+#view .fpx-hero>*{grid-column:1/-1}
+html body #view .fpx .fpx-hero>.head{display:contents}
+html body #view .fpx .head>div:not(.actions){grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;column-gap:18px;align-items:center;margin:0 0 6px!important}
+html body #view .fpx .head>div:not(.actions)::before{content:""!important;display:block!important;grid-column:1;grid-row:1/span 2;position:static!important;opacity:1!important;width:64px!important;height:64px!important;border-radius:20px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19a10 10 0 1 1 16 0M12 14l4-5'/%3E%3Ccircle cx='12' cy='14' r='1.5'/%3E%3C/svg%3E") center/34px no-repeat,linear-gradient(145deg,#3b82f6,#1e40af)!important;box-shadow:0 12px 28px -10px #3b82f6,inset 0 1px #ffffff55}
+html body #view .fpx .head h1{grid-column:2;margin:0;padding:0;font-size:34px;line-height:1.1;letter-spacing:-.035em}
+html body #view .fpx .head h1::before,html body #view .fpx .head h1::after{display:none!important}
+html body #view .fpx .head p{grid-column:2;margin:6px 0 0!important;padding:0;font-size:14px;color:#a9c0e4!important;-webkit-text-fill-color:#a9c0e4}
+html body #view .fpx .fpx-hero>.fpx-nav,html body #view .fpx .head>.actions{grid-row:2;display:flex;align-items:center;margin:0;padding:10px;min-height:66px;background:#ffffff0d;border:1px solid #ffffff1f}
+html body #view .fpx .fpx-hero>.fpx-nav{grid-column:1;gap:4px;border-right:0;border-radius:18px 0 0 18px}
+html body #view .fpx .head>.actions{grid-column:2;justify-content:flex-end;gap:10px;border-left:0;border-radius:0 18px 18px 0}
+html body #view .fpx .fpx-nav :is(button,input){border-color:transparent!important;background:transparent!important;min-height:44px}
+html body #view .fpx .fpx-nav input{background:#06142a80!important;border-color:#ffffff24!important;font-weight:800;font-size:15px;text-align:center}
+html body #view .fpx .fpx-nav button:hover{background:#ffffff1a!important}
+html body #view .fpx .fpx-nav button:nth-of-type(1),html body #view .fpx .fpx-nav button:nth-of-type(2){font-size:22px}
+#view .fpx .fpx-nav>span{position:absolute;right:0;top:22px;margin:0;padding:6px 12px;border-radius:99px;border:1px solid #ffffff1f;background:#ffffff0d}
+html body #view .fpx .head .actions button.primary{background:linear-gradient(135deg,#3b82f6,#2563eb)!important;color:#fff!important;border-color:#93c5fd80!important;box-shadow:0 10px 24px -10px #3b82f6}
+@container (max-width:860px){html body #view .fpx .fpx-hero>.fpx-nav{grid-column:1/-1;border:1px solid #ffffff1f;border-radius:18px;flex-wrap:wrap}html body #view .fpx .head>.actions{grid-column:1/-1;grid-row:3;justify-content:flex-start;flex-wrap:wrap;border:1px solid #ffffff1f;border-radius:18px}#view .fpx .fpx-nav>span{display:none}}
+#view .fpx .fpx-truck{width:54px}html body #view .fpx svg.fpx-tk.fpx-tk{width:36px;height:27px}
+#view .fpx .fpx-truck{width:80px}html body #view .fpx .fpx-truck svg.fpx-tk.fpx-tk{width:68px;height:26px}html body #view .fpx :is(.fp-kpi-top,.fpx-fleet) svg.fpx-tk.fpx-tk{width:58px;height:22px}
+</style>
 </body>
 </html>
 

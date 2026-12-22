@@ -1,10 +1,7 @@
 {
-  "version": "4.1.93",
+  "version": "4.2.0",
   "releaseDate": "2026-12-22",
   "notes": [
-    "Correção: telas da barra lateral voltam a abrir (animação das brasas da janela de exclusão estava sobrescrevendo a animação de entrada das telas)",
-    "Janelas de confirmação com textos mais claros e novo aviso de exclusão definitiva",
-    "Mensagens de exclusão e confirmação totalmente redesenhadas: lixeira animada, aura, brasas e explosão ao confirmar",
-    "Cards de Viagens e Despesas: o trajeto agora passa por trás do desenho grande de fundo, e o desenho acende quando o brilho chega"
+    "Painel gerencial redesenhado: central única, sem números repetidos, com crescimento, gráfico de 6 meses clicável e composição das despesas"
   ]
 }
