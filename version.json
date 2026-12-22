@@ -1,17 +1,12 @@
 {
-  "version": "4.1.84",
-  "releaseDate": "2026-12-19",
+  "version": "4.1.85",
+  "releaseDate": "2026-12-21",
   "notes": [
-    "Configurações: menu lateral premium que acompanha a rolagem com efeito de queda, temas com efeitos na barra lateral, mais cores e botão para ver todos os temas",
-    "Fumaça do caminhão em feixes finos que saem de vez em quando e se dissipam, sempre com trajetória diferente",
-    "Caminhão de lado mais devagar e com as rodas girando no sentido certo (rolando para a frente)",
-    "Barra lateral com caminhão real: de lado (rodas girando e fumaça) com a barra aberta e de frente (logo FIBRASOL na placa) quando recolhida",
-    "Farol pisca duas vezes bem rápido, a segunda mais fraca (sinal de luz alta), ao recolher a barra e a cada 10 segundos",
-    "Relatórios: placa selecionada com cor destacada e pulsação leve",
-    "Impressão dos Relatórios em A4 retrato, limpa e sem espremer os dados",
-    "Busca de placas com placas Mercosul e contagem de viagens por placa; cards de resumo e indicadores com mais vida",
-    "Capa dos Relatórios com rede de pontos (sem caminhão) e colunas das tabelas alinhadas, sem quebrar linha",
-    "Filtros dos Relatórios: pesquisa por placa, datas De/Até sempre visíveis e contador de viagens",
-    "Relatórios PDF com visual novo: capa, resumo, tabelas e resumo operacional redesenhados, com os mesmos dados de antes"
+    "Configurações redesenhadas em abas: Perfil, Aparência, Sistema e Dados e app",
+    "Cabeçalho novo com as cores do tema, efeito animado, indicadores e caminhão na estrada",
+    "Menu lateral em linha do tempo que acompanha a rolagem com efeito de queda e balanço",
+    "32 temas prontos em 4 categorias, com botão 'Ver todos' para não poluir",
+    "7 efeitos animados para a barra lateral (aurora, rede, estrada, brilho, ondas, neon e estrelas) com intensidade ajustável",
+    "Correção dos temas bagunçados e dos controles de aparência que não faziam nada"
   ]
 }
