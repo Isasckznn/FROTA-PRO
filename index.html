@@ -5229,7 +5229,7 @@ html:not([data-mode]) [class*="panel-icon"],html:not([data-mode]) [class*="mini-
 <button data-page="configuracoes"><span class="ico"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>Configurações</span><span class="fp-nav-badge" id="fpConfigBadge" hidden>NOVA</span></button></nav>
 <div class="sidefoot fp-version-card" onclick="go('configuracoes')" title="Abrir Configurações e Atualizações">
   <div class="fp-ver-row"><span class="fp-ver-dot"></span><b>FrotaPro Enterprise</b></div>
-  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.85</span> • <span id="fpSideStatus">Atualizado</span></div>
+  <div class="fp-ver-meta">Versão <span id="fpSideVer">v4.1.90</span> • <span id="fpSideStatus">Atualizado</span></div>
 </div></aside>
 <main class="main"><header class="top"><b id="crumb">Painel gerencial</b><div class="user"><span id="today"></span><span class="avatar">GP</span><b>Gestão</b></div></header><div class="content" id="view"></div></main>
 </div>
@@ -6537,7 +6537,176 @@ cpSettings=function(m,rs){let html=cpSettingsBeforeClean(m,rs);if(rs.some(x=>x.p
 const cpPresentSourcesBeforeClean=cpPresentSources;
 cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return sources.map(s=>{if(s.body){s.body=s.body.replace(/<section class="cp-strada-special">[\s\S]*?<\/section>/gi,section=>cpCleanStradaTableColumns(section).replace(/\bArla\b[^<]*/gi,'').replace(/\bChapa\b[^<]*/gi,'').replace(/\bDi[aá]ria\b[^<]*/gi,'').replace(/\bDiesel\b/gi,'Gasolina'));}return s})};
 
-</script>
+</script><script id="fp-vx-js">/* FrotaPro 4.1.86 · Viagens e Todas as despesas (visual novo, dados e funções intactos) */
+(function(){
+const _tripTableOrig=window.tripTable;
+const I={
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+ open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h10M2 7h11v10M13 10h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15 8.8c-.6-.9-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2s1.1 1.9 3 2.4 3 1 3 2.4-1.3 2.2-3 2.2c-1.3 0-2.4-.5-3-1.4M12 5.5v13"/></svg>',
+ receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM8 8h8M8 12h8M8 16h4"/></svg>',
+ trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 3 8-9M15 5h6v6"/></svg>',
+ fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-3-3M6.5 7h5"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const N=v=>(+v||0);
+const sum=(a,f)=>a.reduce((s,x)=>s+N(f(x)),0);
+const fmtInt=n=>n.toLocaleString('pt-BR');
+const monthName=ym=>{const[y,m]=ym.split('-');return['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][+m-1]+' de '+y};
+const plate=p=>p?`<span class="vx-pl"><i>BR</i><b>${esc(String(p).toUpperCase())}</b></span>`:'<span class="vx-mut">—</span>';
+function spark(vals){
+ vals=vals.length>1?vals:[0,vals[0]||0,vals[0]||0];
+ const W=264,H=158,mx=Math.max(...vals,1),mn=Math.min(...vals,0),r=(mx-mn)||1;
+ const pts=vals.map((v,i)=>[i*150/(vals.length-1),136-((v-mn)/r)*44]);
+ pts.push([205,98]);
+ let d='M'+pts[0][0]+','+pts[0][1].toFixed(1);
+ for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],cx=((p[0]+q[0])/2).toFixed(1);d+=` C${cx},${p[1].toFixed(1)} ${cx},${q[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`}
+ return `<svg class="vx-trail" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="${d}" pathLength="1"/><path class="hl" d="${d}" pathLength="1"/></svg>`;
+}
+function series(rows,f,dateOf){
+ const m={};rows.forEach(x=>{const d=dateOf(x);if(d.length<10)return;const k=Math.floor(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5/7);m[k]=(m[k]||0)+f(x)});
+ const ks=Object.keys(m).map(Number);if(!ks.length)return[];
+ const lo=Math.max(Math.min(...ks),Math.max(...ks)-13),out=[];
+ for(let k=lo;k<=Math.max(...ks);k++)out.push(m[k]||0);
+ return out;
+}
+function kpi(cls,icon,label,value,note,ser=[]){return `<div class="vx-k ${cls}"><span class="vx-orb o1"></span><span class="vx-orb o2"></span><span class="vx-k-ic">${I[icon]}</span><span class="vx-k-tile"><span class="vx-ring"></span>${I[icon]}</span><div class="vx-k-l">${label}</div><div class="vx-k-v">${value}</div><div class="vx-k-n">${note}</div>${spark(ser)}</div>`}
+const fatOf=t=>String((t&&t.dataFaturamento)||(t&&t.saida)||'').slice(0,10);
+const tripOfExp=x=>db.viagens.find(t=>t.id===x.tripId);
+function statusOf(t){return t.situacao||'Concluída'}
+function statusPill(s){const c=s==='Em andamento'?'run':s==='Cancelada'?'off':'ok';return `<span class="vx-st ${c}"><u></u>${esc(s)}</span>`}
+
+/* ============ VIAGENS ============ */
+const vxT={s:''};
+function tripKpis(a){
+ const rec=sum(a,t=>t.receita),ex=sum(a,t=>total(t.despesas)),res=rec-ex,km=sum(a,t=>Math.max(0,N(t.kmFinal)-N(t.kmInicial)));
+ const run=a.filter(t=>statusOf(t)==='Em andamento').length,mg=rec>0?res/rec*100:0;
+ return kpi('k1','truck','Viagens',fmtInt(a.length),`${fmtInt(run)} em andamento · ${fmtInt(km)} km`,series(a,()=>1,fatOf))
+  +kpi('k2','cash','Valor das viagens',money(rec),a.length?`Média ${money(rec/a.length)} por viagem`:'Sem viagens',series(a,t=>N(t.receita),fatOf))
+  +kpi('k3','receipt','Despesas lançadas',money(ex),rec>0?`${(ex/rec*100).toFixed(1).replace('.',',')}% do valor faturado`:'—',series(a,t=>total(t.despesas),fatOf))
+  +kpi(res>=0?'k4':'k5','trend','Resultado',money(res),`Margem ${mg.toFixed(1).replace('.',',')}%`,series(a,t=>N(t.receita)-total(t.despesas),fatOf));
+}
+function tripRows(rows){
+ if(!rows.length)return `<div class="vx-empty"><span>${I.truck}</span><b>Nenhuma viagem encontrada</b><p>Ajuste a busca ou os filtros, ou cadastre uma nova viagem.</p><button class="primary" onclick="openTrip()">＋ Nova viagem</button></div>`;
+ return `<div class="vx-scroll"><table class="vxt vxt-trips"><thead><tr><th class="l w-via">Viagem</th><th class="l w-mot">Motorista</th><th class="l w-pla">Veículo</th><th class="l w-rot">Rota</th><th class="r w-val">Valor</th><th class="r w-exp">Despesas</th><th class="r w-res">Resultado</th><th class="c w-act"></th></tr></thead><tbody>${rows.map(t=>{
+  const km=Math.max(0,N(t.kmFinal)-N(t.kmInicial)),ex=total(t.despesas),res=N(t.receita)-ex,mg=N(t.receita)>0?res/N(t.receita)*100:null;
+  const rota=`${esc(t.origem||'—')} <em>→</em> ${esc(t.destino||'—')}`;
+  return `<tr onclick="if(!event.target.closest('button'))editTrip('${t.id}')"><td class="l"><div class="vx-num">${esc(t.numero||'Viagem')}<span class="vx-fat" title="Data de faturamento">Fat. ${dateBR(fatOf(t)).slice(0,5)}</span></div><div class="vx-sub">${dateBR(t.saida)}${t.chegada?' – '+dateBR(t.chegada):''}</div></td><td class="l"><div class="vx-ell" title="${esc(t.motorista||'')}">${esc(t.motorista||'—')}</div><div class="vx-sub">${statusPill(statusOf(t))}</div></td><td class="l">${plate(t.placa)}</td><td class="l"><div class="vx-ell" title="${esc((t.origem||'')+' → '+(t.destino||''))}">${rota}</div><div class="vx-sub vx-ell">${km?fmtInt(km)+' km':'—'}${t.cliente?' · '+esc(t.cliente):''}</div></td><td class="r vx-n vx-b">${money(t.receita)}</td><td class="r vx-n">${money(ex)}</td><td class="r vx-n"><b class="${res>=0?'vx-pos':'vx-neg'}">${money(res)}</b>${mg===null?'':`<div class="vx-sub">${mg.toFixed(1).replace('.',',')}%</div>`}</td><td class="c"><div class="vx-act"><button class="vx-ib" title="Abrir / editar" aria-label="Abrir / editar" onclick="editTrip('${t.id}')">${I.open}</button><button class="vx-ib bad" title="Excluir" aria-label="Excluir" onclick="deleteTrip('${t.id}')">${I.trash}</button></div></td></tr>`}).join('')}</tbody></table></div>`;
+}
+window.tripTable=function(rows,act=true){return act===false?_tripTableOrig(rows,act):tripRows(rows)};
+function tripFiltered(){
+ const q=($('#tripSearch')?.value||'').toLowerCase().trim(),m=$('#tripMonth')?.value||'';
+ return db.viagens.filter(t=>(!m||fatOf(t).startsWith(m))&&[t.numero,t.motorista,t.placa,t.origem,t.destino,t.cliente].join(' ').toLowerCase().includes(q));
+}
+function tripChips(base){
+ const c={'':base.length};base.forEach(t=>{const s=statusOf(t);c[s]=(c[s]||0)+1});
+ const names=['','Em andamento','Concluída','Cancelada'];
+ return names.filter(n=>n===''||c[n]).map(n=>`<button type="button" class="vx-chip ${vxT.s===n?'on':''}" onclick="vxTripStatus('${n}')">${n||'Todas'}<b>${c[n]||0}</b></button>`).join('');
+}
+window.vxTripStatus=function(s){vxT.s=s;filterTrips()};
+window.vxTripClear=function(){vxT.s='';$('#tripSearch').value='';$('#tripMonth').value='';filterTrips();$('#tripSearch').focus()};
+window.filterTrips=function(){
+ const base=tripFiltered(),a=vxT.s?base.filter(t=>statusOf(t)===vxT.s):base;
+ const q=$('#tripSearch').value,m=$('#tripMonth').value;
+ $('#vxTripKpi').innerHTML=tripKpis(a);
+ $('#vxTripChips').innerHTML=tripChips(base);
+ $('#tripResults').innerHTML=tripRows(a);
+ $('#vxTripCount').innerHTML=`<b>${fmtInt(a.length)}</b> de ${fmtInt(db.viagens.length)} viagem(ns)`;
+ $('#vxTripClear').hidden=!(q||m||vxT.s);
+ $('#vxTripX').hidden=!q;
+};
+window.tripsPage=function(){
+ vxT.s='';
+ const months=[...new Set(db.viagens.map(t=>fatOf(t).slice(0,7)).filter(Boolean))].sort().reverse();
+ const all=[...db.viagens].sort((a,b)=>fatOf(b).localeCompare(fatOf(a)));
+ return head('Viagens e despesas','Cada viagem reúne motorista, veículo, rota, valor e todas as despesas relacionadas.','<button class="primary" onclick="openTrip()">＋ Nova viagem</button><button class="soft" onclick="printTripList()">▧ Relatório PDF</button>')
+ +`<div class="vx"><div class="vx-kpis" id="vxTripKpi">${tripKpis(all)}</div>
+ <section class="vx-card"><div class="vx-bar"><div class="vx-search">${I.search}<input id="tripSearch" autocomplete="off" placeholder="Buscar número, motorista, placa, cliente, origem ou destino" oninput="filterTrips()"><button type="button" id="vxTripX" class="vx-x" hidden aria-label="Limpar busca" onclick="$('#tripSearch').value='';filterTrips()">${I.x}</button></div>
+ <select id="tripMonth" onchange="filterTrips()"><option value="">Todos os períodos</option>${months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('')}</select>
+ <button type="button" id="vxTripClear" class="vx-clear" hidden onclick="vxTripClear()">Limpar filtros</button></div>
+ <div class="vx-chips" id="vxTripChips">${tripChips(all)}</div>
+ <div id="tripResults">${tripRows(all)}</div>
+ <div class="vx-foot"><span id="vxTripCount"><b>${fmtInt(all.length)}</b> de ${fmtInt(all.length)} viagem(ns)</span><span class="vx-tip">Clique na linha para abrir a viagem e editar as despesas</span></div></section></div>`;
+};
+
+/* ============ TODAS AS DESPESAS ============ */
+const vxE={cat:'',plate:''};
+const isFuel=x=>{try{return isFuelCategory(x.categoria||'')}catch(e){return /diesel|combust|arla/i.test(x.categoria||'')}};
+function expKpis(a){
+ const tot=sum(a,x=>x.valor),trips=new Set(a.map(x=>x.tripId)).size;
+ const fuel=a.filter(x=>/diesel|combust|gasolina|etanol/i.test(x.categoria||'')&&x.unidade==='LT');
+ const fv=sum(fuel,x=>x.valor),fl=sum(fuel,x=>x.quantidade);
+ const by={};a.forEach(x=>{const c=x.categoria||'Sem categoria';by[c]=(by[c]||0)+N(x.valor)});
+ const top=Object.entries(by).sort((x,y)=>y[1]-x[1])[0];
+ return kpi('k1','receipt','Total de despesas',money(tot),`${fmtInt(a.length)} lançamento(s)`,series(a,x=>N(x.valor),x=>fatOf(tripOfExp(x))))
+  +kpi('k2','layers','Viagens com gastos',fmtInt(trips),trips?`Média ${money(tot/trips)} por viagem`:'—',series(a,x=>1,x=>fatOf(tripOfExp(x))))
+  +kpi('k3','fuel','Diesel e combustível',money(fv),fl?`${fmtInt(Math.round(fl))} L · ${money(fl?fv/fl:0)}/L`:'Sem litros lançados',series(fuel,x=>N(x.valor),x=>fatOf(tripOfExp(x))))
+  +kpi('k4','trend','Maior categoria',top?money(top[1]):'—',top?`${esc(top[0])} · ${tot?(top[1]/tot*100).toFixed(0):0}%`:'—',top?series(a.filter(x=>(x.categoria||'Sem categoria')===top[0]),x=>N(x.valor),x=>fatOf(tripOfExp(x))):[]);
+}
+const PAL=['#0f2a55','#2f6fe4','#0e9f8e','#6b7bd6','#5aa9e6','#8aa0bd'];
+function expMix(a){
+ const tot=sum(a,x=>x.valor);if(!tot)return'';
+ const by={};a.forEach(x=>{const c=x.categoria||'Sem categoria';by[c]=(by[c]||0)+N(x.valor)});
+ let e=Object.entries(by).sort((x,y)=>y[1]-x[1]);const top=e.slice(0,5),rest=sum(e.slice(5),z=>z[1]);if(rest>0)top.push(['Outras',rest]);
+ return `<div class="vx-mix"><div class="vx-mixbar">${top.map((z,i)=>`<span style="width:${Math.max(z[1]/tot*100,.8)}%;background:${PAL[i]}" title="${esc(z[0])} · ${money(z[1])}"></span>`).join('')}</div><div class="vx-mixlg">${top.map((z,i)=>`<span><u style="background:${PAL[i]}"></u>${esc(z[0])}<b>${money(z[1])}</b><em>${(z[1]/tot*100).toFixed(1).replace('.',',')}%</em></span>`).join('')}</div></div>`;
+}
+function expRows(rows){
+ if(!rows.length)return `<div class="vx-empty"><span>${I.receipt}</span><b>Nenhuma despesa encontrada</b><p>Ajuste a busca ou os filtros para ver os lançamentos.</p></div>`;
+ return `<div class="vx-scroll"><table class="vxt vxt-exp"><thead><tr><th class="l e-dat">Data</th><th class="l e-via">Viagem</th><th class="l e-pla">Placa</th><th class="l e-mot">Motorista</th><th class="l e-cat">Categoria</th><th class="l e-for">Fornecedor</th><th class="r e-qtd">Qtd.</th><th class="r e-pre">Preço / un.</th><th class="r e-tot">Valor total</th><th class="c e-act"></th></tr></thead><tbody>${rows.map(x=>{
+  const q=N(x.quantidade??1),u=x.unidade||'UN',det=x.detalhe||x.item||'';
+  return `<tr onclick="if(!event.target.closest('button'))editTrip('${x.tripId}')"><td class="l vx-n">${dateBR(x.data)}</td><td class="l"><span class="vx-via">${esc(x.tripName||'—')}</span></td><td class="l">${plate(x.placa)}</td><td class="l"><div class="vx-ell" title="${esc(x.motorista||'')}">${esc(x.motorista||'—')}</div></td><td class="l"><div class="vx-cat vx-ell" title="${esc(x.categoria||'')}">${esc(x.categoria||'—')}</div>${det?`<div class="vx-sub vx-ell" title="${esc(det)}">${esc(det)}</div>`:''}</td><td class="l"><div class="vx-ell" title="${esc(x.descricao||x.fornecedor||'')}">${esc(x.descricao||x.fornecedor||'—')}</div></td><td class="r vx-n">${fmtInt(q)} <span class="vx-u ${u==='LT'?'lt':''}">${esc(u)}</span></td><td class="r vx-n">${q>0?money(N(x.valor)/q):'—'}</td><td class="r vx-n vx-b">${money(x.valor)}</td><td class="c"><div class="vx-act"><button class="vx-ib" title="Abrir viagem" aria-label="Abrir viagem" onclick="editTrip('${x.tripId}')">${I.open}</button></div></td></tr>`}).join('')}</tbody></table></div>`;
+}
+window.expenseTable=expRows;
+function expFiltered(){
+ const q=($('#expenseSearch')?.value||'').toLowerCase().trim(),m=$('#expMonth')?.value||'',c=$('#expCat')?.value||'',p=$('#expPlate')?.value||'';
+ return allExpenses().sort((x,y)=>(y.data||'').localeCompare(x.data||'')).filter(x=>(!m||fatOf(tripOfExp(x)).startsWith(m))&&(!c||(x.categoria||'Sem categoria')===c)&&(!p||String(x.placa||'').toUpperCase()===p)&&[x.descricao,x.categoria,x.detalhe,x.fornecedor,x.placa,x.motorista,x.tripName].join(' ').toLowerCase().includes(q));
+}
+window.vxExpClear=function(){['#expenseSearch','#expMonth','#expCat','#expPlate'].forEach(s=>$(s).value='');filterExpenses();$('#expenseSearch').focus()};
+window.filterExpenses=function(){
+ const a=expFiltered(),all=allExpenses();
+ $('#vxExpKpi').innerHTML=expKpis(a);
+ $('#vxExpMix').innerHTML=expMix(a);
+ $('#expenseResults').innerHTML=expRows(a);
+ $('#vxExpCount').innerHTML=`<b>${fmtInt(a.length)}</b> de ${fmtInt(all.length)} lançamento(s) · <b>${money(sum(a,x=>x.valor))}</b>`;
+ const on=['#expenseSearch','#expMonth','#expCat','#expPlate'].some(s=>$(s).value);
+ $('#vxExpClear').hidden=!on;$('#vxExpX').hidden=!$('#expenseSearch').value;
+};
+window.expensesPage=function(){
+ const a=allExpenses().sort((x,y)=>(y.data||'').localeCompare(x.data||''));
+ const months=[...new Set(a.map(x=>fatOf(tripOfExp(x)).slice(0,7)).filter(Boolean))].sort().reverse();
+ const cats=[...new Set(a.map(x=>x.categoria||'Sem categoria'))].sort((x,y)=>x.localeCompare(y,'pt-BR'));
+ const pls=[...new Set(a.map(x=>String(x.placa||'').toUpperCase()).filter(Boolean))].sort();
+ return head('Todas as despesas','Consulte os gastos registrados dentro de cada viagem, em um só lugar.',`<button class="soft" onclick="window.print()">▧ Imprimir / PDF</button>`)
+ +`<div class="vx"><div class="vx-kpis" id="vxExpKpi">${expKpis(a)}</div>
+ <section class="vx-card"><div class="vx-sect"><span>01</span>Distribuição por categoria</div><div id="vxExpMix">${expMix(a)}</div></section>
+ <section class="vx-card"><div class="vx-sect"><span>02</span>Lançamentos</div>
+ <div class="vx-bar"><div class="vx-search">${I.search}<input id="expenseSearch" autocomplete="off" placeholder="Buscar descrição, categoria, placa, motorista ou viagem" oninput="filterExpenses()"><button type="button" id="vxExpX" class="vx-x" hidden aria-label="Limpar busca" onclick="$('#expenseSearch').value='';filterExpenses()">${I.x}</button></div>
+ <select id="expMonth" onchange="filterExpenses()"><option value="">Todos os períodos</option>${months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join('')}</select>
+ <select id="expCat" onchange="filterExpenses()"><option value="">Todas as categorias</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+ <select id="expPlate" onchange="filterExpenses()"><option value="">Todas as placas</option>${pls.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+ <button type="button" id="vxExpClear" class="vx-clear" hidden onclick="vxExpClear()">Limpar filtros</button></div>
+ <div id="expenseResults">${expRows(a)}</div>
+ <div class="vx-foot"><span id="vxExpCount"><b>${fmtInt(a.length)}</b> de ${fmtInt(a.length)} lançamento(s) · <b>${money(sum(a,x=>x.valor))}</b></span><span class="vx-tip">Para editar ou excluir uma despesa, abra a viagem correspondente</span></div></section></div>`;
+};
+
+/* trajeto animado: percorre os cards em sequência e volta ao primeiro */
+if(!window.__vxTrail){window.__vxTrail=1;
+ const DUR=2300;let t0=performance.now();
+ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ function tick(now){
+  const box=document.querySelector('#view .vx-kpis');
+  if(box){const cards=[...box.querySelectorAll('.vx-k')],n=cards.length;
+   if(n){const T=((now-t0)%(DUR*n)),idx=Math.floor(T/DUR),p=ease((T%DUR)/DUR);
+    cards.forEach((c,i)=>{const hl=c.querySelector('.hl'),tile=c.querySelector('.vx-k-ic');if(!hl)return;
+     if(i===idx){hl.style.opacity=1;hl.style.strokeDasharray='.2 3';hl.style.strokeDashoffset=(.2-p*1.2).toFixed(4);tile.classList.toggle('hit',p>.84&&p<.99)}
+     else{hl.style.opacity=0;tile.classList.remove('hit')}});}}
+  requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+}
+})();</script>
 <!-- ABERTURA INOVADORA PARA O APP INSTALADO NO COMPUTADOR -->
 <div id="fpDesktopSplash" aria-hidden="true" style="display:none">
   <div class="fp-splash-grid"></div>
@@ -6566,7 +6735,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     <div class="fp-splash-sub">Gestão Inteligente de Frotas</div>
     <div class="fp-splash-bar"><div class="fp-splash-bar-fill" id="fpSplashProgress"></div></div>
     <div class="fp-splash-status" id="fpSplashStatusText">Inicializando módulos operacionais...</div>
-    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.85 • Edição Desktop</div>
+    <div class="fp-splash-ver" id="fpSplashVersionTag">Versão v4.1.90 • Edição Desktop</div>
   </div>
 </div>
 
@@ -6596,7 +6765,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.1.85';
+  const APP_VERSION = '4.1.90';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -6868,7 +7037,7 @@ cpPresentSources=function(){const sources=cpPresentSourcesBeforeClean();return s
     });
   }
 
-  // 3. PÁGINA COMPLETA DE CONFIGURAÇÕES (v4.1.85 · organizada em abas)
+  // 3. PÁGINA COMPLETA DE CONFIGURAÇÕES (v4.1.90 · organizada em abas)
   const CFG_NOTES_FALLBACK = [
     'Barra lateral com caminhão real: de lado (rodas girando e fumaça) com a barra aberta e de frente (logo FIBRASOL na placa) quando recolhida',
     'Farol pisca duas vezes bem rápido (sinal de luz alta) ao recolher a barra e a cada 10 segundos',
@@ -8827,7 +8996,7 @@ if(typeof original==='function')try{window.render()}catch(e){console.error('Rend
 <script id="fp-v390-aparencia-js">
 (function(){
   'use strict';
-  /* FrotaPro 4.1.85 · Aparência: temas, efeitos da barra lateral e personalização */
+  /* FrotaPro 4.1.90 · Aparência: temas, efeitos da barra lateral e personalização */
   var KEY='fp_look';
   var DEF={mode:'claro',accent:'#2866d8',side:'padrao',cards:'padrao',panels:'padrao',tables:'padrao',alerts:'padrao',header:'padrao',size:'m',caps:'normal',font:'padrao',radius:'arred',density:'confortavel',theme:'',s1:'',s2:'',s3:'',fx:'none',fxi:'m'};
   var AREAS=[['side','Barra lateral'],['cards','Cards'],['panels','Painéis do painel'],['tables','Tabelas'],['alerts','Avisos e balões'],['header','Cabeçalho']];
@@ -9822,7 +9991,7 @@ html[data-a-side="cor"] body .side.side .brandicon::before{display:none!importan
 </style>
 <style id="fp-v4185-fx">
 /* ==========================================================================
-   FrotaPro 4.1.85 · Efeitos animados da barra lateral + visual novo das Configurações
+   FrotaPro 4.1.90 · Efeitos animados da barra lateral + visual novo das Configurações
    ========================================================================== */
 @media screen{
 .fpfx{position:fixed;left:0;top:0;bottom:0;width:var(--fx-w,276px);overflow:hidden;pointer-events:none;z-index:-1;--fxc:#ffffff;--fxo:.85;opacity:var(--fxo);
@@ -12593,6 +12762,163 @@ html body #view .master-card .master-toggle-btn:active{transform:scale(.995)}
 html body #view .master-card .master-toggle-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 50%,transparent);outline-offset:-3px}
 html body #view .master-card .master-toggle-count{height:32px!important;min-width:44px!important;padding:0 12px!important;font-size:15px!important}
 @media(prefers-reduced-motion:reduce){html body #view .master-card .master-toggle-btn:hover::after,html body #view .master-card .master-toggle-btn:hover>span:first-child::before{animation:none!important}}
+</style><style id="fp-vx-v4186">html body #view .vx{display:flex;flex-direction:column;gap:18px}
+html body #view .vx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body #view .vx-k{position:relative;overflow:hidden;border-radius:20px;padding:18px 20px 16px;color:#fff;min-height:118px;box-shadow:0 18px 34px -18px rgba(15,42,85,.55);transition:transform .2s,box-shadow .2s}
+html body #view .vx-k:hover{transform:translateY(-2px);box-shadow:0 24px 40px -18px rgba(15,42,85,.6)}
+html body #view .vx-k.k1{background:linear-gradient(135deg,#0c2342,#1b4fa8)}
+html body #view .vx-k.k2{background:linear-gradient(135deg,#1f4fb8,#3b82f0)}
+html body #view .vx-k.k3{background:linear-gradient(135deg,#34478f,#6b7bd6)}
+html body #view .vx-k.k4{background:linear-gradient(135deg,#0b6b63,#17a898)}
+html body #view .vx-k.k5{background:linear-gradient(135deg,#8c2338,#d0485f)}
+html body #view .vx-k-ic{position:absolute;right:-10px;bottom:-14px;width:96px;height:96px;opacity:.16}
+html body #view .vx-k-ic svg{width:100%;height:100%}
+html body #view .vx-k-l{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.82}
+html body #view .vx-k-v{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.1;white-space:nowrap;color:#fff}
+html body #view .vx-k-n{font-size:12px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+html body #view .vx-card{background:#fbfcfe;border:1px solid #e1e8f3;border-radius:22px;padding:20px 22px;box-shadow:0 16px 36px -26px rgba(15,42,85,.45);position:relative;overflow:hidden}
+html body #view .vx-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#0f2a55,#2f6fe4 55%,rgba(47,111,228,0))}
+html body #view .vx-sect{display:flex;align-items:center;gap:10px;font-weight:800;color:#0c2342;font-size:15px;margin-bottom:14px}
+html body #view .vx-sect span{display:inline-grid;place-items:center;min-width:28px;height:24px;border-radius:8px;background:linear-gradient(135deg,#0f2a55,#2f6fe4);color:#fff;font-size:11px;letter-spacing:.06em}
+html body #view .vx-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+html body #view .vx-search{position:relative;flex:1 1 300px;min-width:240px}
+html body #view .vx-search>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#6a7f9d;pointer-events:none}
+html body #view .vx-search input{width:100%;height:46px;border-radius:13px;border:1px solid #cfdaee;background:#f6f9fd;padding:0 40px 0 42px;font:inherit;font-weight:600;color:#0c2342;box-sizing:border-box}
+html body #view .vx-search input:focus,html body #view .vx-bar select:focus{outline:0;border-color:#2f6fe4;box-shadow:0 0 0 4px rgba(47,111,228,.15);background:#fff}
+html body #view .vx-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;border:0;background:#e3ebf8;color:#33527f;display:grid;place-items:center;cursor:pointer;padding:0}
+html body #view .vx-x svg{width:13px;height:13px}
+html body #view .vx-x[hidden],html body #view .vx-clear[hidden]{display:none}
+html body #view .vx-bar select{height:46px;border-radius:13px;border:1px solid #cfdaee;background:#f6f9fd;padding:0 12px;font:inherit;font-weight:600;color:#0c2342;max-width:210px;min-width:150px}
+html body #view .vx-clear{height:46px;border-radius:13px;border:1px dashed #9db4d8;background:transparent;color:#2455a8;font-weight:700;padding:0 14px;cursor:pointer}
+html body #view .vx-clear:hover{background:#eaf1fc}
+html body #view .vx-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+html body #view .vx-chip{border:1px solid #cfdaee;background:#fff;color:#1f3a63;border-radius:999px;padding:7px 8px 7px 15px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .18s}
+html body #view .vx-chip b{background:#e8eef9;color:#33527f;border-radius:999px;font-size:11px;padding:2px 8px;min-width:18px;text-align:center}
+html body #view .vx-chip:hover{transform:translateY(-1px);border-color:#2f6fe4;color:#2f6fe4}
+html body #view .vx-chip.on{background:linear-gradient(135deg,#0f2a55,#2f6fe4);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(47,111,228,.7)}
+html body #view .vx-chip.on b{background:rgba(255,255,255,.22);color:#fff}
+html body #view .vx-scroll{overflow-x:auto;border:1px solid #e1e8f3;border-radius:16px;background:#fff}
+html body #view table.vxt{width:100%;min-width:0;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12.5px}
+html body #view table.vxt thead th{background:#0f2a55;color:#dfe9fb;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:13px 12px;white-space:nowrap;border:0;position:sticky;top:0;min-width:0;width:auto}
+html body #view table.vxt tbody td{padding:11px 12px;border:0;border-bottom:1px solid #edf1f8;color:#17243a;vertical-align:middle;white-space:nowrap;min-width:0;width:auto;background:transparent;height:auto}
+html body #view table.vxt tbody tr:nth-child(even) td{background:#f8fafd}
+html body #view table.vxt tbody tr{cursor:pointer;transition:background .15s}
+html body #view table.vxt tbody tr:hover td{background:#eaf1fd}
+html body #view table.vxt tbody tr:last-child td{border-bottom:0}
+html body #view table.vxt .l{text-align:left}html body #view table.vxt .r{text-align:right}html body #view table.vxt .c{text-align:center}
+html body #view .vx-ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #view .vx-n{font-variant-numeric:tabular-nums}
+html body #view .vx-n small{color:#7a8ba6;font-weight:600}
+html body #view .vx-b{font-weight:800;color:#0c2342}
+html body #view .vx-mut{color:#9aa9c0}
+html body #view .vx-num{font-weight:800;color:#1f56c4;font-size:13.5px;letter-spacing:.01em}
+html body #view .vx-sub{font-size:11px;color:#7a8ba6;font-weight:600;margin-top:3px;white-space:nowrap}
+html body #view .vx-ell em{font-style:normal;color:#2f6fe4;font-weight:800;margin:0 2px}
+html body #view .vx-pos{color:#0a7d55;font-weight:800}html body #view .vx-neg{color:#b52e3a;font-weight:800}
+html body #view .vx-pl{display:inline-flex;align-items:stretch;border:1.5px solid #1c2b45;border-radius:7px;overflow:hidden;background:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.05)}
+html body #view .vx-pl i{font-style:normal;background:linear-gradient(180deg,#1d4ed8,#2f6fe4);color:#fff;font-size:7px;font-weight:800;letter-spacing:.06em;display:grid;place-items:center;padding:0 5px}
+html body #view .vx-pl b{font:800 12px/1 "SF Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.07em;color:#101c30;padding:5px 7px}
+html body #view .vx-st{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 9px}
+html body #view .vx-st u{width:6px;height:6px;border-radius:50%;background:currentColor;text-decoration:none}
+html body #view .vx-st.ok{background:#e5f6ef;color:#08784e}html body #view .vx-st.run{background:#e4eeff;color:#1f56c4}html body #view .vx-st.off{background:#eef1f6;color:#6a7a92}
+html body #view .vx-st.run u::after{content:"";position:absolute}
+html body #view .vx-act{display:inline-flex;gap:6px}
+html body #view .vx-ib{width:32px;height:32px;border-radius:10px;border:1px solid #d3deef;background:#fff;color:#2455a8;display:grid;place-items:center;cursor:pointer;padding:0;transition:all .16s}
+html body #view .vx-ib svg{width:15px;height:15px}
+html body #view .vx-ib:hover{background:#2f6fe4;color:#fff;border-color:#2f6fe4;transform:translateY(-1px)}
+html body #view .vx-ib.bad{color:#b52e3a;border-color:#f1cdd2}html body #view .vx-ib.bad:hover{background:#d0485f;border-color:#d0485f;color:#fff}
+html body #view .vx-cat{font-weight:800;color:#0c2342}
+html body #view .vx-via{display:inline-block;background:#e4eeff;color:#1f56c4;border-radius:8px;padding:3px 8px;font-weight:800;font-size:11.5px}
+html body #view .vx-u{display:inline-block;font-size:9.5px;font-weight:800;border-radius:6px;padding:2px 6px;background:#eef1f6;color:#5a6b85;letter-spacing:.04em}
+html body #view .vx-u.lt{background:#dff5f1;color:#0b6b63}
+html body #view .vx-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:#5a6b85}
+html body #view .vx-foot b{color:#0c2342}
+html body #view .vx-tip{color:#8091ab}
+html body #view .vx-empty{text-align:center;padding:46px 20px;border:1px dashed #cbd8ee;border-radius:16px;background:#f8fafd}
+html body #view .vx-empty span{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#0f2a55,#2f6fe4);color:#fff;margin-bottom:12px}
+html body #view .vx-empty span svg{width:30px;height:30px}
+html body #view .vx-empty b{display:block;font-size:16px;color:#0c2342}html body #view .vx-empty p{margin:6px 0 14px;color:#6a7f9d}
+html body #view .vx-mixbar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#e8eef9;gap:2px}
+html body #view .vx-mixbar span{display:block;height:100%;min-width:4px;transition:width .4s}
+html body #view .vx-mixlg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
+html body #view .vx-mixlg span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#33527f;font-weight:600}
+html body #view .vx-mixlg u{width:10px;height:10px;border-radius:4px;text-decoration:none}
+html body #view .vx-mixlg b{color:#0c2342}html body #view .vx-mixlg em{font-style:normal;color:#8091ab;font-size:11.5px}
+@media(max-width:1100px){html body #view .vx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}html body #view table.vxt{min-width:980px}}
+@media(max-width:560px){html body #view .vx-kpis{grid-template-columns:1fr}html body #view .vx-bar select{max-width:none;flex:1 1 100%}}
+@media print{html body #view .vx-kpis,html body #view .vx-bar,html body #view .vx-chips,html body #view .vx-act,html body #view .vx-tip,html body #view .vx-mix{display:none!important}html body #view .vx-card{box-shadow:none;border:0}html body #view .vx-scroll{overflow:visible;border:0}html body #view table.vxt{font-size:9px}html body #view table.vxt thead th,html body #view table.vxt tbody td{padding:5px 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+html body #view .vxt-trips .w-via{width:17%}html body #view .vxt-trips .w-mot{width:16%}html body #view .vxt-trips .w-pla{width:13%}html body #view .vxt-trips .w-rot{width:21%}html body #view .vxt-trips .w-val{width:12%}html body #view .vxt-trips .w-exp{width:10%}html body #view .vxt-trips .w-res{width:11%}html body #view .vxt-trips .w-act{width:80px}
+html body #view .vxt-exp .e-dat{width:9%}html body #view .vxt-exp .e-via{width:8%}html body #view .vxt-exp .e-pla{width:11%}html body #view .vxt-exp .e-mot{width:12%}html body #view .vxt-exp .e-cat{width:15%}html body #view .vxt-exp .e-for{width:15%}html body #view .vxt-exp .e-qtd{width:8%}html body #view .vxt-exp .e-pre{width:9%}html body #view .vxt-exp .e-tot{width:10%}html body #view .vxt-exp .e-act{width:52px}
+html body #view table.vxt{min-width:0!important;width:100%!important;max-width:none!important}
+html body #view table.vxt th,html body #view table.vxt td{padding-left:9px!important;padding-right:9px!important;min-width:0!important}
+html body #view .vx-search input,html body #view .vx-search input#tripSearch,html body #view .vx-search input#expenseSearch{padding:0 40px 0 44px!important;height:46px!important;font-size:13.5px!important}
+html body #view .vx-bar select{font-size:13px!important;height:46px!important;padding:0 12px!important}
+html body #view table.vxt{table-layout:fixed!important}
+html body #view table.vxt .l{text-align:left!important}html body #view table.vxt .r{text-align:right!important}html body #view table.vxt .c{text-align:center!important}
+html body #view .vxt-exp .e-dat{width:8%}html body #view .vxt-exp .e-via{width:8%}html body #view .vxt-exp .e-pla{width:11%}html body #view .vxt-exp .e-mot{width:12%}html body #view .vxt-exp .e-cat{width:15%}html body #view .vxt-exp .e-for{width:14%}html body #view .vxt-exp .e-qtd{width:10%}html body #view .vxt-exp .e-pre{width:9%}html body #view .vxt-exp .e-tot{width:11%}
+html body #view table.vxt td.r{white-space:nowrap!important}
+
+html body #view .vx-fat{margin-left:6px;font-size:10.5px;color:#6a7f9d;font-weight:700}
+html body #view .vx-k{padding:18px 20px 18px;background-image:radial-gradient(circle at 105% -10%,rgba(255,255,255,.28),transparent 46%),radial-gradient(circle at -10% 120%,rgba(255,255,255,.12),transparent 40%)}
+html body #view .vx-k.k1{background-color:#0c2342;background-image:radial-gradient(circle at 105% -10%,rgba(120,170,255,.4),transparent 46%),linear-gradient(135deg,#0c2342,#1b4fa8)}
+html body #view .vx-k:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+html body #view .vx-k-tile{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 20px -8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+html body #view .vx-k-tile svg{width:24px;height:24px;color:#fff;stroke-width:1.9;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+html body #view .vx-k-ic{opacity:.09;right:-18px;bottom:-26px;width:120px;height:120px}
+html body #view .vx-k-spark{position:absolute;right:18px;bottom:16px;display:flex;align-items:flex-end;gap:4px;height:26px}
+html body #view .vx-k-spark s{display:block;width:5px;border-radius:3px;background:rgba(255,255,255,.32);text-decoration:none}
+html body #view .vx-k-spark s:nth-child(1){height:30%}html body #view .vx-k-spark s:nth-child(2){height:55%}html body #view .vx-k-spark s:nth-child(3){height:40%}html body #view .vx-k-spark s:nth-child(4){height:75%}html body #view .vx-k-spark s:nth-child(5){height:60%}html body #view .vx-k-spark s:nth-child(6){height:90%}html body #view .vx-k-spark s:nth-child(7){height:100%;background:rgba(255,255,255,.7)}
+html body #view .vx-k-ic{display:none}
+html body #view .vx-k-n{max-width:calc(100% - 70px)}
+
+html body #view .vx-k-spark{display:none}
+html body #view .vx-k{min-height:132px}
+html body #view .vx-k-tile{width:40px;height:40px;border-radius:13px;right:14px;top:14px}
+html body #view .vx-k-tile svg{width:21px;height:21px}
+html body #view .vx-k-v{margin:20px 0 6px;font-size:25px}
+html body #view .vx-k-n{max-width:none}
+
+html body #view .vx-k{min-height:158px;padding:18px 20px 0;isolation:isolate}
+html body #view .vx-k-ic{display:block!important;position:absolute;right:-14px;top:28px;width:130px;height:130px;opacity:.1;transform:rotate(-8deg);z-index:0}
+html body #view .vx-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+html body #view .vx-orb.o1{width:150px;height:150px;right:-40px;top:-60px;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 65%)}
+html body #view .vx-orb.o2{width:120px;height:120px;left:-30px;bottom:-50px;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
+html body #view .vx-k:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:vxShine 5.5s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes vxShine{0%,62%{left:-60%}100%{left:130%}}
+html body #view .vx-k-tile{z-index:3;width:50px;height:50px;border-radius:17px;right:16px;top:14px;background:linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 55%,rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.55);box-shadow:0 14px 24px -10px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(0,0,0,.12)}
+html body #view .vx-k-tile svg{width:25px;height:25px}
+html body #view .vx-ring{position:absolute;inset:-7px;border-radius:21px;border:1.5px solid rgba(255,255,255,.35)}
+html body #view .vx-ring:after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;border:1.5px solid rgba(255,255,255,.55);animation:vxPulse 2.6s ease-out infinite}
+@keyframes vxPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+html body #view .vx-k-l,html body #view .vx-k-v,html body #view .vx-k-n{position:relative;z-index:3}
+html body #view .vx-k-v{margin:16px 0 4px;font-size:26px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+html body #view .vx-k-chart{position:relative;height:42px;margin:6px -20px 0;z-index:1}
+html body #view .vx-spark{position:absolute;inset:0;width:100%;height:100%}
+html body #view .vx-dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3),0 0 14px rgba(255,255,255,.9)}
+html body #view .vx-dot:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:vxPulse 2s ease-out infinite}
+html body #view .vx-k{background-image:none}
+html body #view .vx-k.k1{background:linear-gradient(135deg,#0a1d3a,#1b52b0 70%,#2f7be8)}
+html body #view .vx-k.k2{background:linear-gradient(135deg,#1c46b0,#2f7be8 65%,#58a6ff)}
+html body #view .vx-k.k3{background:linear-gradient(135deg,#2f3d92,#6a62d8 65%,#8f86f0)}
+html body #view .vx-k.k4{background:linear-gradient(135deg,#075b62,#12a38f 65%,#34d3b0)}
+html body #view .vx-k.k5{background:linear-gradient(135deg,#7d1d33,#d0485f 65%,#ee7a8c)}
+@media(prefers-reduced-motion:reduce){html body #view .vx-k:after,html body #view .vx-ring:after,html body #view .vx-dot:after{animation:none}}
+html body #view .vx-k-v{font-size:23px}
+
+html body #view .vx-k-chart,html body #view .vx-k-spark{display:none!important}
+html body #view .vx-trail{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+html body #view .vx-trail path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+html body #view .vx-trail .base{stroke:rgba(255,255,255,.2);stroke-width:1.6}
+html body #view .vx-trail .hl{stroke:rgba(255,255,255,.85);stroke-width:2.4;opacity:0;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
+html body #view .vx-k-tile{transition:box-shadow .3s,transform .3s}
+html body #view .vx-k-tile.hit{transform:scale(1.07);box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 26px 4px rgba(255,255,255,.55),inset 0 1.5px 0 rgba(255,255,255,.8)}
+html body #view .vx-k{padding-bottom:18px}
+
+html body #view .vx-k-ic{z-index:2!important;transition:opacity .35s,transform .35s,filter .35s}
+html body #view .vx-k-ic.hit{opacity:.34!important;transform:rotate(-8deg) scale(1.06);filter:drop-shadow(0 0 14px rgba(255,255,255,.8))}
+html body #view .vx-k-tile.hit{transform:none;box-shadow:0 14px 24px -10px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(0,0,0,.12)}
+html body #view .vx-trail{-webkit-mask-image:linear-gradient(90deg,#000 52%,rgba(0,0,0,.35) 68%,transparent 82%);mask-image:linear-gradient(90deg,#000 52%,rgba(0,0,0,.35) 68%,transparent 82%)}
 </style>
 
 

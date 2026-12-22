@@ -1,12 +1,7 @@
 {
-  "version": "4.1.85",
+  "version": "4.1.90",
   "releaseDate": "2026-12-21",
   "notes": [
-    "Configurações redesenhadas em abas: Perfil, Aparência, Sistema e Dados e app",
-    "Cabeçalho novo com as cores do tema, efeito animado, indicadores e caminhão na estrada",
-    "Menu lateral em linha do tempo que acompanha a rolagem com efeito de queda e balanço",
-    "32 temas prontos em 4 categorias, com botão 'Ver todos' para não poluir",
-    "7 efeitos animados para a barra lateral (aurora, rede, estrada, brilho, ondas, neon e estrelas) com intensidade ajustável",
-    "Correção dos temas bagunçados e dos controles de aparência que não faziam nada"
+    "Cards de Viagens e Despesas: o trajeto agora passa por trás do desenho grande de fundo, e o desenho acende quando o brilho chega"
   ]
 }
