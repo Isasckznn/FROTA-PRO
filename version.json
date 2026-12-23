@@ -1,10 +1,7 @@
 {
-  "version": "4.2.11",
-  "releaseDate": "2026-12-22",
+  "version": "4.2.13",
+  "releaseDate": "2026-12-23",
   "notes": [
-    "Efeito do tema agora aparece também no fundo dos dois painéis gerenciais; Clássico Pro com os mesmos ícones do Central",
-    "Clássico Pro mais compacto: conteúdo centralizado, módulos em 2 colunas e últimas viagens em lista enxuta",
-    "Dois modelos de Painel gerencial: Central (tela única) e Clássico Pro (módulos lado a lado no estilo novo), com seletor no topo do painel",
-    "Painel gerencial redesenhado: central única, sem números repetidos, com crescimento, gráfico de 6 meses clicável e composição das despesas"
+    "Painel gerencial: balão sobre o seletor de mês removido; o período agora se identifica como \"Faturamento\""
   ]
 }

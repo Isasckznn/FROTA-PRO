@@ -5455,7 +5455,7 @@ function dashboard(){
   return `<section class="fp-dashboard fpx fpc">${fpPageFx()}
  <div class="fpx-hero">
   ${head('Painel gerencial',`Acompanhamento financeiro e operacional da frota<b class="fpx-sp"> · ${mesTxt} de ${anoTxt}</b>`,`${dashSwitch()}<button class="primary" onclick="openTrip()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova viagem</button>`)}
-  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt"><small>Período</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button><span>Por data de faturamento da viagem</span></div>
+  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt" title="Por data de faturamento da viagem"><small>Faturamento</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button></div>
   <div class="fpx-kpis">
    ${kpi('trips','Viagens faturadas',ts.length,'trips','No período selecionado',prevRows.length)}
    ${kpi('revenue','Receita faturada',money(revenue),'revenue','Média de '+money(avgRevenue)+' por viagem',money(prev.revenue))}
@@ -5482,7 +5482,7 @@ function dashboard(){
  return `<section class="fp-dashboard fpx">${fpPageFx()}
  <div class="fpx-hero">
   ${head('Painel gerencial',`Acompanhamento financeiro e operacional da frota<b class="fpx-sp"> · ${mesTxt} de ${anoTxt}</b>`,`${dashSwitch()}<button class="primary" onclick="openTrip()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova viagem</button>`)}
-  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt"><small>Período</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button><span>Por data de faturamento da viagem</span></div>
+  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt" title="Por data de faturamento da viagem"><small>Faturamento</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button></div>
   <div class="fpx-kpis">
    ${kpi('result','Resultado do período',money(result),'balance',result>=0?'Receita acima das despesas':'Despesas acima da receita',money(prev.revenue-prev.expenses))}
    ${kpi('revenue','Receita faturada',money(revenue),'revenue','Média de '+money(avgRevenue)+' por viagem',money(prev.revenue))}
@@ -6891,7 +6891,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.11';
+  const APP_VERSION = '4.2.13';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -10871,7 +10871,7 @@ html body #view .fpx-money li.fpx-catlink:hover span{text-decoration:underline;t
 html body #view .fpx-money li.fpx-catlink:active{transform:scale(.985);transition-duration:.08s;background:#ffffff1f}
 html[data-a-side="claro"] body #view .fpx-money li.fpx-catlink:hover{background:#14325a10}
 
-/* ===== v4.2.11 · barra de comando do painel (período, modelo e ações) ===== */
+/* ===== v4.2.13 · barra de comando do painel (período, modelo e ações) ===== */
 html body #view .fpx .fpx-hero{column-gap:14px!important}
 html body #view .fpx .fpx-hero>.fpx-nav,html body #view .fpx .head>.actions{position:relative;min-height:72px;padding:10px!important;border-radius:22px!important;border:1px solid #ffffff26!important;background:linear-gradient(180deg,#ffffff18,#ffffff08)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 36px -24px #000d,inset 0 1px #ffffff2e}
 html body #view .fpx .fpx-hero>.fpx-nav{gap:10px!important}
@@ -13606,6 +13606,34 @@ html body .fp-dialog .fp-dlg-note::before,html body .fp-dialog .fp-dlg-note::aft
 html body .fp-dialog .fp-dlg-note-t small{font-size:12.5px!important;font-weight:500!important;line-height:1.35;color:var(--d-muted)!important}
 @media(max-width:440px){html body .fp-dialog .fp-dlg-note{margin:18px 0 0!important}}
 @media(prefers-reduced-motion:reduce){.fp-dlg-lock{animation:none}}
+</style><style id="fp-v4212-painel">/* 4.2.13 · barra de período do Painel (Central): etiqueta flutuante + vida */
+html body #view .fpx .fpx-hero>.fpx-nav{flex-wrap:nowrap;min-width:0}
+html body #view .fpx .fpx-nav .fpx-period{flex:0 0 auto}
+html body #view .fpx .fpx-nav .fpx-month{flex:0 0 auto;min-width:max-content}
+html body #view .fpx .fpx-nav .fpx-today{flex:0 0 auto}
+@container (min-width:1341px){
+ html body #view .fpx .fpx-hero>.fpx-nav>span{position:absolute!important;top:-15px!important;right:18px!important;left:auto!important;margin:0!important;display:inline-flex!important;align-items:center;height:26px;padding:0 12px!important;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#cfe0fa;border-radius:99px;background:linear-gradient(180deg,#1b3f78,#10305f)!important;border:1px solid #ffffff33!important;box-shadow:0 8px 16px -8px #000b;z-index:3}
+}
+@container (max-width:1340px){
+ html body #view .fpx .fpx-hero>.fpx-nav{flex-wrap:wrap}
+}
+/* ===== vida ===== */
+html body #view .fpx .fpx-hero>.fpx-nav::after,html body #view .fpx .head>.actions::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:fpxBarShine 7s ease-in-out infinite}
+html body #view .fpx .head>.actions::after{animation-delay:3.5s}
+@keyframes fpxBarShine{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
+html body #view .fpx .fpx-nav .fpx-mi{position:relative}
+html body #view .fpx .fpx-nav .fpx-mi::after{content:"";position:absolute;inset:-3px;border-radius:16px;border:2px solid color-mix(in srgb,var(--fp-a,#2866d8) 70%,#fff);animation:fpxRing 2.8s ease-out infinite;pointer-events:none}
+@keyframes fpxRing{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+html body #view .fpx .fpx-today i{position:relative}
+html body #view .fpx .fpx-today i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #34d399;animation:fpxRing 1.9s ease-out infinite}
+html body #view .fpx .fpx-nav .fpx-period>button svg{transition:transform .2s}
+html body #view .fpx .fpx-nav .fpx-pv:hover svg{transform:translateX(-3px)}
+html body #view .fpx .fpx-nav .fpx-pn:hover svg{transform:translateX(3px)}
+html body #view .fpx .fpx-nav .fpx-mt b i{background:linear-gradient(90deg,#9ec4ff,#fff,#9ec4ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:normal}
+html body #view .fpx .head .actions button.primary::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:fpxBtnShine 4.8s ease-in-out infinite}
+@keyframes fpxBtnShine{0%,60%{left:-60%}100%{left:140%}}
+html body #view .fpx .fp-model-switch button.on{box-shadow:0 8px 16px -8px #000a,0 0 0 3px rgba(255,255,255,.1)!important}
+@media(prefers-reduced-motion:reduce){html body #view .fpx *::after{animation:none!important}}
 </style>
 
 
