@@ -5331,7 +5331,7 @@ $('#today').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',mon
 function head(t,d,buttons=''){return `<div class="head"><div><h1>${t}</h1><p>${d}</p></div><div class="actions">${buttons}</div></div>`}
 function dashboardIcon(key){const p={trips:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',delivery:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/>',revenue:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',expenses:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/><path d="m15 17 2 2 4-4"/>',balance:'<path d="M3 17l6-6 4 3 8-9"/><path d="M15 5h6v6"/>',distance:'<path d="M4 19 19 4M7 4h12v12"/><circle cx="5" cy="19" r="2"/>',average:'<path d="M4 18V6m0 12h16M7 14l4-4 3 2 5-6"/>',fleet:'<path d="M2 7h13v11H2zM15 11h4l3 4v3h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M4 10h8M4 13h6"/>',route:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',income:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10m4-7H10a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p[key]||p.trips}</svg>`}
 function stat(l,v,i,n,c=''){return `<div class="card stat-card"><div class="statlabel"><span>${l}</span><span class="staticon stat-icon icon-${i}">${dashboardIcon(i)}</span></div><div class="statvalue ${c}">${v}</div><div class="statnote">${n}</div><span class="stat-accent" aria-hidden="true"></span></div>`}
-function render(){let names={custos:'Custo por veículo',dashboard:'Painel gerencial',viagens:'Viagens',despesas:'Despesas das viagens',rh:'Controle RH · Chapas e diárias',cadastros:'Cadastros',relatorios:'Relatórios gerenciais',backup:'Backup e restauração',configuracoes:'Configurações'};if(!names[page])page='dashboard';$('#crumb').textContent=names[page];let v=$('#view');v.innerHTML=({custos:cpPage,dashboard:dashboard,viagens:tripsPage,despesas:expensesPage,rh:rhPage,cadastros:registerPage,relatorios:reportsPage,backup:backupPage,configuracoes:typeof settingsPage==='function'?settingsPage:dashboard})[page]();if(typeof afterRenderSettings==='function'&&page==='configuracoes')afterRenderSettings();}
+function render(){let names={custos:'Custo por veículo',dashboard:'Painel gerencial',viagens:'Viagens',despesas:'Despesas das viagens',rh:'Controle RH · Chapas e diárias',cadastros:'Cadastros',relatorios:'Relatórios gerenciais',backup:'Backup e restauração',configuracoes:'Configurações'};if(!names[page])page='dashboard';$('#crumb').innerHTML='<span class="cr-root">FrotaPro</span><span class="cr-sep">›</span><span class="cr-cur">'+(page==='dashboard'?'Início':names[page])+'</span>';let v=$('#view');v.innerHTML=({custos:cpPage,dashboard:dashboard,viagens:tripsPage,despesas:expensesPage,rh:rhPage,cadastros:registerPage,relatorios:reportsPage,backup:backupPage,configuracoes:typeof settingsPage==='function'?settingsPage:dashboard})[page]();if(typeof afterRenderSettings==='function'&&page==='configuracoes')afterRenderSettings();}
 function fpOpenExpenses(cat){
   const ym=dashMonth||month();
   go('despesas');
@@ -5383,10 +5383,11 @@ function fpPageNet(){
 }
 function dashModel(){try{return localStorage.getItem('fp_dash_model')==='classico'?'classico':'central'}catch(e){return 'central'}}
 function fpSetDashModel(m){try{localStorage.setItem('fp_dash_model',m==='classico'?'classico':'central')}catch(e){}render()}
-function dashSwitch(){const m=dashModel();return `<div class="fp-model-switch" role="group" aria-label="Modelo do painel"><em>Modelo</em><button type="button" class="${m==='central'?'on':''}" aria-pressed="${m==='central'}" title="Painel Central: visão imersiva em tela única" onclick="fpSetDashModel('central')">Central</button><button type="button" class="${m==='classico'?'on':''}" aria-pressed="${m==='classico'}" title="Painel Clássico Pro: módulos lado a lado" onclick="fpSetDashModel('classico')">Clássico Pro</button></div>`}
+function dashSwitch(){const m=dashModel();const ic1='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><rect x="13" y="14" width="8" height="6" rx="2"/></svg>',ic2='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>';return `<div class="fp-model-switch" role="group" aria-label="Modelo do painel"><em>Modelo</em><button type="button" class="${m==='central'?'on':''}" aria-pressed="${m==='central'}" title="Painel Central: visão imersiva em tela única" onclick="fpSetDashModel('central')">${ic1}Central</button><button type="button" class="${m==='classico'?'on':''}" aria-pressed="${m==='classico'}" title="Painel Clássico Pro: módulos lado a lado" onclick="fpSetDashModel('classico')">${ic2}Clássico Pro</button></div>`}
 function dashboard(){
  // O mês do painel segue a DATA DE FATURAMENTO da viagem; despesas vinculadas acompanham a viagem.
  const period=dashMonth||month();
+ const mesTxt=(()=>{try{const d=new Date(+period.slice(0,4),+period.slice(5,7)-1,1);const n=d.toLocaleDateString('pt-BR',{month:'long'});return n.charAt(0).toUpperCase()+n.slice(1)}catch(e){return period}})(),anoTxt=String(period).slice(0,4);
  const billingDate=t=>String(t.dataFaturamento||t.saida||'');
  const ts=db.viagens.filter(t=>billingDate(t).startsWith(period));
  const expenses=ts.flatMap(t=>(t.despesas||[]).map(e=>({...e,tripId:t.id,tripName:t.numero||t.destino,placa:t.placa,motorista:t.motorista})));
@@ -5453,8 +5454,8 @@ function dashboard(){
   const ph=(ico,t,s,extra='')=>`<header><span class="fpc-ico${ico==='trips'||ico==='fleet'?' tk':''}">${ico==='trips'||ico==='fleet'?truck:dashboardIcon(ico)}</span><div><h3>${t}</h3><small>${s}</small></div>${extra}</header>`;
   return `<section class="fp-dashboard fpx fpc">${fpPageFx()}
  <div class="fpx-hero">
-  ${head('Painel gerencial','Acompanhamento financeiro e operacional da frota.',`<button class="primary" onclick="openTrip()">＋ Nova viagem</button>`)}
-  <div class="fpx-nav"><button aria-label="Mês anterior" onclick="dashMonth='${passo(-1)}';render()">‹</button><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onchange="dashMonth=this.value;render()"><button aria-label="Próximo mês" onclick="dashMonth='${passo(1)}';render()">›</button><button onclick="dashMonth=month();render()">Mês atual</button><span>Por data de faturamento da viagem</span>${dashSwitch()}</div>
+  ${head('Painel gerencial',`Acompanhamento financeiro e operacional da frota<b class="fpx-sp"> · ${mesTxt} de ${anoTxt}</b>`,`${dashSwitch()}<button class="primary" onclick="openTrip()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova viagem</button>`)}
+  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt"><small>Período</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button><span>Por data de faturamento da viagem</span></div>
   <div class="fpx-kpis">
    ${kpi('trips','Viagens faturadas',ts.length,'trips','No período selecionado',prevRows.length)}
    ${kpi('revenue','Receita faturada',money(revenue),'revenue','Média de '+money(avgRevenue)+' por viagem',money(prev.revenue))}
@@ -5480,8 +5481,8 @@ function dashboard(){
  }
  return `<section class="fp-dashboard fpx">${fpPageFx()}
  <div class="fpx-hero">
-  ${head('Painel gerencial','Acompanhamento financeiro e operacional da frota.',`<button class="primary" onclick="openTrip()">＋ Nova viagem</button>`)}
-  <div class="fpx-nav"><button aria-label="Mês anterior" onclick="dashMonth='${passo(-1)}';render()">‹</button><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onchange="dashMonth=this.value;render()"><button aria-label="Próximo mês" onclick="dashMonth='${passo(1)}';render()">›</button><button onclick="dashMonth=month();render()">Mês atual</button><span>Por data de faturamento da viagem</span>${dashSwitch()}</div>
+  ${head('Painel gerencial',`Acompanhamento financeiro e operacional da frota<b class="fpx-sp"> · ${mesTxt} de ${anoTxt}</b>`,`${dashSwitch()}<button class="primary" onclick="openTrip()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova viagem</button>`)}
+  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt"><small>Período</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button><span>Por data de faturamento da viagem</span></div>
   <div class="fpx-kpis">
    ${kpi('result','Resultado do período',money(result),'balance',result>=0?'Receita acima das despesas':'Despesas acima da receita',money(prev.revenue-prev.expenses))}
    ${kpi('revenue','Receita faturada',money(revenue),'revenue','Média de '+money(avgRevenue)+' por viagem',money(prev.revenue))}
@@ -6890,7 +6891,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.10';
+  const APP_VERSION = '4.2.11';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -10869,6 +10870,91 @@ html body #view .fpx-money li.fpx-catlink:hover{background:#ffffff12;transform:t
 html body #view .fpx-money li.fpx-catlink:hover span{text-decoration:underline;text-underline-offset:3px}
 html body #view .fpx-money li.fpx-catlink:active{transform:scale(.985);transition-duration:.08s;background:#ffffff1f}
 html[data-a-side="claro"] body #view .fpx-money li.fpx-catlink:hover{background:#14325a10}
+
+/* ===== v4.2.11 · barra de comando do painel (período, modelo e ações) ===== */
+html body #view .fpx .fpx-hero{column-gap:14px!important}
+html body #view .fpx .fpx-hero>.fpx-nav,html body #view .fpx .head>.actions{position:relative;min-height:72px;padding:10px!important;border-radius:22px!important;border:1px solid #ffffff26!important;background:linear-gradient(180deg,#ffffff18,#ffffff08)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 36px -24px #000d,inset 0 1px #ffffff2e}
+html body #view .fpx .fpx-hero>.fpx-nav{gap:10px!important}
+html body #view .fpx .head>.actions{gap:10px!important}
+html body #view .fpx .head>.actions>*{order:1}
+html body #view .fpx .head>.actions>.fp-model-switch{order:0;margin:0 auto 0 0!important}
+html body #view .fpx .head>.actions>.primary{order:3}
+html body #view .fpx .head>.actions>#fpCompareBtn{order:2}
+/* período */
+html body #view .fpx .fpx-period{display:flex;align-items:center;gap:4px;padding:5px;border-radius:18px;background:#06142a73;box-shadow:inset 0 0 0 1px #ffffff1f}
+html body #view .fpx .fpx-nav .fpx-period>button{display:grid;place-items:center;width:42px;min-height:42px!important;height:42px;padding:0!important;border-radius:14px!important;background:#ffffff10!important;border:0!important;color:#fff!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s}
+html body #view .fpx .fpx-period svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html body #view .fpx .fpx-nav .fpx-period>button:hover{background:var(--fp-a,#2866d8)!important;box-shadow:0 10px 18px -8px var(--fp-a,#2866d8);transform:translateY(-2px)}
+html body #view .fpx .fpx-nav .fpx-period>button:active{transform:scale(.88);transition-duration:.07s}
+html body #view .fpx .fpx-month{position:relative;display:flex;align-items:center;gap:12px;min-width:206px;padding:4px 18px 4px 5px;border-radius:15px;cursor:pointer;transition:background .2s,box-shadow .2s;overflow:hidden}
+html body #view .fpx .fpx-month:hover{background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff2e}
+html body #view .fpx .fpx-month:active{background:#ffffff1c}
+html body #view .fpx .fpx-mi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--fp-a,#2866d8) 65%,#fff),var(--fp-a2,#1d4fa8));box-shadow:0 12px 18px -10px var(--fp-a,#2866d8),inset 0 1px #ffffff55}
+html body #view .fpx .fpx-mi svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body #view .fpx .fpx-mt{display:grid;gap:1px;line-height:1.1}
+html body #view .fpx .fpx-mt small{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9fb6d8}
+html body #view .fpx .fpx-mt b{font-size:19px;font-weight:900;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+html body #view .fpx .fpx-mt b i{font-style:normal;font-weight:600;color:#9fb6d8;margin-left:7px;font-size:16px}
+html body #view .fpx .fpx-month input#fpDashMonth{position:absolute;inset:0;width:100%;height:100%;min-height:0!important;margin:0;padding:0!important;opacity:0;cursor:pointer;border:0!important;background:transparent!important}
+html body #view .fpx .fpx-nav .fpx-today{display:inline-flex;align-items:center;gap:9px;height:46px;min-height:46px!important;padding:0 18px!important;border-radius:15px!important;font-size:13px!important;font-weight:800;color:#fff!important;background:#ffffff10!important;border:1px solid #ffffff26!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s,border-color .2s}
+html body #view .fpx .fpx-today i{width:8px;height:8px;border-radius:50%;background:#8aa4cc;transition:background .2s,box-shadow .2s}
+html body #view .fpx .fpx-today:hover{transform:translateY(-2px);background:#ffffff1c!important;border-color:color-mix(in srgb,var(--fp-a,#2866d8) 60%,#fff)!important}
+html body #view .fpx .fpx-today:active{transform:scale(.95);transition-duration:.07s}
+html body #view .fpx .fpx-today.is-now{border-color:#34d3994d!important;color:#a7f3d0!important;background:#10b9811a!important;cursor:default}
+html body #view .fpx .fpx-today.is-now i{background:#34d399;box-shadow:0 0 0 4px #34d39926,0 0 12px #34d399}
+/* modelo (segmentado) */
+html body #view .fpx .fp-model-switch{display:inline-flex;align-items:center;gap:3px;padding:4px;border-radius:17px;background:#06142a73;box-shadow:inset 0 0 0 1px #ffffff1f}
+html body #view .fpx .fp-model-switch em{display:none}
+html body #view .fpx .fp-model-switch button:not(#_):not(#__){display:inline-flex;align-items:center;gap:8px;height:40px;min-height:0!important;margin:0;padding:0 16px!important;border-radius:13px!important;border:0!important;font-size:12.5px;font-weight:800;color:#c3d6f3!important;background:transparent!important;box-shadow:none!important;transition:background .25s,color .25s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+html body #view .fpx .fp-model-switch button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body #view .fpx .fp-model-switch button:not(#_):not(#__):hover{background:#ffffff1a!important;color:#fff!important}
+html body #view .fpx .fp-model-switch button:not(#_):not(#__):active{transform:scale(.94)}
+html body #view .fpx .fp-model-switch button.on:not(#_):not(#__){background:linear-gradient(180deg,#fff,#d9e6f9)!important;color:#0a1a33!important;box-shadow:0 10px 18px -8px #000b,inset 0 -2px 0 #0a1a331a!important}
+/* ações */
+html body #view .fpx .head .actions :is(#fpPanelBtn,#fpCompareBtn,.primary){display:inline-flex;align-items:center;gap:10px;height:46px;min-height:46px!important;margin:0!important;padding:0 18px!important;border-radius:15px!important;font-size:13px;font-weight:800;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .25s,border-color .2s}
+html body #view .fpx .head .actions :is(#fpPanelBtn,#fpCompareBtn):hover{transform:translateY(-2px);background:#ffffff1f!important;border-color:color-mix(in srgb,var(--fp-a,#2866d8) 60%,#fff)!important;box-shadow:0 14px 22px -16px #000}
+html body #view .fpx .head .actions :is(#fpPanelBtn,#fpCompareBtn,.primary):active{transform:scale(.95);transition-duration:.07s}
+html body #view .fpx #fpCompareBtn i{position:relative;flex:none;width:36px;height:21px;border-radius:21px;background:#ffffff33;box-shadow:inset 0 0 0 1px #ffffff26;transition:background .25s,box-shadow .25s}
+html body #view .fpx #fpCompareBtn i::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0006;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+html body.fp-compare-on #view .fpx #fpCompareBtn i{background:var(--fp-a,#2866d8);box-shadow:0 0 14px color-mix(in srgb,var(--fp-a,#2866d8) 70%,transparent)}
+html body.fp-compare-on #view .fpx #fpCompareBtn i::after{transform:translateX(15px)}
+html body.fp-compare-on #view .fpx #fpCompareBtn{border-color:color-mix(in srgb,var(--fp-a,#2866d8) 70%,#fff)!important}
+html body #view .fpx .head .actions .primary{position:relative;overflow:hidden;color:#fff!important;border:1px solid #ffffff55!important;background:linear-gradient(135deg,color-mix(in srgb,var(--fp-a,#2866d8) 72%,#fff),var(--fp-a,#2866d8) 55%,var(--fp-a2,#1d4fa8))!important;box-shadow:0 16px 28px -12px var(--fp-a,#2866d8),inset 0 1px #ffffff66}
+html body #view .fpx .head .actions .primary svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+html body #view .fpx .head .actions .primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,#ffffff55,transparent);transform:skewX(-18deg);transition:left .6s ease}
+html body #view .fpx .head .actions .primary:hover{transform:translateY(-3px);box-shadow:0 22px 34px -14px var(--fp-a,#2866d8),inset 0 1px #ffffff77}
+html body #view .fpx .head .actions .primary:hover::after{left:120%}
+html body #view .fpx .head .actions .primary:hover svg{transform:rotate(90deg)}
+/* título: subtítulo com período e breadcrumb do topo */
+html body #view .fpx .head p b.fpx-sp{color:#fff;font-weight:700;-webkit-text-fill-color:#fff}
+html body header.top #crumb .cr-root{opacity:.62;font-weight:600}
+html body header.top #crumb .cr-sep{margin:0 9px;opacity:.4;font-weight:400}
+html body header.top #crumb .cr-cur{font-weight:800}
+/* telas menores: empilha as duas cápsulas */
+@container (max-width:1340px){
+ html body #view .fpx .fpx-hero>.fpx-nav{grid-column:1/-1!important;grid-row:2!important;flex-wrap:wrap}
+ html body #view .fpx .head>.actions{grid-column:1/-1!important;grid-row:3!important;flex-wrap:wrap;justify-content:flex-start}
+ html body #view .fpx .head>.actions>.fp-model-switch{margin:0 auto 0 0!important}
+ html body #view .fpx .fpx-hero>.fpx-nav>span{position:static!important;display:inline-flex!important;align-items:center;margin-left:auto!important;padding:8px 14px!important;font-size:12px;font-weight:700;color:#b4c8e6;border-radius:99px;background:#ffffff0f;border:1px solid #ffffff22}
+}
+@container (max-width:620px){
+ html body #view .fpx .fpx-hero>.fpx-nav>span{display:none!important}
+ html body #view .fpx .fpx-period{width:100%}
+ html body #view .fpx .fpx-month{flex:1;min-width:0}
+ html body #view .fpx .head>.actions>*{flex:1 1 auto;justify-content:center}
+}
+/* barra clara */
+html[data-a-side="claro"] body #view .fpx .fpx-hero>.fpx-nav,html[data-a-side="claro"] body #view .fpx .head>.actions{background:linear-gradient(180deg,#ffffffd9,#ffffff99)!important;border-color:#14325a29!important;box-shadow:0 18px 30px -22px #14325a66,inset 0 1px #fff}
+html[data-a-side="claro"] body #view .fpx :is(.fpx-period,.fp-model-switch){background:#14325a0d;box-shadow:inset 0 0 0 1px #14325a1f}
+html[data-a-side="claro"] body #view .fpx .fpx-mt b{color:#10264a}
+html[data-a-side="claro"] body #view .fpx .fpx-mt small,html[data-a-side="claro"] body #view .fpx .fpx-mt b i{color:#5d7089}
+html[data-a-side="claro"] body #view .fpx .fpx-nav .fpx-period>button{background:#14325a14!important;color:#1b3157!important}
+html[data-a-side="claro"] body #view .fpx .fpx-nav .fpx-today{color:#1b3157!important;background:#14325a0d!important;border-color:#14325a2e!important}
+html[data-a-side="claro"] body #view .fpx .fp-model-switch button:not(#_):not(#__){color:#1b3157!important}
+html[data-a-side="claro"] body #view .fpx .fp-model-switch button.on:not(#_):not(#__){background:var(--fp-a,#2866d8)!important;color:#fff!important}
+html[data-a-side="claro"] body #view .fpx .head .actions :is(#fpPanelBtn,#fpCompareBtn){color:#1b3157!important;background:#14325a0d!important;border-color:#14325a2e!important}
+html[data-a-side="claro"] body #view .fpx #fpCompareBtn i{background:#14325a33}
+html[data-a-side="claro"] body #view .fpx .head p b.fpx-sp{color:#1b3157;-webkit-text-fill-color:#1b3157}
 </style>
 <script>
 (function(){
