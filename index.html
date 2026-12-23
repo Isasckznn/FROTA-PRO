@@ -5329,9 +5329,43 @@ function go(p){page=p;$$('.nav button').forEach(b=>b.classList.toggle('active',b
 $$('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 $('#today').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
 function head(t,d,buttons=''){return `<div class="head"><div><h1>${t}</h1><p>${d}</p></div><div class="actions">${buttons}</div></div>`}
-function dashboardIcon(key){const p={trips:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',revenue:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',expenses:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/><path d="m15 17 2 2 4-4"/>',balance:'<path d="M3 17l6-6 4 3 8-9"/><path d="M15 5h6v6"/>',distance:'<path d="M4 19 19 4M7 4h12v12"/><circle cx="5" cy="19" r="2"/>',average:'<path d="M4 18V6m0 12h16M7 14l4-4 3 2 5-6"/>',fleet:'<path d="M2 7h13v11H2zM15 11h4l3 4v3h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M4 10h8M4 13h6"/>',route:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',income:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10m4-7H10a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p[key]||p.trips}</svg>`}
+function dashboardIcon(key){const p={trips:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',delivery:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/>',revenue:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',expenses:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/><path d="m15 17 2 2 4-4"/>',balance:'<path d="M3 17l6-6 4 3 8-9"/><path d="M15 5h6v6"/>',distance:'<path d="M4 19 19 4M7 4h12v12"/><circle cx="5" cy="19" r="2"/>',average:'<path d="M4 18V6m0 12h16M7 14l4-4 3 2 5-6"/>',fleet:'<path d="M2 7h13v11H2zM15 11h4l3 4v3h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M4 10h8M4 13h6"/>',route:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',income:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10m4-7H10a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p[key]||p.trips}</svg>`}
 function stat(l,v,i,n,c=''){return `<div class="card stat-card"><div class="statlabel"><span>${l}</span><span class="staticon stat-icon icon-${i}">${dashboardIcon(i)}</span></div><div class="statvalue ${c}">${v}</div><div class="statnote">${n}</div><span class="stat-accent" aria-hidden="true"></span></div>`}
 function render(){let names={custos:'Custo por veículo',dashboard:'Painel gerencial',viagens:'Viagens',despesas:'Despesas das viagens',rh:'Controle RH · Chapas e diárias',cadastros:'Cadastros',relatorios:'Relatórios gerenciais',backup:'Backup e restauração',configuracoes:'Configurações'};if(!names[page])page='dashboard';$('#crumb').textContent=names[page];let v=$('#view');v.innerHTML=({custos:cpPage,dashboard:dashboard,viagens:tripsPage,despesas:expensesPage,rh:rhPage,cadastros:registerPage,relatorios:reportsPage,backup:backupPage,configuracoes:typeof settingsPage==='function'?settingsPage:dashboard})[page]();if(typeof afterRenderSettings==='function'&&page==='configuracoes')afterRenderSettings();}
+function fpPageFx(){
+  const fx=document.documentElement.getAttribute('data-a-fx')||'none';
+  setTimeout(fpPageNet,30);
+  return `<span class="fpfx pg" data-fx="${fx}" data-fx-sync aria-hidden="true"><i class="a a1"></i><i class="a a2"></i><i class="a a3"></i><i class="st"></i><i class="st st2"></i><i class="rd"></i><i class="ls l1"></i><i class="ls l2"></i><i class="ls l3"></i><i class="sh"></i><i class="wv wv1"></i><i class="wv wv2"></i><i class="ng"></i><i class="nt"></i><canvas class="cv"></canvas></span>`;
+}
+let __fpPgNet={on:false,nodes:[],w:0,h:0,last:0};
+function fpPageNet(){
+  const N=__fpPgNet; if(N.on) return; N.on=true; N.nodes=[]; N.w=N.h=0;
+  const loop=t=>{
+    const cv=document.querySelector('.fpfx.pg .cv'); if(!cv){N.on=false;return}
+    requestAnimationFrame(loop);
+    const par=cv.parentNode;
+    if(document.hidden||t-N.last<50) return; N.last=t;
+    if(par.getAttribute('data-fx')!=='rede'){ if(N.w){cv.getContext('2d').clearRect(0,0,cv.width,cv.height);N.w=0} return; }
+    const r=par.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    const w=Math.max(80,Math.round(r.width)),h=Math.max(100,Math.round(r.height));
+    if(w!==N.w||h!==N.h){
+      const ow=N.w||w,oh=N.h||h; N.nodes.forEach(n=>{n.x*=w/ow;n.y*=h/oh});
+      N.w=w;N.h=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+      const want=Math.max(30,Math.min(80,Math.round(w*h/20000)));
+      while(N.nodes.length<want)N.nodes.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
+      N.nodes.length=want;
+    }
+    const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const col=getComputedStyle(par).getPropertyValue('--fxc').trim()||'#fff';
+    ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=1;const D=150,P=N.nodes;
+    for(let i=0;i<P.length;i++){const a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+      ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(a.x,a.y,1.6,0,6.283);ctx.fill();
+      for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+        if(d<D*D){ctx.globalAlpha=(1-Math.sqrt(d)/D)*.8;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}}
+    ctx.globalAlpha=1;
+  };
+  requestAnimationFrame(loop);
+}
 function dashModel(){try{return localStorage.getItem('fp_dash_model')==='classico'?'classico':'central'}catch(e){return 'central'}}
 function fpSetDashModel(m){try{localStorage.setItem('fp_dash_model',m==='classico'?'classico':'central')}catch(e){}render()}
 function dashSwitch(){const m=dashModel();return `<div class="fp-model-switch" role="group" aria-label="Modelo do painel"><em>Modelo</em><button type="button" class="${m==='central'?'on':''}" aria-pressed="${m==='central'}" title="Painel Central: visão imersiva em tela única" onclick="fpSetDashModel('central')">Central</button><button type="button" class="${m==='classico'?'on':''}" aria-pressed="${m==='classico'}" title="Painel Clássico Pro: módulos lado a lado" onclick="fpSetDashModel('classico')">Clássico Pro</button></div>`}
@@ -5393,7 +5427,7 @@ function dashboard(){
  const parts=rest>0?[...cat,['Outras',rest]]:cat;
  const cores=['#2563eb','#06b6d4','#10b981','#84cc16','#f59e0b','#f97316','#94a3b8'];
  const sobra=revenue>0?result/revenue*100:0;
- const frota=(ico,n,l,e,p)=>`<button onclick="go('${p}')">${ico==='route'?truck:dashboardIcon(ico)}<b>${n}</b><span>${l}</span><em>${e}</em></button>`;
+ const frota=(ico,n,l,e,p)=>`<button onclick="go('${p}')">${ico==='fleet'?truck:dashboardIcon(ico==='route'?'delivery':ico)}<b>${n}</b><span>${l}</span><em>${e}</em></button>`;
  if(dashModel()==='classico'){
   const pill=(txt,cls='')=>`<span class="fpc-pill ${cls}">${txt}</span>`;
   const maxBar=Math.max(1,...trend.flatMap(m=>[m.revenue,m.expenses]));
@@ -5401,8 +5435,8 @@ function dashboard(){
   const tripRow=t=>{const rec=Number(t.receita)||0,res=rec-total(t.despesas||[]);return `<button type="button" class="fpc-trip" onclick="editTrip('${String(t.id).replace(/'/g,'&#39;')}')"><span class="fpc-tk">${truck}</span><span class="fpc-tm"><b>${esc(t.origem||'—')} → ${esc(t.destino||'—')}</b><small>${esc(t.placa||'Sem placa')} · ${esc(t.motorista||'Motorista não informado')} · ${esc(dateBR(t.dataFaturamento||t.saida))}</small></span><span class="fpc-tv"><b>${money(rec)}</b><small class="${res<0?'neg':'pos'}">${money(res)}</small></span></button>`};
   const catRows=cat.map(([k,n],i)=>`<div class="fpc-cat" style="--c:${cores[i%cores.length]}"><span class="fpc-rk">${i+1}</span><div><div class="fpc-cn"><b>${esc(k)}</b><strong>${nf(n/Math.max(1,cost)*100,1)}%</strong></div><div class="fpc-trk"><i style="width:${Math.min(100,n/max*100)}%"></i></div><small>${money(n)}</small></div></div>`).join('');
   const rp=revenue>0?Math.max(0,Math.min(100,revenue/Math.max(1,revenue+cost)*100)):0;
-  const ph=(ico,t,s,extra='')=>`<header><span class="fpc-ico">${dashboardIcon(ico)}</span><div><h3>${t}</h3><small>${s}</small></div>${extra}</header>`;
-  return `<section class="fp-dashboard fpx fpc">
+  const ph=(ico,t,s,extra='')=>`<header><span class="fpc-ico${ico==='trips'||ico==='fleet'?' tk':''}">${ico==='trips'||ico==='fleet'?truck:dashboardIcon(ico)}</span><div><h3>${t}</h3><small>${s}</small></div>${extra}</header>`;
+  return `<section class="fp-dashboard fpx fpc">${fpPageFx()}
  <div class="fpx-hero">
   ${head('Painel gerencial','Acompanhamento financeiro e operacional da frota.',`<button class="primary" onclick="openTrip()">＋ Nova viagem</button>`)}
   <div class="fpx-nav"><button aria-label="Mês anterior" onclick="dashMonth='${passo(-1)}';render()">‹</button><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onchange="dashMonth=this.value;render()"><button aria-label="Próximo mês" onclick="dashMonth='${passo(1)}';render()">›</button><button onclick="dashMonth=month();render()">Mês atual</button><span>Por data de faturamento da viagem</span>${dashSwitch()}</div>
@@ -5421,15 +5455,15 @@ function dashboard(){
   <article class="fpx-card fpc-card">${ph('average','Consumo e custos','Eficiência operacional')}<div class="fpx-metrics">${mini('Média de consumo',avgKmL===null?'—':avgKmL.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM ÷ litros de diesel','average')}${mini('Custo por KM',costPerKm===null?'—':money(costPerKm),'Despesas ÷ KM rodados','balance','red')}${mini('Quilometragem total',nf(km)+' km','Percurso das viagens','distance','navy')}${mini('Custo médio por viagem',money(avgCost),'Despesas ÷ viagens','expenses','red')}</div></article>
   <article class="fpx-card fpc-card">${ph('balance','Evolução mensal','Receita e despesas · últimos 6 meses',`<span class="fpc-lg"><i style="background:#60a5fa"></i>Receita<i style="background:#fb923c"></i>Despesas</span>`)}<div class="fpc-bars">${bars}</div><p class="fpc-note">Toque num mês para abri-lo no painel.</p></article>
   <article class="fpx-card fpc-card">${ph('fleet','Resumo da frota','Cadastros disponíveis no sistema')}
-   <div class="fpc-fleet"><button onclick="go('cadastros')">${dashboardIcon('fleet')}<b>${vehicles.length}</b><span>Veículos</span><em>${fleetVehicles} ativos</em></button><button onclick="go('cadastros')">${dashboardIcon('average')}<b>${drivers.length}</b><span>Motoristas</span><em>${fleetDrivers} ativos</em></button><button onclick="go('despesas')">${dashboardIcon('expenses')}<b>${expenses.length}</b><span>Lançamentos</span><em>no período</em></button></div>
-   <div class="fpc-duo"><button onclick="go('rh')"><span>Chapas / entregas</span><b>${nf(chapaQty)} UN</b></button><button onclick="go('rh')"><span>Diárias registradas</span><b>${nf(paidDays)}</b></button></div></article>
+   <div class="fpc-fleet"><button onclick="go('cadastros')">${truck}<b>${vehicles.length}</b><span>Veículos</span><em>${fleetVehicles} ativos</em></button><button onclick="go('cadastros')">${dashboardIcon('average')}<b>${drivers.length}</b><span>Motoristas</span><em>${fleetDrivers} ativos</em></button><button onclick="go('despesas')">${dashboardIcon('expenses')}<b>${expenses.length}</b><span>Lançamentos</span><em>no período</em></button></div>
+   <div class="fpc-duo"><button onclick="go('rh')"><i class="fpc-di">${dashboardIcon('delivery')}</i><span>Chapas / entregas</span><b>${nf(chapaQty)} UN</b></button><button onclick="go('rh')"><i class="fpc-di">${dashboardIcon('income')}</i><span>Diárias registradas</span><b>${nf(paidDays)}</b></button></div></article>
   <article class="fpx-card fpc-card">${ph('expenses','Despesas por categoria','Participação nos gastos',`<button class="soft small" onclick="go('despesas')">Abrir →</button>`)}${cat.length?`<div class="fpc-cats">${catRows}</div>`:'<div class="fp-empty">Nenhuma despesa vinculada às viagens deste período.</div>'}</article>
   <article class="fpx-card fpc-card fp-recent-panel">${ph('trips','Últimas viagens','Faturadas em '+esc(monthLabel),`<button class="soft small" onclick="go('viagens')">Ver todas →</button>`)}${recent.length?`<div class="fpc-trips">${recent.map(tripRow).join('')}</div>`:'<div class="fp-empty">Nenhuma viagem faturada neste período.</div>'}</article>
  </div>
  <div class="fpc-note2"><span>Competência: <b>${esc(monthLabel)}</b></span><span>Despesas vinculadas às viagens faturadas, independentemente da data do lançamento.</span></div>
  </section>`;
  }
- return `<section class="fp-dashboard fpx">
+ return `<section class="fp-dashboard fpx">${fpPageFx()}
  <div class="fpx-hero">
   ${head('Painel gerencial','Acompanhamento financeiro e operacional da frota.',`<button class="primary" onclick="openTrip()">＋ Nova viagem</button>`)}
   <div class="fpx-nav"><button aria-label="Mês anterior" onclick="dashMonth='${passo(-1)}';render()">‹</button><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onchange="dashMonth=this.value;render()"><button aria-label="Próximo mês" onclick="dashMonth='${passo(1)}';render()">›</button><button onclick="dashMonth=month();render()">Mês atual</button><span>Por data de faturamento da viagem</span>${dashSwitch()}</div>
@@ -6841,7 +6875,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.5';
+  const APP_VERSION = '4.2.9';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -10748,7 +10782,78 @@ html[data-a-side="claro"] body #view .fpc .fpc-main{border-top-color:#14325a1f}
 html body #view .fpc .fpc-trips{gap:8px}
 html body #view .fpc .fpc-main .fpc-fleet button{padding:12px 4px 10px}
 @container (max-width:760px){html body #view .fpc .fpc-main{grid-template-columns:minmax(0,1fr)}}
+
+/* efeito do tema atrás do painel */
+html body #view .fpx{isolation:isolate}
+html body #view .fpx>.fpfx.pg{position:absolute;inset:0;left:0;top:0;bottom:0;width:auto;height:auto;z-index:-1;--fxc:#fff;--fxo:1;transition:none}
+html[data-a-fxi="s"] body #view .fpx>.fpfx.pg{--fxo:.55}
+html[data-a-fxi="f"] body #view .fpx>.fpfx.pg{--fxo:1}
+html.fp-side-collapsed body #view .fpx>.fpfx.pg{width:auto}
+html body #view .fpfx.pg .a{filter:blur(70px)}
+html body #view .fpfx.pg .a1{width:min(46vw,720px);height:min(46vw,720px);left:-6%;top:-4%}
+html body #view .fpfx.pg .a2{width:min(40vw,640px);height:min(40vw,640px);right:-8%;top:30%;left:auto}
+html body #view .fpfx.pg .a3{width:min(48vw,760px);height:min(48vw,760px);left:28%;bottom:-8%}
+html body #view .fpfx.pg .st,html body #view .fpfx.pg .st2{inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;background-repeat:repeat}
+html body #view .fpfx.pg .st{background-image:radial-gradient(1.6px 1.6px at 23px 41px,var(--fxc),transparent),radial-gradient(1px 1px at 97px 133px,var(--fxc),transparent),radial-gradient(1.4px 1.4px at 171px 219px,var(--fxc),transparent),radial-gradient(1px 1px at 61px 247px,var(--fxc),transparent),radial-gradient(1.2px 1.2px at 199px 77px,var(--fxc),transparent);background-size:151px 183px}
+html body #view .fpfx.pg .st2{background-image:radial-gradient(2px 2px at 37px 59px,var(--fxc),transparent),radial-gradient(1.2px 1.2px at 151px 187px,var(--fxc),transparent),radial-gradient(1.6px 1.6px at 263px 101px,var(--fxc),transparent),radial-gradient(1px 1px at 89px 311px,var(--fxc),transparent);background-size:233px 281px}
+html body #view .fpfx.pg .rd{opacity:.3}
+html body #view .fpfx.pg .ls{animation-name:fpLsPg;animation-duration:5.2s}
+@keyframes fpLsPg{to{transform:translateY(3600%)}}
+html body #view .fpfx.pg .wv{height:240px}
+html body #view .fpfx.pg .nt{animation-name:fpNtPg;animation-duration:8s}
+@keyframes fpNtPg{to{transform:translateY(2400%)}}
+html body #view .fpfx.pg .ng{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fx-a,#4c9aff) 55%,transparent),inset 0 0 110px -40px var(--fx-a,#4c9aff)}
+html body #view .fpfx.pg .cv{left:0;top:0;width:100%;height:100%;display:none}
+html body #view .fpfx.pg[data-fx="rede"] .cv{display:block}
+/* ícones do Clássico Pro = ícones do Central */
+html body #view .fpc .fpc-ico.tk svg{width:30px;height:auto;stroke:#fff;fill:none}
+html body #view .fpc .fpc-duo button{gap:10px}
+html body #view .fpc .fpc-duo button span{flex:1;text-align:left}
+html body #view .fpc .fpc-di{flex:none;display:grid;place-items:center;width:34px;height:28px;font-style:normal;color:var(--fp-a,#60a5fa)}
+html body #view .fpc .fpc-di svg{width:100%;height:100%;max-height:22px;stroke:currentColor;fill:none}
+html body #view .fpc .fpc-duo button:nth-child(2) .fpc-di{color:#34d399}
+html body #view .fpc .fpc-fleet svg.fpx-tk{width:64px;height:38px;padding:9px 8px;fill:none;stroke:#fff}
+
+/* ===== métricas clicáveis (Consumo e custos): hover, clique e ripple ===== */
+html body #view .fpx .fp-mini-metric{--mc:#60a5fa;position:relative;overflow:hidden;padding-right:52px!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .28s,border-color .28s;-webkit-tap-highlight-color:transparent;user-select:none}
+html body #view .fpx .fp-mini-metric.red{--mc:#fb7185}
+html body #view .fpx .fp-mini-metric.navy{--mc:#a78bfa}
+html body #view .fpx .fp-mini-metric::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 4px 4px 0;background:var(--mc);opacity:.55;transition:top .28s,bottom .28s,opacity .28s,box-shadow .28s}
+html body #view .fpx .fp-mini-metric::after{content:"\203A";display:grid!important;place-items:center;position:absolute;right:14px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;font-size:19px;line-height:1;font-weight:700;color:var(--mc);background:color-mix(in srgb,var(--mc) 16%,transparent);opacity:.55;transform:translateX(-3px);transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s,background .28s,color .28s}
+html body #view .fpx .fp-mini-metric .fp-mini-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+html body #view .fpx .fp-mini-metric b{transition:transform .3s cubic-bezier(.2,.8,.2,1),text-shadow .3s}
+html body #view .fpx .fp-mini-metric:hover{transform:translateY(-3px);background-color:color-mix(in srgb,var(--mc) 9%,var(--soft))!important;border-color:color-mix(in srgb,var(--mc) 55%,transparent)!important;box-shadow:0 16px 26px -16px color-mix(in srgb,var(--mc) 70%,#000),inset 0 0 0 1px color-mix(in srgb,var(--mc) 20%,transparent)}
+html body #view .fpx .fp-mini-metric:hover::before{top:8px;bottom:8px;opacity:1;box-shadow:0 0 12px var(--mc)}
+html body #view .fpx .fp-mini-metric:hover::after{opacity:1;transform:translateX(0);background:var(--mc);color:#0b1b34}
+html body #view .fpx .fp-mini-metric:hover .fp-mini-icon{transform:scale(1.12) rotate(-6deg);box-shadow:0 8px 16px -6px var(--mc)}
+html body #view .fpx .fp-mini-metric:hover b{transform:translateX(-4px);text-shadow:0 0 18px color-mix(in srgb,var(--mc) 60%,transparent)}
+html body #view .fpx .fp-mini-metric:active{transform:translateY(0) scale(.975);transition-duration:.08s;box-shadow:inset 0 3px 12px #0006,0 0 0 2px color-mix(in srgb,var(--mc) 45%,transparent)}
+html body #view .fpx .fp-mini-metric:focus-visible{outline:2px solid var(--mc);outline-offset:2px}
+html body #view .fpx .fp-mini-metric.fp-clicked{animation:fpMiniPop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fpMiniPop{0%{transform:scale(.96)}55%{transform:scale(1.02)}100%{transform:scale(1)}}
+.fp-ripple{position:absolute;border-radius:50%;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;background:radial-gradient(circle,#ffffff80,#ffffff00 70%);animation:fpRipple .65s ease-out forwards;z-index:3}
+@keyframes fpRipple{to{transform:scale(34);opacity:0}}
+html body #view .fpx .fp-kpi{overflow:hidden}
+html body #view .fpx .fp-kpi:active{transform:scale(.985)!important;transition-duration:.08s}
+html[data-a-side="claro"] body #view .fpx .fp-mini-metric:hover::after{color:#fff}
+@media (prefers-reduced-motion:reduce){html body #view .fpx .fp-mini-metric,.fp-ripple{animation:none!important;transition:none!important}}
 </style>
+<script>
+(function(){
+  var SEL='.fp-mini-metric,.fp-kpi';
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest&&e.target.closest(SEL); if(!t||!t.closest('.fpx')) return;
+    var r=t.getBoundingClientRect(), i=document.createElement('i'); i.className='fp-ripple';
+    i.style.left=(e.clientX-r.left)+'px'; i.style.top=(e.clientY-r.top)+'px';
+    if(getComputedStyle(t).position==='static') t.style.position='relative';
+    t.appendChild(i); setTimeout(function(){i.remove()},700);
+    if(t.classList.contains('fp-mini-metric')){ t.classList.remove('fp-clicked'); void t.offsetWidth; t.classList.add('fp-clicked'); setTimeout(function(){t.classList.remove('fp-clicked')},500); }
+  },true);
+  document.addEventListener('mouseover',function(e){
+    var t=e.target.closest&&e.target.closest('.fp-dash-detail'); if(t&&!t.title) t.title='Clique para ver a análise detalhada';
+  });
+})();
+</script>
 </body>
 </html>
 
