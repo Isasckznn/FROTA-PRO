@@ -1,7 +1,9 @@
 {
-  "version": "4.2.3",
+  "version": "4.2.5",
   "releaseDate": "2026-12-22",
   "notes": [
+    "Clássico Pro mais compacto: conteúdo centralizado, módulos em 2 colunas e últimas viagens em lista enxuta",
+    "Dois modelos de Painel gerencial: Central (tela única) e Clássico Pro (módulos lado a lado no estilo novo), com seletor no topo do painel",
     "Painel gerencial redesenhado: central única, sem números repetidos, com crescimento, gráfico de 6 meses clicável e composição das despesas"
   ]
 }
