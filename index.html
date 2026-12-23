@@ -5444,6 +5444,12 @@ function dashboard(){
  const cores=['#2563eb','#06b6d4','#10b981','#84cc16','#f59e0b','#f97316','#94a3b8'];
  const sobra=revenue>0?result/revenue*100:0;
  const frota=(ico,n,l,e,p)=>`<button onclick="go('${p}')">${ico==='fleet'?truck:dashboardIcon(ico==='route'?'delivery':ico)}<b>${n}</b><span>${l}</span><em>${e}</em></button>`;
+  const hj=new Date(),isoHj=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0')+'-'+String(hj.getDate()).padStart(2,'0');
+  const ultimo=new Date(Number(period.slice(0,4)),Number(period.slice(5,7)),0).getDate();
+  const brl0=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const sem=Array.from({length:Math.ceil(ultimo/7)},(_,i)=>{const a=i*7+1,b=Math.min(ultimo,a+6),ia=period+'-'+String(a).padStart(2,'0'),ib=period+'-'+String(b).padStart(2,'0'),rows=ts.filter(t=>{const d=billingDate(t).slice(0,10);return d>=ia&&d<=ib}).sort((p,q)=>billingDate(p).localeCompare(billingDate(q)));return {n:i+1,a,b,rows,v:rows.reduce((x,t)=>x+(Number(t.receita)||0),0),atual:isoHj>=ia&&isoHj<=ib,futura:ia>isoHj}});
+  const pico=Math.max(0,...sem.map(w=>w.v));
+  window.__fpSem={sem,revenue,mes:mesTxt,ym:period};
  if(dashModel()==='classico'){
   const pill=(txt,cls='')=>`<span class="fpc-pill ${cls}">${txt}</span>`;
   const maxBar=Math.max(1,...trend.flatMap(m=>[m.revenue,m.expenses]));
@@ -5452,12 +5458,6 @@ function dashboard(){
   const catRows=cat.map(([k,n],i)=>`<button type="button" class="fpc-cat" style="--c:${cores[i%cores.length]}" data-cat="${esc(k)}" onclick="fpOpenExpenses(this.dataset.cat)" title="Ver os lançamentos de ${esc(k)} neste período"><span class="fpc-rk">${i+1}</span><div><div class="fpc-cn"><b>${esc(k)}</b><strong>${nf(n/Math.max(1,cost)*100,1)}%</strong></div><div class="fpc-trk"><i style="width:${Math.min(100,n/max*100)}%"></i></div><small>${money(n)}</small></div><span class="fpc-go" aria-hidden="true">›</span></button>`).join('');
   const rp=revenue>0?Math.max(0,Math.min(100,revenue/Math.max(1,revenue+cost)*100)):0;
   const ph=(ico,t,s,extra='')=>`<header><span class="fpc-ico${ico==='trips'||ico==='fleet'?' tk':''}">${ico==='trips'||ico==='fleet'?truck:dashboardIcon(ico)}</span><div><h3>${t}</h3><small>${s}</small></div>${extra}</header>`;
-  const hj=new Date(),isoHj=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0')+'-'+String(hj.getDate()).padStart(2,'0');
-  const ultimo=new Date(Number(period.slice(0,4)),Number(period.slice(5,7)),0).getDate();
-  const brl0=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-  const sem=Array.from({length:Math.ceil(ultimo/7)},(_,i)=>{const a=i*7+1,b=Math.min(ultimo,a+6),ia=period+'-'+String(a).padStart(2,'0'),ib=period+'-'+String(b).padStart(2,'0'),rows=ts.filter(t=>{const d=billingDate(t).slice(0,10);return d>=ia&&d<=ib}).sort((p,q)=>billingDate(p).localeCompare(billingDate(q)));return {n:i+1,a,b,rows,v:rows.reduce((x,t)=>x+(Number(t.receita)||0),0),atual:isoHj>=ia&&isoHj<=ib,futura:ia>isoHj}});
-  const pico=Math.max(0,...sem.map(w=>w.v));
-  window.__fpSem={sem,revenue,mes:mesTxt,ym:period};
   const ritmo=`<div class="fpc-ritmo"><div class="fpc-rt"><b>Faturamento por semana</b><small>Passe o mouse para entender · clique para fixar</small></div><div class="fpc-weeks">${sem.map((w,i)=>{const q=w.rows.length,melhor=pico>0&&w.v===pico;return `<button type="button" class="fpc-wk${w.atual?' atual':''}${melhor?' melhor':''}${q?'':' vazia'}" aria-haspopup="dialog" onmouseenter="fpSemHover(this,${i})" onmouseleave="fpSemSair()" onfocus="fpSemHover(this,${i})" onblur="fpSemSair()" onclick="fpSemFixar(this,${i})"><span class="fpc-wd">${w.a} a ${w.b}${w.atual?'<em>agora</em>':melhor?'<em>melhor</em>':''}</span><strong>${q?brl0(w.v):'—'}</strong><span class="fpc-wq">${q?q+(q===1?' viagem':' viagens'):w.futura?'a chegar':'sem viagens'}</span><u style="--w:${pico?w.v/pico*100:0}%"></u></button>`}).join('')}</div></div>`;
   return `<section class="fp-dashboard fpx fpc">${fpPageFx()}
  <div class="fpx-hero">
@@ -5486,6 +5486,10 @@ function dashboard(){
  <div class="fpc-note2"><span>Competência: <b>${esc(monthLabel)}</b></span><span>Despesas vinculadas às viagens faturadas, independentemente da data do lançamento.</span></div>
  </section>`;
  }
+  const comecou=sem.filter(w=>!w.futura),media=comecou.length?comecou.reduce((x,w)=>x+w.v,0)/comecou.length:0,campea=pico>0?sem.find(w=>w.v===pico):null,agora=sem.find(w=>w.atual);
+  const stat=(t,v,d)=>`<span><small>${t}</small><b>${v}</b><em>${d}</em></span>`;
+  const semanas=`<article class="fpx-card fpw"><header class="fpw-h"><i class="fpw-ic">${dashboardIcon('income')}</i><div class="fpw-t"><h3>Semanas do mês</h3><small>Faturamento de ${esc(mesTxt.toLowerCase())}, semana a semana. Passe o mouse ou clique para ver os detalhes.</small></div><div class="fpw-stats">${stat('Melhor semana',campea?brl0(campea.v):'—',campea?campea.a+' a '+campea.b:'sem faturamento')}${stat('Média semanal',brl0(media),comecou.length+(comecou.length===1?' semana':' semanas'))}${agora?stat('Semana atual',brl0(agora.v),agora.rows.length+(agora.rows.length===1?' viagem':' viagens')):''}</div></header>
+  <div class="fpw-weeks">${sem.map((w,i)=>{const q=w.rows.length,melhor=pico>0&&w.v===pico,ds=Array.from({length:w.b-w.a+1},(_,n)=>{const iso=period+'-'+String(w.a+n).padStart(2,'0');return w.rows.filter(t=>billingDate(t).slice(0,10)===iso).reduce((x,t)=>x+(Number(t.receita)||0),0)}),md=Math.max(1,...ds);return `<button type="button" class="fpw-wk${w.atual?' atual':''}${melhor?' melhor':''}${q?'':' vazia'}" aria-haspopup="dialog" onmouseenter="fpSemHover(this,${i})" onmouseleave="fpSemSair()" onfocus="fpSemHover(this,${i})" onblur="fpSemSair()" onclick="fpSemFixar(this,${i})"><span class="fpw-top"><b>${w.n}ª semana</b>${w.atual?'<em>agora</em>':melhor?'<em>melhor</em>':''}</span><small>${w.a} a ${w.b}</small><strong>${q?brl0(w.v):'—'}</strong><small>${q?q+(q===1?' viagem':' viagens'):w.futura?'a chegar':'sem viagens'}</small><span class="fpw-mini">${ds.map(v=>`<i class="${v?'on':''}" style="height:${v?Math.max(20,v/md*100):10}%"></i>`).join('')}</span></button>`}).join('')}</div></article>`;
  return `<section class="fp-dashboard fpx">${fpPageFx()}
  <div class="fpx-hero">
   ${head('Painel gerencial',`Acompanhamento financeiro e operacional da frota<b class="fpx-sp"> · ${mesTxt} de ${anoTxt}</b>`,`${dashSwitch()}<button class="primary" onclick="openTrip()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova viagem</button>`)}
@@ -5502,6 +5506,7 @@ function dashboard(){
    <div class="fpx-months">${trend.map(m=>`<button class="${m.key===period?'on':''}" title="Ver ${nome(m.key)}" onclick="dashMonth='${m.key}';render()"><span>${curto(m.key)}</span><b>${money(m.revenue)}</b><small>${money(m.expenses)}</small></button>`).join('')}</div>
   </div>
  </div>
+ ${semanas}
  <div class="fpx-grid">
   <article class="fpx-card fpx-wide"><header><h3>Para onde vai o dinheiro</h3><button class="soft small" onclick="fpOpenExpenses()">Abrir despesas</button></header>
    <div class="fpx-money"><div class="fpx-margin"><div class="fpx-ring" style="--p:${Math.max(0,Math.min(100,sobra))}"><div><b>${nf(sobra,1)}%</b><span>de margem</span></div></div><p>${revenue>0?`De cada R$ 100 faturados, ${result>=0?'sobram':'faltam'} <strong>${money(Math.abs(sobra))}</strong>.`:'Sem faturamento neste mês.'}</p></div>
@@ -5519,6 +5524,35 @@ function fpSemFechar(){clearTimeout(fpSemT);if(fpSemEl)fpSemEl.remove();if(fpSem
 function fpSemHover(el,i){clearTimeout(fpSemT);if(fpSemFixo||fpSemAlvo===el)return;fpSemT=setTimeout(()=>fpSemAbrir(el,i),110)}
 function fpSemSair(){clearTimeout(fpSemT);if(!fpSemFixo)fpSemT=setTimeout(fpSemFechar,220)}
 function fpSemFixar(el,i){clearTimeout(fpSemT);if(fpSemAlvo!==el)fpSemAbrir(el,i);fpSemFixo=true;fpSemEl.classList.add('fixo')}
+function fpSemVida(box,w){
+ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const filtrar=d=>{let n=0;box.querySelectorAll('.fpsw li').forEach(li=>{const ok=!d||li.dataset.d===d;li.hidden=!ok;if(ok)n++});
+  box.querySelectorAll('.fpsw-chart>span').forEach(c=>{const on=c.dataset.d===d;c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on)});
+  box.querySelector('.fpsw-chart')?.classList.toggle('filtrado',!!d);
+  const t=box.querySelector('.fpsw-tl');if(t)t.textContent=!d?'Viagens da semana · toque para abrir':n?`Dia ${d}: ${n} ${n===1?'viagem':'viagens'}`:`Dia ${d}: nenhuma viagem faturada`};
+ const agir=el=>{
+  if(el.matches('.fpsw-chart>span'))filtrar(el.classList.contains('sel')?'':el.dataset.d);
+  else if(el.dataset.acao==='pico')filtrar(el.dataset.d);
+  else if(el.dataset.acao){filtrar('');if(el.dataset.acao==='media')box.querySelectorAll('.fpsw li').forEach(li=>{const t=w.rows.find(r=>String(r.id)===li.dataset.id);li.classList.toggle('acima',!!t&&Number(t.receita)>=w.v/w.rows.length)});box.querySelector('.fpsw-tl').scrollIntoView({block:'nearest'})}
+  else if(el.matches('li')){const t=w.rows.find(r=>String(r.id)===el.dataset.id);if(t)setTimeout(()=>{fpSemFechar();editTrip(t.id)},calmo?0:180)}
+  else if(el.matches('.fpsw-ring,.fpsw-top>div:first-child'))animar();
+ };
+ const animar=()=>{if(calmo)return;box.classList.remove('viva');void box.offsetWidth;box.classList.add('viva');
+  const alvo=box.querySelector('.fpsw-top strong'),t0=performance.now();
+  const passo=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);alvo.textContent=money(w.v*e);box.querySelector('.fpsw-ring').style.setProperty('--k',e);if(k<1&&box.isConnected)requestAnimationFrame(passo);else alvo.textContent=money(w.v)};requestAnimationFrame(passo)};
+ const ALVOS='.fpsw-chart>span,.fpsw-duo>span,li,.fpsw-ring,.fpsw-top>div:first-child,button';
+ box.addEventListener('pointerdown',e=>{fpSemFixo=true;box.classList.add('fixo');const el=e.target.closest(ALVOS);if(!el||el.disabled||calmo)return;
+  const r=el.getBoundingClientRect(),o=document.createElement('i'),D=Math.max(r.width,r.height)*2;o.className='fpsw-rip';o.style.cssText=`width:${D}px;height:${D}px;left:${e.clientX-r.left-D/2}px;top:${e.clientY-r.top-D/2}px`;el.classList.add('fpsw-fx');el.appendChild(o);setTimeout(()=>o.remove(),600)});
+ box.addEventListener('click',e=>{const el=e.target.closest(ALVOS);if(el&&el.tagName!=='BUTTON')agir(el)});
+ box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();agir(e.target)}});
+ /* a rolagem fica presa no painel, mesmo no fim da lista */
+ let y0=0;
+ const prender=(e,dy)=>{e.stopPropagation();const fim=box.scrollTop+box.clientHeight>=box.scrollHeight-1;if(e.cancelable&&((dy<0&&box.scrollTop<=0)||(dy>0&&fim)))e.preventDefault()};
+ box.addEventListener('wheel',e=>prender(e,e.deltaY),{passive:false});
+ box.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+ box.addEventListener('touchmove',e=>{const y=e.touches[0].clientY;prender(e,y0-y);y0=y},{passive:false});
+ animar();
+}
 function fpSemAbrir(el,i){
  fpSemFechar();if(!el.isConnected)return;
  const {sem,revenue,mes}=window.__fpSem,w=sem[i],q=w.rows.length,ant=sem[i-1];
@@ -5529,14 +5563,15 @@ function fpSemAbrir(el,i){
  const curto=v=>v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':v.toLocaleString('pt-BR',{maximumFractionDigits:0});
  let comp='';
  if(q&&ant&&ant.v>0){const d=(w.v-ant.v)/ant.v*100;comp=`<em class="${d<0?'neg':'pos'}">${d<0?'▼':'▲'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:0})}% que a semana anterior</em>`}
- const lista=w.rows.map(t=>`<li><time>${dt(t).slice(8,10)}<small>${dt(t).slice(5,7)}</small></time><span><b>${esc(t.destino||'—')}</b><small>saiu de ${esc(t.origem||'—')}</small></span><strong>${money(t.receita||0)}</strong></li>`).join('');
+ const lista=w.rows.map(t=>`<li role="button" tabindex="0" data-d="${dt(t).slice(8,10)}" data-id="${esc(String(t.id))}" style="--n:${w.rows.indexOf(t)}" title="Abrir esta viagem"><time>${dt(t).slice(8,10)}<small>${dt(t).slice(5,7)}</small></time><span><b>${esc(t.destino||'—')}</b><small>saiu de ${esc(t.origem||'—')}</small></span><strong>${money(t.receita||0)}</strong></li>`).join('');
  const box=document.createElement('div');box.className='fpsw';box.setAttribute('role','dialog');box.setAttribute('aria-label','Detalhes da semana');
  box.innerHTML=`<header><i class="fpsw-ic">${w.n}ª</i><div><h4>${w.a} a ${w.b} de ${esc(mes.toLowerCase())}</h4><small>${w.atual?'Semana atual, ainda em andamento':w.futura?'Semana que vai começar':'Semana encerrada'}</small></div><button type="button" class="fpsw-x" aria-label="Fechar" title="Fechar" onclick="fpSemFechar()">✕</button></header>
  <section class="fpsw-top"><div><small>Faturado na semana</small><strong>${money(w.v)}</strong>${comp}</div><div class="fpsw-ring" style="--p:${Math.min(100,parte)}"><b>${Math.round(parte)}%</b><small>do mês</small></div></section>
- ${q?`<h5>Dia a dia</h5><div class="fpsw-chart">${dias.map(d=>`<span class="${d===top?'pico':''}${d.v?'':' zero'}" title="${d.n}: ${money(d.v)}"><em>${d.v?curto(d.v):'–'}</em><u><i style="height:${d.v?Math.max(8,d.v/pico*100):4}%"></i></u><b>${d.sem}</b><small>${d.n}</small></span>`).join('')}</div>
- <div class="fpsw-duo"><span><small>Viagens</small><b>${q}</b></span><span><small>Média por viagem</small><b>${money(w.v/q)}</b></span><span><small>Melhor dia</small><b>${top?top.sem+', '+top.n:'—'}</b></span></div>
- <h5>Viagens da semana</h5><ul>${lista}</ul>`:`<p class="fpsw-vazio">${w.futura?'Ainda não há viagens faturadas com data nesta semana.':'Nenhuma viagem foi faturada nesta semana.'}</p>`}
+ ${q?`<h5>Dia a dia</h5><div class="fpsw-chart">${dias.map(d=>`<span role="button" tabindex="0" aria-pressed="false" data-d="${d.n}" class="${d===top?'pico':''}${d.v?'':' zero'}" title="${d.n}: ${money(d.v)}"><em>${d.v?curto(d.v):'–'}</em><u><i style="height:${d.v?Math.max(8,d.v/pico*100):4}%"></i></u><b>${d.sem}</b><small>${d.n}</small></span>`).join('')}</div>
+ <div class="fpsw-duo"><span role="button" tabindex="0" data-acao="todas"><small>Viagens</small><b>${q}</b></span><span role="button" tabindex="0" data-acao="media"><small>Média por viagem</small><b>${money(w.v/q)}</b></span><span role="button" tabindex="0" data-acao="pico" data-d="${top?top.n:''}"><small>Melhor dia</small><b>${top?top.sem+', '+top.n:'—'}</b></span></div>
+ <h5 class="fpsw-tl" aria-live="polite">Viagens da semana · toque para abrir</h5><ul>${lista}</ul>`:`<p class="fpsw-vazio">${w.futura?'Ainda não há viagens faturadas com data nesta semana.':'Nenhuma viagem foi faturada nesta semana.'}</p>`}
  <footer><button type="button" class="fpsw-nav" data-d="-1" ${i?'':'disabled'}>‹ Anterior</button><small>Pela data de faturamento</small><button type="button" class="fpsw-nav" data-d="1" ${i<sem.length-1?'':'disabled'}>Próxima ›</button></footer>`;
+ fpSemVida(box,w);
  box.querySelectorAll('.fpsw-nav').forEach(n=>n.onclick=()=>{const j=i+Number(n.dataset.d),alvo=el.parentElement.children[j];if(alvo)fpSemFixar(alvo,j)});
  document.body.appendChild(box);fpSemEl=box;fpSemAlvo=el;el.classList.add('aberta');
  box.onmouseenter=()=>clearTimeout(fpSemT);box.onmouseleave=fpSemSair;
@@ -5548,6 +5583,7 @@ function fpSemAbrir(el,i){
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&fpSemEl)fpSemFechar()});
 addEventListener('resize',()=>{if(fpSemEl)fpSemFechar()});
+addEventListener('click',e=>{if(fpSemEl&&e.target.closest&&e.target.closest('#fpSideToggle'))fpSemFechar()},true);
 function recentTripList(rows){
  if(!rows.length)return '<div class="fp-empty">Nenhuma viagem faturada neste período.</div>';
  return `<div class="fp-recent-list">${rows.map(t=>{
@@ -6933,7 +6969,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.14';
+  const APP_VERSION = '4.2.16';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -13757,6 +13793,46 @@ html[data-a-side="claro"] body .fpsw button.fpsw-nav:not(#_){color:#1b3157;backg
 html body #view .fpx.fpc .fpx-nav button.fpc-wk:not(#_){display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center!important}
 #view .fpx.fpc .fpc-wk>:is(span,strong){max-width:100%;margin:0;text-align:center}
 html[data-a-side="claro"] .fpsw footer{background:#fff}
+
+#view .fpx article.fpw{display:block;container-type:inline-size;margin:14px 0;padding:18px}
+#view .fpx .fpw header.fpw-h{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid #ffffff1f}
+.fpw-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 10px 20px -10px #000}
+.fpw-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+#view .fpx .fpw .fpw-t{flex:1 1 240px;display:grid;gap:3px}#view .fpx .fpw .fpw-t h3{margin:0;font-size:17px;color:#fff}.fpw-t small{color:#a9c0e4;font-size:12px}
+.fpw-stats{display:flex;flex-wrap:wrap;gap:8px}.fpw-stats span{display:grid;gap:1px;min-width:128px;padding:8px 12px;border-radius:13px;background:#ffffff0f;border:1px solid #ffffff1a}
+.fpw-stats small,.fpw-stats em{font-size:10.5px;font-style:normal;color:#9fb6d8}.fpw-stats b{font-size:15px;color:#fff}
+.fpw-weeks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+html body #view .fpx .fpw button.fpw-wk:not(#_){display:flex!important;flex-direction:column;align-items:stretch!important;gap:3px;min-width:0;height:auto;margin:0;padding:12px 13px!important;text-align:left!important;color:#a9c0e4!important;background:#06142a66!important;border:1px solid #ffffff1f!important;border-radius:16px!important;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+html body #view .fpx .fpw button.fpw-wk:not(#_):is(:hover,:focus-visible,.aberta){transform:translateY(-4px);border-color:#93c5fd!important;background:#1d4ed855!important;box-shadow:0 18px 26px -16px #000}
+html body #view .fpx .fpw button.fpw-wk.atual:not(#_){border-color:#34d399!important}
+.fpw-top{display:flex;justify-content:space-between;gap:6px}.fpw-top b{font-size:12px;color:#fff;white-space:nowrap}.fpw-top em{font-style:normal;font-size:10px;font-weight:700;color:#93c5fd}.fpw-wk.atual .fpw-top em{color:#6ee7b7}
+.fpw-wk small{font-size:11px}.fpw-wk strong{font-size:19px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fpw-wk.vazia strong{color:#6f88b3}
+.fpw-mini{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:7px}.fpw-mini i{flex:1;border-radius:3px;background:#ffffff1f}.fpw-mini i.on{background:linear-gradient(180deg,#93c5fd,#2563eb)}
+.fpw-wk.atual .fpw-mini i.on{background:linear-gradient(180deg,#a7f3d0,#10b981)}
+@container (max-width:680px){.fpw-weeks{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.fpw-stats,.fpw-stats span{flex:1 1 100%}}
+@container (max-width:380px){.fpw-weeks{grid-template-columns:minmax(0,1fr)}}
+html[data-a-side="claro"] #view .fpx .fpw :is(h3,.fpw-stats b,.fpw-top b,.fpw-wk strong){color:#1b3157}
+html[data-a-side="claro"] .fpw :is(.fpw-t small,.fpw-stats small,.fpw-stats em){color:#4a618a}
+html[data-a-side="claro"] body #view .fpx .fpw button.fpw-wk:not(#_){color:#4a618a!important;background:#fff!important;border-color:#14325a29!important}
+
+.fpsw{overscroll-behavior:contain}.fpsw li[hidden]{display:none}
+.fpsw :is(.fpsw-chart>span,.fpsw-duo>span,li,.fpsw-ring,.fpsw-top>div:first-child){position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s,background .18s,box-shadow .18s,opacity .18s}
+.fpsw .fpsw-fx{overflow:hidden}.fpsw-rip{position:absolute;border-radius:50%;background:#93c5fd66;pointer-events:none;transform:scale(0);animation:fpswOnda .6s ease-out forwards}
+@keyframes fpswOnda{to{transform:scale(1);opacity:0}}
+.fpsw :is(.fpsw-chart>span,.fpsw-duo>span):hover{transform:translateY(-3px)}
+.fpsw :is(.fpsw-chart>span,.fpsw-duo>span,li,.fpsw-ring,.fpsw-nav):active{transform:scale(.95)}
+.fpsw :is([role=button]):focus-visible{outline:2px solid #93c5fd;outline-offset:2px;border-radius:10px}
+.fpsw-duo>span:hover{background:#ffffff22;box-shadow:0 10px 18px -12px #000}.fpsw-ring:hover{transform:scale(1.07)}
+.fpsw-chart>span{border-radius:10px;padding:3px 0}.fpsw-chart>span:hover u{background:#ffffff24}.fpsw-chart>span:hover u i{filter:brightness(1.2)}
+.fpsw-chart.filtrado>span:not(.sel){opacity:.45}.fpsw-chart>span.sel{background:#ffffff1c;box-shadow:inset 0 0 0 1px #93c5fd}
+.fpsw li{border-radius:10px;padding:7px 6px}.fpsw li:hover{background:#ffffff14;transform:translateX(4px)}.fpsw li:hover time{background:#3b82f6;color:#fff}.fpsw li.acima{box-shadow:inset 3px 0 #34d399}
+body .fpsw button:is(.fpsw-nav,.fpsw-x):not(#_){position:relative;transition:transform .15s,background .15s}body .fpsw button.fpsw-x:not(#_):hover{transform:rotate(90deg)}
+.fpsw-ring{background:radial-gradient(closest-side,#173461 76%,#0000 78% 100%),conic-gradient(#60a5fa calc(var(--p)*var(--k,1)*1%),#ffffff1f 0)}
+.fpsw.viva .fpsw-chart u i{transform-origin:bottom;animation:fpswCresce .55s cubic-bezier(.2,.9,.3,1.25) both}
+.fpsw.viva li{animation:fpswEntra .35s ease backwards;animation-delay:calc(var(--n)*55ms)}
+@keyframes fpswCresce{from{transform:scaleY(0)}}@keyframes fpswEntra{from{opacity:0;transform:translateX(-12px)}}
+@media (prefers-reduced-motion:reduce){.fpsw *{animation:none!important;transition:none!important}}
+html[data-a-side="claro"] .fpsw li:hover,html[data-a-side="claro"] .fpsw-chart>span.sel{background:#14325a12}
 </style>
 
 

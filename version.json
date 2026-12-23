@@ -1,7 +1,9 @@
 {
-  "version": "4.2.14",
+  "version": "4.2.16",
   "releaseDate": "2026-12-23",
   "notes": [
-    "Painel Clássico Pro: faturamento por semana na barra do período, com painel de detalhes ao passar o mouse ou clicar"
+    "Semanas do mês: painel de detalhes interativo, com filtro por dia, atalho para a viagem, animações e rolagem presa ao painel",
+    "Painel Central: nova faixa Semanas do mês, com cabeçalho próprio e detalhes por semana",
+    "Painel Clássico Pro: faturamento por semana na barra do período"
   ]
 }
