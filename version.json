@@ -1,7 +1,7 @@
 {
-  "version": "4.2.13",
+  "version": "4.2.14",
   "releaseDate": "2026-12-23",
   "notes": [
-    "Painel gerencial: balão sobre o seletor de mês removido; o período agora se identifica como \"Faturamento\""
+    "Painel Clássico Pro: faturamento por semana na barra do período, com painel de detalhes ao passar o mouse ou clicar"
   ]
 }

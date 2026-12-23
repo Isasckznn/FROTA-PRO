@@ -5452,10 +5452,17 @@ function dashboard(){
   const catRows=cat.map(([k,n],i)=>`<button type="button" class="fpc-cat" style="--c:${cores[i%cores.length]}" data-cat="${esc(k)}" onclick="fpOpenExpenses(this.dataset.cat)" title="Ver os lançamentos de ${esc(k)} neste período"><span class="fpc-rk">${i+1}</span><div><div class="fpc-cn"><b>${esc(k)}</b><strong>${nf(n/Math.max(1,cost)*100,1)}%</strong></div><div class="fpc-trk"><i style="width:${Math.min(100,n/max*100)}%"></i></div><small>${money(n)}</small></div><span class="fpc-go" aria-hidden="true">›</span></button>`).join('');
   const rp=revenue>0?Math.max(0,Math.min(100,revenue/Math.max(1,revenue+cost)*100)):0;
   const ph=(ico,t,s,extra='')=>`<header><span class="fpc-ico${ico==='trips'||ico==='fleet'?' tk':''}">${ico==='trips'||ico==='fleet'?truck:dashboardIcon(ico)}</span><div><h3>${t}</h3><small>${s}</small></div>${extra}</header>`;
+  const hj=new Date(),isoHj=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0')+'-'+String(hj.getDate()).padStart(2,'0');
+  const ultimo=new Date(Number(period.slice(0,4)),Number(period.slice(5,7)),0).getDate();
+  const brl0=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const sem=Array.from({length:Math.ceil(ultimo/7)},(_,i)=>{const a=i*7+1,b=Math.min(ultimo,a+6),ia=period+'-'+String(a).padStart(2,'0'),ib=period+'-'+String(b).padStart(2,'0'),rows=ts.filter(t=>{const d=billingDate(t).slice(0,10);return d>=ia&&d<=ib}).sort((p,q)=>billingDate(p).localeCompare(billingDate(q)));return {n:i+1,a,b,rows,v:rows.reduce((x,t)=>x+(Number(t.receita)||0),0),atual:isoHj>=ia&&isoHj<=ib,futura:ia>isoHj}});
+  const pico=Math.max(0,...sem.map(w=>w.v));
+  window.__fpSem={sem,revenue,mes:mesTxt,ym:period};
+  const ritmo=`<div class="fpc-ritmo"><div class="fpc-rt"><b>Faturamento por semana</b><small>Passe o mouse para entender · clique para fixar</small></div><div class="fpc-weeks">${sem.map((w,i)=>{const q=w.rows.length,melhor=pico>0&&w.v===pico;return `<button type="button" class="fpc-wk${w.atual?' atual':''}${melhor?' melhor':''}${q?'':' vazia'}" aria-haspopup="dialog" onmouseenter="fpSemHover(this,${i})" onmouseleave="fpSemSair()" onfocus="fpSemHover(this,${i})" onblur="fpSemSair()" onclick="fpSemFixar(this,${i})"><span class="fpc-wd">${w.a} a ${w.b}${w.atual?'<em>agora</em>':melhor?'<em>melhor</em>':''}</span><strong>${q?brl0(w.v):'—'}</strong><span class="fpc-wq">${q?q+(q===1?' viagem':' viagens'):w.futura?'a chegar':'sem viagens'}</span><u style="--w:${pico?w.v/pico*100:0}%"></u></button>`}).join('')}</div></div>`;
   return `<section class="fp-dashboard fpx fpc">${fpPageFx()}
  <div class="fpx-hero">
   ${head('Painel gerencial',`Acompanhamento financeiro e operacional da frota<b class="fpx-sp"> · ${mesTxt} de ${anoTxt}</b>`,`${dashSwitch()}<button class="primary" onclick="openTrip()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova viagem</button>`)}
-  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt" title="Por data de faturamento da viagem"><small>Faturamento</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button></div>
+  <div class="fpx-nav"><div class="fpx-period"><button type="button" class="fpx-pv" aria-label="Mês anterior" title="Mês anterior" onclick="dashMonth='${passo(-1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="fpx-month" title="Escolher mês"><span class="fpx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="fpx-mt" title="Por data de faturamento da viagem"><small>Faturamento</small><b>${mesTxt}<i>${anoTxt}</i></b></span><input id="fpDashMonth" aria-label="Mês de faturamento" type="month" value="${esc(period)}" onclick="try{this.showPicker()}catch(e){}" onchange="dashMonth=this.value;render()"></label><button type="button" class="fpx-pn" aria-label="Próximo mês" title="Próximo mês" onclick="dashMonth='${passo(1)}';render()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="fpx-today${period===month()?' is-now':''}" onclick="dashMonth=month();render()"><i></i>Mês atual</button>${ritmo}</div>
   <div class="fpx-kpis">
    ${kpi('trips','Viagens faturadas',ts.length,'trips','No período selecionado',prevRows.length)}
    ${kpi('revenue','Receita faturada',money(revenue),'revenue','Média de '+money(avgRevenue)+' por viagem',money(prev.revenue))}
@@ -5506,6 +5513,41 @@ function dashboard(){
  </div>
  </section>`;
 }
+/* ---- Clássico Pro: painel flutuante das semanas ---- */
+let fpSemEl=null,fpSemAlvo=null,fpSemFixo=false,fpSemT=0,fpSemObs=null;
+function fpSemFechar(){clearTimeout(fpSemT);if(fpSemEl)fpSemEl.remove();if(fpSemAlvo)fpSemAlvo.classList.remove('aberta');if(fpSemObs)fpSemObs.disconnect();fpSemEl=fpSemAlvo=fpSemObs=null;fpSemFixo=false}
+function fpSemHover(el,i){clearTimeout(fpSemT);if(fpSemFixo||fpSemAlvo===el)return;fpSemT=setTimeout(()=>fpSemAbrir(el,i),110)}
+function fpSemSair(){clearTimeout(fpSemT);if(!fpSemFixo)fpSemT=setTimeout(fpSemFechar,220)}
+function fpSemFixar(el,i){clearTimeout(fpSemT);if(fpSemAlvo!==el)fpSemAbrir(el,i);fpSemFixo=true;fpSemEl.classList.add('fixo')}
+function fpSemAbrir(el,i){
+ fpSemFechar();if(!el.isConnected)return;
+ const {sem,revenue,mes}=window.__fpSem,w=sem[i],q=w.rows.length,ant=sem[i-1];
+
+ const dt=t=>String(t.dataFaturamento||t.saida||'').slice(0,10),ym=window.__fpSem.ym,parte=revenue>0?w.v/revenue*100:0;
+ const dias=Array.from({length:w.b-w.a+1},(_,k)=>{const n=String(w.a+k).padStart(2,'0'),iso=ym+'-'+n;return {n,sem:new Date(iso+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),v:w.rows.filter(t=>dt(t)===iso).reduce((x,t)=>x+(Number(t.receita)||0),0)}});
+ const pico=Math.max(...dias.map(d=>d.v)),top=dias.find(d=>pico>0&&d.v===pico);
+ const curto=v=>v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':v.toLocaleString('pt-BR',{maximumFractionDigits:0});
+ let comp='';
+ if(q&&ant&&ant.v>0){const d=(w.v-ant.v)/ant.v*100;comp=`<em class="${d<0?'neg':'pos'}">${d<0?'▼':'▲'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:0})}% que a semana anterior</em>`}
+ const lista=w.rows.map(t=>`<li><time>${dt(t).slice(8,10)}<small>${dt(t).slice(5,7)}</small></time><span><b>${esc(t.destino||'—')}</b><small>saiu de ${esc(t.origem||'—')}</small></span><strong>${money(t.receita||0)}</strong></li>`).join('');
+ const box=document.createElement('div');box.className='fpsw';box.setAttribute('role','dialog');box.setAttribute('aria-label','Detalhes da semana');
+ box.innerHTML=`<header><i class="fpsw-ic">${w.n}ª</i><div><h4>${w.a} a ${w.b} de ${esc(mes.toLowerCase())}</h4><small>${w.atual?'Semana atual, ainda em andamento':w.futura?'Semana que vai começar':'Semana encerrada'}</small></div><button type="button" class="fpsw-x" aria-label="Fechar" title="Fechar" onclick="fpSemFechar()">✕</button></header>
+ <section class="fpsw-top"><div><small>Faturado na semana</small><strong>${money(w.v)}</strong>${comp}</div><div class="fpsw-ring" style="--p:${Math.min(100,parte)}"><b>${Math.round(parte)}%</b><small>do mês</small></div></section>
+ ${q?`<h5>Dia a dia</h5><div class="fpsw-chart">${dias.map(d=>`<span class="${d===top?'pico':''}${d.v?'':' zero'}" title="${d.n}: ${money(d.v)}"><em>${d.v?curto(d.v):'–'}</em><u><i style="height:${d.v?Math.max(8,d.v/pico*100):4}%"></i></u><b>${d.sem}</b><small>${d.n}</small></span>`).join('')}</div>
+ <div class="fpsw-duo"><span><small>Viagens</small><b>${q}</b></span><span><small>Média por viagem</small><b>${money(w.v/q)}</b></span><span><small>Melhor dia</small><b>${top?top.sem+', '+top.n:'—'}</b></span></div>
+ <h5>Viagens da semana</h5><ul>${lista}</ul>`:`<p class="fpsw-vazio">${w.futura?'Ainda não há viagens faturadas com data nesta semana.':'Nenhuma viagem foi faturada nesta semana.'}</p>`}
+ <footer><button type="button" class="fpsw-nav" data-d="-1" ${i?'':'disabled'}>‹ Anterior</button><small>Pela data de faturamento</small><button type="button" class="fpsw-nav" data-d="1" ${i<sem.length-1?'':'disabled'}>Próxima ›</button></footer>`;
+ box.querySelectorAll('.fpsw-nav').forEach(n=>n.onclick=()=>{const j=i+Number(n.dataset.d),alvo=el.parentElement.children[j];if(alvo)fpSemFixar(alvo,j)});
+ document.body.appendChild(box);fpSemEl=box;fpSemAlvo=el;el.classList.add('aberta');
+ box.onmouseenter=()=>clearTimeout(fpSemT);box.onmouseleave=fpSemSair;
+ if(innerWidth>600){const r=el.getBoundingClientRect(),sob=innerHeight-r.bottom-22,W=box.offsetWidth;
+  box.style.maxHeight=Math.max(Math.min(sob,640),Math.min(420,innerHeight-24))+'px';const H=box.offsetHeight;
+  box.style.left=Math.max(12,Math.min(innerWidth-W-12,r.left+r.width/2-W/2))+scrollX+'px';
+  box.style.top=Math.max(12,Math.min(r.bottom+10,innerHeight-H-12))+scrollY+'px'}
+ fpSemObs=new MutationObserver(()=>{if(!el.isConnected)fpSemFechar()});fpSemObs.observe(document.body,{childList:true,subtree:true});
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fpSemEl)fpSemFechar()});
+addEventListener('resize',()=>{if(fpSemEl)fpSemFechar()});
 function recentTripList(rows){
  if(!rows.length)return '<div class="fp-empty">Nenhuma viagem faturada neste período.</div>';
  return `<div class="fp-recent-list">${rows.map(t=>{
@@ -6891,7 +6933,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.13';
+  const APP_VERSION = '4.2.14';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -13634,6 +13676,87 @@ html body #view .fpx .head .actions button.primary::after{content:"";position:ab
 @keyframes fpxBtnShine{0%,60%{left:-60%}100%{left:140%}}
 html body #view .fpx .fp-model-switch button.on{box-shadow:0 8px 16px -8px #000a,0 0 0 3px rgba(255,255,255,.1)!important}
 @media(prefers-reduced-motion:reduce){html body #view .fpx *::after{animation:none!important}}
+</style>
+<style id="fp-v4214-ritmo">/* 4.2.14 · faturamento por semana (somente Clássico Pro) */
+html body #view .fpx.fpc .fpx-hero>.fpx-nav{flex-wrap:wrap}
+#view .fpx.fpc .fpc-ritmo{flex:1 1 480px;min-width:0;display:grid;gap:6px;padding:0 0 0 14px;border-left:1px solid #ffffff1f}
+#view .fpx.fpc .fpc-rt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#view .fpx.fpc .fpc-rt b{font-size:13px;color:#fff}
+#view .fpx.fpc .fpc-rt small{font-size:11px;color:#8fa9d3}
+#view .fpx.fpc .fpc-weeks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+html body #view .fpx.fpc .fpx-nav button.fpc-wk:not(#_){position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:1px;min-width:0;min-height:0!important;height:auto;margin:0;padding:7px 10px 11px!important;text-align:center;font-size:11px!important;color:#a9c0e4!important;background:#06142a66!important;border:1px solid #ffffff1f!important;border-radius:14px!important;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+html body #view .fpx.fpc .fpx-nav button.fpc-wk:not(#_):is(:hover,:focus-visible,.aberta){transform:translateY(-3px);border-color:#93c5fd!important;background:#1d4ed855!important;box-shadow:0 14px 22px -12px #000}
+html body #view .fpx.fpc .fpx-nav button.fpc-wk.atual:not(#_){border-color:#34d399!important}
+#view .fpx.fpc .fpc-wd{display:flex;justify-content:center;gap:4px;font-weight:700;white-space:nowrap}
+#view .fpx.fpc .fpc-wd em{font-style:normal;font-size:10px;color:#93c5fd}
+#view .fpx.fpc .fpc-wk.atual em{color:#6ee7b7}
+#view .fpx.fpc .fpc-wk strong{font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#view .fpx.fpc .fpc-wk.vazia strong{color:#6f88b3}
+#view .fpx.fpc .fpc-wq{white-space:nowrap}
+#view .fpx.fpc .fpc-wk u{position:absolute;left:10px;right:10px;bottom:5px;height:3px;border-radius:3px;background:linear-gradient(90deg,#3b82f6,#93c5fd) 0/var(--w) 100% no-repeat,#ffffff1a}
+.fpsw{position:absolute;z-index:9000;width:320px;box-sizing:border-box;padding:16px;border-radius:20px;color:#dbe8ff;background:linear-gradient(180deg,#1b3f78,#0c2247);border:1px solid #ffffff30;box-shadow:0 28px 50px -18px #000d,inset 0 1px #ffffff2e;font-size:12px;animation:fpswSobe .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes fpswSobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fpsw.fixo{border-color:#93c5fd}
+.fpsw header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:0 0 10px;padding:0}
+.fpsw h4{margin:0;font-size:14px;color:#fff}
+.fpsw small{color:#9fb6d8}
+body .fpsw button.fpsw-x:not(#_){flex:none;width:30px;height:30px;min-height:0;margin:0;padding:0;border-radius:10px;border:1px solid #ffffff30;background:#ffffff14;color:#fff;cursor:pointer}
+body .fpsw button.fpsw-x:not(#_):hover{background:#2866d8}
+.fpsw-v{display:block;font-size:26px;color:#fff;letter-spacing:-.02em}
+.fpsw-bar{height:6px;margin:8px 0 5px;border-radius:9px;background:#ffffff1f;overflow:hidden}.fpsw-bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#93c5fd)}
+.fpsw-comp{margin:8px 0 0;font-weight:700}.fpsw-comp.pos{color:#6ee7b7}.fpsw-comp.neg{color:#fda4af}
+.fpsw-duo{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin:12px 0}
+.fpsw-duo span{display:grid;gap:2px;padding:8px 10px;border-radius:12px;background:#ffffff10}.fpsw-duo b{font-size:15px;color:#fff}
+.fpsw ul{list-style:none;margin:0;padding:0}
+.fpsw li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid #ffffff17}
+.fpsw li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fpsw li time{color:#9fb6d8}.fpsw li b{color:#fff}
+.fpsw-vazio{margin:0 0 4px}
+.fpsw footer{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #ffffff1f;color:#9fb6d8;font-size:11px}
+@container (max-width:860px){#view .fpx.fpc .fpc-ritmo{flex-basis:100%;padding:10px 0 0;border-left:0;border-top:1px solid #ffffff1f}}
+@container (max-width:620px){#view .fpx.fpc .fpc-weeks{grid-auto-flow:row;gap:6px}}
+@media (max-width:600px){.fpsw{position:fixed;left:10px!important;right:10px;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;max-height:80vh;overflow:auto}}
+@media (prefers-reduced-motion:reduce){.fpsw{animation:none}}
+html[data-a-side="claro"] #view .fpx.fpc .fpc-ritmo{border-color:#14325a29}
+html[data-a-side="claro"] #view .fpx.fpc :is(.fpc-rt b,.fpc-wk strong){color:#1b3157}
+html[data-a-side="claro"] body #view .fpx.fpc .fpx-nav button.fpc-wk:not(#_){color:#4a618a!important;background:#fff!important;border-color:#14325a29!important}
+html[data-a-side="claro"] .fpsw{color:#1b3157;background:#fff;border-color:#14325a29}
+html[data-a-side="claro"] .fpsw :is(h4,.fpsw-v,li b,.fpsw-duo b){color:#1b3157}
+html[data-a-side="claro"] body .fpsw button.fpsw-x:not(#_){color:#1b3157;background:#14325a0d;border-color:#14325a29}
+html[data-a-side="claro"] .fpsw :is(.fpsw-duo span,.fpsw-bar){background:#14325a0d}
+
+.fpsw{width:390px;max-height:min(600px,calc(100vh - 24px));overflow:auto;padding:0 18px 14px;scrollbar-width:thin}
+.fpsw header{position:sticky;top:0;z-index:2;margin:0 -18px;padding:16px 18px 12px;align-items:center;background:#1b3f78;border-bottom:1px solid #ffffff1f}
+.fpsw header>div{flex:1}.fpsw h4{font-size:15px}
+.fpsw-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(145deg,#3b82f6,#1d4ed8);box-shadow:0 8px 16px -8px #000}
+.fpsw-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:14px 0 4px}
+.fpsw-top>div:first-child{display:grid;gap:3px}.fpsw-top strong{font-size:29px;letter-spacing:-.02em;color:#fff}.fpsw-top em{font-style:normal;font-weight:700}.fpsw-top em.pos{color:#6ee7b7}.fpsw-top em.neg{color:#fda4af}
+.fpsw-ring{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#173461 76%,#0000 78% 100%),conic-gradient(#60a5fa calc(var(--p)*1%),#ffffff1f 0)}
+.fpsw-ring b{font-size:17px;color:#fff;line-height:1}.fpsw-ring small{font-size:10px}
+.fpsw h5{margin:14px 0 8px;font-size:12px;color:#fff}
+.fpsw-chart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.fpsw-chart span{display:grid;justify-items:center;gap:3px}.fpsw-chart em{font-style:normal;font-size:10px;font-weight:700;white-space:nowrap}
+.fpsw-chart u{display:flex;align-items:flex-end;width:100%;height:62px;border-radius:8px;background:#ffffff0d;overflow:hidden}
+.fpsw-chart u i{width:100%;border-radius:6px;background:linear-gradient(180deg,#93c5fd,#2563eb)}
+.fpsw-chart .pico u i{background:linear-gradient(180deg,#a7f3d0,#10b981)}.fpsw-chart .pico em{color:#6ee7b7}.fpsw-chart .zero u i{background:#ffffff33}
+.fpsw-chart b{font-size:11px;text-transform:capitalize}.fpsw-chart small{font-size:10px}
+.fpsw-duo{grid-template-columns:.8fr 1.4fr 1fr}
+.fpsw li{grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0}
+.fpsw li time{display:grid;justify-items:center;padding:4px 0;border-radius:10px;background:#ffffff12;color:#fff;font-weight:800;line-height:1.1}
+.fpsw li span{display:grid}.fpsw li span>*{overflow:hidden;text-overflow:ellipsis}.fpsw li strong{color:#fff}
+.fpsw footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+body .fpsw button.fpsw-nav:not(#_){min-height:32px;margin:0;padding:0 10px;font-size:12px;border-radius:10px;border:1px solid #ffffff30;background:#ffffff14;color:#fff;cursor:pointer}
+body .fpsw button.fpsw-nav:not(#_):disabled{opacity:.35;cursor:default}
+@media (max-width:600px){.fpsw{width:auto;max-height:82vh}}
+html[data-a-side="claro"] .fpsw header{background:#fff;border-color:#14325a1f}
+html[data-a-side="claro"] .fpsw :is(h5,.fpsw-top strong,.fpsw-ring b,li strong){color:#1b3157}
+html[data-a-side="claro"] .fpsw-ring{background:radial-gradient(closest-side,#fff 76%,#0000 78% 100%),conic-gradient(#3b82f6 calc(var(--p)*1%),#14325a1a 0)}
+html[data-a-side="claro"] .fpsw :is(li time,.fpsw-chart u){color:#1b3157;background:#14325a0d}
+html[data-a-side="claro"] body .fpsw button.fpsw-nav:not(#_){color:#1b3157;background:#14325a0d;border-color:#14325a29}
+.fpsw{padding-bottom:0}.fpsw footer{position:sticky;bottom:0;z-index:2;margin:10px -18px 0;padding:10px 18px 12px;background:#0c2247}
+.fpsw-chart u{height:48px}
+html body #view .fpx.fpc .fpx-nav button.fpc-wk:not(#_){display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center!important}
+#view .fpx.fpc .fpc-wk>:is(span,strong){max-width:100%;margin:0;text-align:center}
+html[data-a-side="claro"] .fpsw footer{background:#fff}
 </style>
 
 
