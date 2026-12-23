@@ -5332,6 +5332,21 @@ function head(t,d,buttons=''){return `<div class="head"><div><h1>${t}</h1><p>${d
 function dashboardIcon(key){const p={trips:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',delivery:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/>',revenue:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',expenses:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/><path d="m15 17 2 2 4-4"/>',balance:'<path d="M3 17l6-6 4 3 8-9"/><path d="M15 5h6v6"/>',distance:'<path d="M4 19 19 4M7 4h12v12"/><circle cx="5" cy="19" r="2"/>',average:'<path d="M4 18V6m0 12h16M7 14l4-4 3 2 5-6"/>',fleet:'<path d="M2 7h13v11H2zM15 11h4l3 4v3h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M4 10h8M4 13h6"/>',route:'<path d=\"M1.5 17h10\"/><path d=\"M1.5 11v6M5 11v6M1.5 13.5h10\"/><path d=\"M11.5 17v-7h4l3 3.5V17h-7\"/><path d=\"M13 11.5h2.6l1.8 2H13z\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"18.5\" r=\"1.8\"/>',income:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10m4-7H10a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p[key]||p.trips}</svg>`}
 function stat(l,v,i,n,c=''){return `<div class="card stat-card"><div class="statlabel"><span>${l}</span><span class="staticon stat-icon icon-${i}">${dashboardIcon(i)}</span></div><div class="statvalue ${c}">${v}</div><div class="statnote">${n}</div><span class="stat-accent" aria-hidden="true"></span></div>`}
 function render(){let names={custos:'Custo por veículo',dashboard:'Painel gerencial',viagens:'Viagens',despesas:'Despesas das viagens',rh:'Controle RH · Chapas e diárias',cadastros:'Cadastros',relatorios:'Relatórios gerenciais',backup:'Backup e restauração',configuracoes:'Configurações'};if(!names[page])page='dashboard';$('#crumb').textContent=names[page];let v=$('#view');v.innerHTML=({custos:cpPage,dashboard:dashboard,viagens:tripsPage,despesas:expensesPage,rh:rhPage,cadastros:registerPage,relatorios:reportsPage,backup:backupPage,configuracoes:typeof settingsPage==='function'?settingsPage:dashboard})[page]();if(typeof afterRenderSettings==='function'&&page==='configuracoes')afterRenderSettings();}
+function fpOpenExpenses(cat){
+  const ym=dashMonth||month();
+  go('despesas');
+  const apply=()=>{
+    const m=document.getElementById('expMonth'),c=document.getElementById('expCat');
+    if(!m||!c||typeof filterExpenses!=='function') return false;
+    const add=(sel,v,t)=>{if(v&&![...sel.options].some(o=>o.value===v||o.text===v)){const o=document.createElement('option');o.value=v;o.textContent=t||v;sel.insertBefore(o,sel.options[1]||null)}};
+    if(ym){add(m,ym,typeof monthName==='function'?monthName(ym):ym);m.value=ym}
+    if(cat){add(c,cat);c.value=cat}
+    filterExpenses();
+    const r=document.getElementById('expenseResults');if(r&&r.scrollIntoView)r.scrollIntoView({behavior:'smooth',block:'start'});
+    return true;
+  };
+  if(!apply()) setTimeout(apply,80);
+}
 function fpPageFx(){
   const fx=document.documentElement.getAttribute('data-a-fx')||'none';
   setTimeout(fpPageNet,30);
@@ -5433,7 +5448,7 @@ function dashboard(){
   const maxBar=Math.max(1,...trend.flatMap(m=>[m.revenue,m.expenses]));
   const bars=trend.map(m=>`<button type="button" class="fpc-col${m.key===period?' on':''}" title="${nome(m.key)} · Receita ${money(m.revenue)} · Despesas ${money(m.expenses)}" onclick="dashMonth='${m.key}';render()"><span class="fpc-pair"><i class="r" style="--h:${Math.max(3,m.revenue/maxBar*100)}%"></i><i class="e" style="--h:${Math.max(3,m.expenses/maxBar*100)}%"></i></span><small>${curto(m.key)}</small></button>`).join('');
   const tripRow=t=>{const rec=Number(t.receita)||0,res=rec-total(t.despesas||[]);return `<button type="button" class="fpc-trip" onclick="editTrip('${String(t.id).replace(/'/g,'&#39;')}')"><span class="fpc-tk">${truck}</span><span class="fpc-tm"><b>${esc(t.origem||'—')} → ${esc(t.destino||'—')}</b><small>${esc(t.placa||'Sem placa')} · ${esc(t.motorista||'Motorista não informado')} · ${esc(dateBR(t.dataFaturamento||t.saida))}</small></span><span class="fpc-tv"><b>${money(rec)}</b><small class="${res<0?'neg':'pos'}">${money(res)}</small></span></button>`};
-  const catRows=cat.map(([k,n],i)=>`<div class="fpc-cat" style="--c:${cores[i%cores.length]}"><span class="fpc-rk">${i+1}</span><div><div class="fpc-cn"><b>${esc(k)}</b><strong>${nf(n/Math.max(1,cost)*100,1)}%</strong></div><div class="fpc-trk"><i style="width:${Math.min(100,n/max*100)}%"></i></div><small>${money(n)}</small></div></div>`).join('');
+  const catRows=cat.map(([k,n],i)=>`<button type="button" class="fpc-cat" style="--c:${cores[i%cores.length]}" data-cat="${esc(k)}" onclick="fpOpenExpenses(this.dataset.cat)" title="Ver os lançamentos de ${esc(k)} neste período"><span class="fpc-rk">${i+1}</span><div><div class="fpc-cn"><b>${esc(k)}</b><strong>${nf(n/Math.max(1,cost)*100,1)}%</strong></div><div class="fpc-trk"><i style="width:${Math.min(100,n/max*100)}%"></i></div><small>${money(n)}</small></div><span class="fpc-go" aria-hidden="true">›</span></button>`).join('');
   const rp=revenue>0?Math.max(0,Math.min(100,revenue/Math.max(1,revenue+cost)*100)):0;
   const ph=(ico,t,s,extra='')=>`<header><span class="fpc-ico${ico==='trips'||ico==='fleet'?' tk':''}">${ico==='trips'||ico==='fleet'?truck:dashboardIcon(ico)}</span><div><h3>${t}</h3><small>${s}</small></div>${extra}</header>`;
   return `<section class="fp-dashboard fpx fpc">${fpPageFx()}
@@ -5457,7 +5472,7 @@ function dashboard(){
   <article class="fpx-card fpc-card">${ph('fleet','Resumo da frota','Cadastros disponíveis no sistema')}
    <div class="fpc-fleet"><button onclick="go('cadastros')">${truck}<b>${vehicles.length}</b><span>Veículos</span><em>${fleetVehicles} ativos</em></button><button onclick="go('cadastros')">${dashboardIcon('average')}<b>${drivers.length}</b><span>Motoristas</span><em>${fleetDrivers} ativos</em></button><button onclick="go('despesas')">${dashboardIcon('expenses')}<b>${expenses.length}</b><span>Lançamentos</span><em>no período</em></button></div>
    <div class="fpc-duo"><button onclick="go('rh')"><i class="fpc-di">${dashboardIcon('delivery')}</i><span>Chapas / entregas</span><b>${nf(chapaQty)} UN</b></button><button onclick="go('rh')"><i class="fpc-di">${dashboardIcon('income')}</i><span>Diárias registradas</span><b>${nf(paidDays)}</b></button></div></article>
-  <article class="fpx-card fpc-card">${ph('expenses','Despesas por categoria','Participação nos gastos',`<button class="soft small" onclick="go('despesas')">Abrir →</button>`)}${cat.length?`<div class="fpc-cats">${catRows}</div>`:'<div class="fp-empty">Nenhuma despesa vinculada às viagens deste período.</div>'}</article>
+  <article class="fpx-card fpc-card">${ph('expenses','Despesas por categoria','Participação nos gastos',`<button class="soft small" onclick="fpOpenExpenses()">Abrir →</button>`)}${cat.length?`<div class="fpc-cats">${catRows}</div>`:'<div class="fp-empty">Nenhuma despesa vinculada às viagens deste período.</div>'}</article>
   <article class="fpx-card fpc-card fp-recent-panel">${ph('trips','Últimas viagens','Faturadas em '+esc(monthLabel),`<button class="soft small" onclick="go('viagens')">Ver todas →</button>`)}${recent.length?`<div class="fpc-trips">${recent.map(tripRow).join('')}</div>`:'<div class="fp-empty">Nenhuma viagem faturada neste período.</div>'}</article>
  </div>
  <div class="fpc-note2"><span>Competência: <b>${esc(monthLabel)}</b></span><span>Despesas vinculadas às viagens faturadas, independentemente da data do lançamento.</span></div>
@@ -5480,9 +5495,9 @@ function dashboard(){
   </div>
  </div>
  <div class="fpx-grid">
-  <article class="fpx-card fpx-wide"><header><h3>Para onde vai o dinheiro</h3><button class="soft small" onclick="go('despesas')">Abrir despesas</button></header>
+  <article class="fpx-card fpx-wide"><header><h3>Para onde vai o dinheiro</h3><button class="soft small" onclick="fpOpenExpenses()">Abrir despesas</button></header>
    <div class="fpx-money"><div class="fpx-margin"><div class="fpx-ring" style="--p:${Math.max(0,Math.min(100,sobra))}"><div><b>${nf(sobra,1)}%</b><span>de margem</span></div></div><p>${revenue>0?`De cada R$ 100 faturados, ${result>=0?'sobram':'faltam'} <strong>${money(Math.abs(sobra))}</strong>.`:'Sem faturamento neste mês.'}</p></div>
-   <div>${parts.length?`<div class="fpx-stack">${parts.map(([k,n],i)=>`<i style="flex:${n};background:${cores[i]}" title="${esc(k)}: ${money(n)}"></i>`).join('')}</div><ul>${parts.map(([k,n],i)=>`<li><i style="background:${cores[i]}"></i><span>${esc(k)}</span><b>${money(n)}</b><em>${nf(n/Math.max(1,cost)*100,1)}%</em></li>`).join('')}</ul>`:'<div class="fp-empty">Nenhuma despesa vinculada às viagens deste período.</div>'}</div></div>
+   <div>${parts.length?`<div class="fpx-stack">${parts.map(([k,n],i)=>`<i style="flex:${n};background:${cores[i]}" title="${esc(k)}: ${money(n)}"></i>`).join('')}</div><ul>${parts.map(([k,n],i)=>`<li${k==='Outras'?'':` class="fpx-catlink" data-cat="${esc(k)}" onclick="fpOpenExpenses(this.dataset.cat)" title="Ver os lançamentos de ${esc(k)} neste período"`}><i style="background:${cores[i]}"></i><span>${esc(k)}</span><b>${money(n)}</b><em>${nf(n/Math.max(1,cost)*100,1)}%</em></li>`).join('')}</ul>`:'<div class="fp-empty">Nenhuma despesa vinculada às viagens deste período.</div>'}</div></div>
   </article>
   <article class="fpx-card"><header><h3>Consumo e custos</h3></header><div class="fpx-metrics">${mini('Média de consumo',avgKmL===null?'—':avgKmL.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM ÷ litros de diesel','average')}${mini('Custo por KM',costPerKm===null?'—':money(costPerKm),'Despesas ÷ KM rodados','balance','red')}${mini('Quilometragem total',nf(km)+' km','Percurso das viagens','distance','navy')}${mini('Custo médio por viagem',money(avgCost),'Despesas ÷ viagens','expenses','red')}</div></article>
   <article class="fpx-card"><header><h3>Resumo da frota</h3></header><div class="fpx-fleet">${frota('fleet',vehicles.length,'Veículos',fleetVehicles+' ativos','cadastros')}${frota('average',drivers.length,'Motoristas',fleetDrivers+' ativos','cadastros')}${frota('expenses',expenses.length,'Lançamentos','no período','despesas')}${frota('route',nf(chapaQty),'Chapas / entregas','unidades','rh')}${frota('income',nf(paidDays),'Diárias','registradas','rh')}</div></article>
@@ -6875,7 +6890,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.9';
+  const APP_VERSION = '4.2.10';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -10837,10 +10852,27 @@ html body #view .fpx .fp-kpi{overflow:hidden}
 html body #view .fpx .fp-kpi:active{transform:scale(.985)!important;transition-duration:.08s}
 html[data-a-side="claro"] body #view .fpx .fp-mini-metric:hover::after{color:#fff}
 @media (prefers-reduced-motion:reduce){html body #view .fpx .fp-mini-metric,.fp-ripple{animation:none!important;transition:none!important}}
+
+/* ===== categorias clicáveis → Todas as despesas ===== */
+html body #view .fpc .fpc-cats{gap:6px}
+html body #view .fpc button.fpc-cat{position:relative;overflow:hidden;width:100%;margin:0;padding:10px 40px 8px 10px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,box-shadow .25s}
+html body #view .fpc button.fpc-cat:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 10%,var(--soft));box-shadow:0 14px 22px -16px var(--c),inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+html body #view .fpc button.fpc-cat:active{transform:scale(.98);transition-duration:.08s;box-shadow:inset 0 2px 10px #0005,0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent)}
+html body #view .fpc button.fpc-cat:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+html body #view .fpc button.fpc-cat:hover .fpc-rk{transform:scale(1.14) rotate(-6deg)}
+html body #view .fpc .fpc-rk{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+html body #view .fpc button.fpc-cat:hover .fpc-trk i{filter:brightness(1.15);box-shadow:0 0 16px var(--c)}
+html body #view .fpc .fpc-go{position:absolute;right:10px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);opacity:.45;transform:translateX(-3px);transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s,background .25s,color .25s}
+html body #view .fpc button.fpc-cat:hover .fpc-go{opacity:1;transform:none;background:var(--c);color:#0b1b34}
+html body #view .fpx-money li.fpx-catlink{cursor:pointer;border-radius:10px;padding-left:8px;padding-right:8px;margin:0 -8px;transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s;position:relative;overflow:hidden;user-select:none}
+html body #view .fpx-money li.fpx-catlink:hover{background:#ffffff12;transform:translateX(4px)}
+html body #view .fpx-money li.fpx-catlink:hover span{text-decoration:underline;text-underline-offset:3px}
+html body #view .fpx-money li.fpx-catlink:active{transform:scale(.985);transition-duration:.08s;background:#ffffff1f}
+html[data-a-side="claro"] body #view .fpx-money li.fpx-catlink:hover{background:#14325a10}
 </style>
 <script>
 (function(){
-  var SEL='.fp-mini-metric,.fp-kpi';
+  var SEL='.fp-mini-metric,.fp-kpi,.fpc-cat,.fpx-catlink';
   document.addEventListener('pointerdown',function(e){
     var t=e.target.closest&&e.target.closest(SEL); if(!t||!t.closest('.fpx')) return;
     var r=t.getBoundingClientRect(), i=document.createElement('i'); i.className='fp-ripple';
