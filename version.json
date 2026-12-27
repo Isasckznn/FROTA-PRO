@@ -1,9 +1,9 @@
 {
-  "version": "4.2.16",
-  "releaseDate": "2026-12-23",
+  "version": "4.2.19",
+  "releaseDate": "2026-12-27",
   "notes": [
-    "Semanas do mês: painel de detalhes interativo, com filtro por dia, atalho para a viagem, animações e rolagem presa ao painel",
-    "Painel Central: nova faixa Semanas do mês, com cabeçalho próprio e detalhes por semana",
-    "Painel Clássico Pro: faturamento por semana na barra do período"
+    "Modo painel: novos cartões do resultado, controles e barra de telas",
+    "Modo painel renovado: 9 telas, troca de mês dentro do painel e menu de telas",
+    "Modo painel passa a mostrar o mês selecionado, mesmo sem viagens"
   ]
 }
