@@ -1,7 +1,9 @@
 {
-  "version": "4.2.22",
+  "version": "4.2.26",
   "releaseDate": "2026-12-28",
   "notes": [
-    "Painel de busca com novo visual e mais limpo, sem contagens em placas, categorias e fornecedores"
+    "Categorias com campo de unidade de medida (UN ou LT)",
+    "Categoria nova lançada na viagem já é cadastrada com a unidade escolhida",
+    "Etanol entra como combustível, em litros e na média km/l"
   ]
 }
