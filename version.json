@@ -1,9 +1,7 @@
 {
-  "version": "4.2.19",
-  "releaseDate": "2026-12-27",
+  "version": "4.2.22",
+  "releaseDate": "2026-12-28",
   "notes": [
-    "Modo painel: novos cartões do resultado, controles e barra de telas",
-    "Modo painel renovado: 9 telas, troca de mês dentro do painel e menu de telas",
-    "Modo painel passa a mostrar o mês selecionado, mesmo sem viagens"
+    "Painel de busca com novo visual e mais limpo, sem contagens em placas, categorias e fornecedores"
   ]
 }

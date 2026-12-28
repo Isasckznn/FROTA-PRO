@@ -5308,10 +5308,11 @@ if(!db.viagens)db.viagens=[];if(!db.despesas)db.despesas=[];if(!db.fretes)db.fre
 (db.postos||[]).forEach(p=>{let n=String(p.nome||'').trim();if(n&&!db.fornecedores.some(f=>String(f.nome||'').trim().toLocaleLowerCase('pt-BR')===n.toLocaleLowerCase('pt-BR')))db.fornecedores.push({...p,id:p.id||crypto.randomUUID()})});db.postos=[];
 function isDieselCategory(value){return /diesel/i.test(String(value||''))}
 function isGasolineCategory(value){return /gasolina/i.test(String(value||''))}
+function isArlaCategory(value){return /arla/i.test(String(value||''))}
 function isFuelCategory(value){return isDieselCategory(value)||isGasolineCategory(value)||/combust/i.test(String(value||''))}
 function vehicleFuelType(plate){const key=String(plate||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const v=db.veiculos.find(x=>String(x.placa||'').toUpperCase().replace(/[^A-Z0-9]/g,'')===key);return key==='PJH5941'?'Gasolina':String(v?.combustivel||'Diesel')}
 function vehicleType(plate){const key=String(plate||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const v=db.veiculos.find(x=>String(x.placa||'').toUpperCase().replace(/[^A-Z0-9]/g,'')===key);return key==='PJH5941'?'Passeio':String(v?.tipo||'Caminhão')}
-function normalizeFuelExpense(x){if(!x.unidade)x.unidade='UN';if(x.quantidade===undefined)x.quantidade=1;if(isFuelCategory(x.categoria))x.unidade='LT';return x}
+function normalizeFuelExpense(x){if(!x.unidade)x.unidade='UN';if(x.quantidade===undefined)x.quantidade=1;if(isFuelCategory(x.categoria)||isArlaCategory(x.categoria))x.unidade='LT';return x}
 db.despesas.forEach(normalizeFuelExpense);db.viagens.forEach(t=>(t.despesas||[]).forEach(normalizeFuelExpense));
 /* Cadastro e classificação permanente da Fiat Strada Working. Não altera lançamentos de outros veículos. */
 function ensureStradaVehicle(){const isStrada=x=>String(x?.placa||'').toUpperCase().replace(/[^A-Z0-9]/g,'')==='PJH5941';let v=db.veiculos.find(isStrada);if(!v){v={id:crypto.randomUUID(),placa:'PJH5941',modelo:'FIAT STRADA WORKING',tipo:'Passeio',combustivel:'Gasolina',ano:''};db.veiculos.push(v)}else{v.placa='PJH5941';v.modelo='FIAT STRADA WORKING';v.tipo='Passeio';v.combustivel='Gasolina'}db.viagens.filter(isStrada).forEach(t=>(t.despesas||[]).forEach(e=>{if(isFuelCategory(e.categoria))e.categoria='GASOLINA';if(isFuelCategory(e.categoria))e.unidade='LT'}));db.despesas.filter(isStrada).forEach(e=>{if(isFuelCategory(e.categoria))e.categoria='GASOLINA';if(isFuelCategory(e.categoria))e.unidade='LT'});db.abastecimentos.filter(isStrada).forEach(e=>{e.combustivel='Gasolina'});}
@@ -5904,15 +5905,16 @@ function nextTripNumber(){const nums=db.viagens.map(t=>Number(String(t.numero||'
 function suggestionValues(name){const hist=(arr,key)=>arr.map(x=>x?.[key]).filter(Boolean);const unique=a=>[...new Set(a.map(x=>String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));const map={placa:unique([...hist(db.veiculos,'placa'),...hist(db.viagens,'placa'),...hist(db.despesas,'placa'),...hist(db.fretes,'placa'),...hist(db.abastecimentos,'placa')]),motorista:unique([...hist(db.motoristas,'nome'),...hist(db.viagens,'motorista'),...hist(db.despesas,'motorista'),...hist(db.fretes,'motorista'),...hist(db.abastecimentos,'motorista')]),fornecedor:unique([...hist(db.fornecedores,'nome'),...hist(db.despesas,'fornecedor'),...db.viagens.flatMap(t=>(t.despesas||[]).map(e=>e.descricao))]),cliente:unique([...hist(db.clientes,'nome'),...hist(db.viagens,'cliente'),...hist(db.fretes,'cliente')]),categoria:unique(db.categorias),origem:unique([...hist(db.origens,'nome'),...hist(db.viagens,'origem'),...hist(db.fretes,'origem')]),destino:unique([...hist(db.destinos,'nome'),...hist(db.viagens,'destino'),...hist(db.fretes,'destino')]),veiculo:unique([...hist(db.veiculos,'modelo'),...hist(db.viagens,'veiculo')]),posto:unique([...hist(db.fornecedores,'nome'),...hist(db.abastecimentos,'posto')]),combustivel:unique([...hist(db.combustiveis,'nome'),...hist(db.abastecimentos,'combustivel')])};return map[name]||[]}
 function field(label,name,value,type='text',required=false,opts=[]){let list=['placa','motorista','fornecedor','cliente','categoria','origem','destino','veiculo','posto','combustivel'].includes(name)?` list=\"suggest-${name}\"`:'';let el=type==='select'?`<select name=\"${name}\">${opts.map(o=>`<option ${value===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name=\"${name}\" type=\"${type}\" value=\"${esc(value)}\" ${required?'required':''} ${type==='number'?'step=\"0.01\"':''}${list}>`;let dl=list?`<datalist id=\"suggest-${name}\">${suggestionValues(name).map(v=>`<option value=\"${esc(v)}\"></option>`).join('')}</datalist>`:'';return `<div class=\"field\"><label>${label}${required?' *':''}</label>${el}${dl}</div>`}
 let tripExpenseCounter=0;
-function syncDieselUnit(categoryInput){if(isFuelCategory(categoryInput.value)){const row=categoryInput.closest('.tripExpenseRow');if(row){row.querySelector('.ex-unit').value='LT';updateExpenseUnitPrice(row.querySelector('.ex-unit'));updateTripSummary();const qty=row.querySelector('.ex-qty');if(!qty.value||Number(qty.value)===1)qty.focus();}}}
+function syncDieselUnit(categoryInput){if(isFuelCategory(categoryInput.value)||isArlaCategory(categoryInput.value)){const row=categoryInput.closest('.tripExpenseRow');if(row){row.querySelector('.ex-unit').value='LT';updateExpenseUnitPrice(row.querySelector('.ex-unit'));updateTripSummary();const qty=row.querySelector('.ex-qty');if(window.__fpCbPicked&&(!qty.value||Number(qty.value)===1))qty.focus();}}}
 function expenseDetailKind(category){
  const text=String(category||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(/enlon/.test(text))return 'tarp';
  const part=/(^|[^a-z0-9])pecas?(?=$|[^a-z0-9])/.test(text),service=/(^|[^a-z0-9])servicos?(?=$|[^a-z0-9])/.test(text);
  return part&&service?'both':part?'part':service?'service':'';
 }
 function expenseDetailConfig(category){
  const kind=expenseDetailKind(category);
- return {required:!!kind,label:kind==='part'?'Peça comprada':kind==='service'?'Serviço realizado':kind==='both'?'Peça comprada / serviço realizado':'Detalhe (opcional)',placeholder:kind==='part'?'Informe a peça comprada. Ex.: filtro de óleo':kind==='service'?'Informe o serviço realizado. Ex.: troca de óleo':kind==='both'?'Informe a peça comprada ou o serviço realizado':'Adicione uma informação sobre esta despesa'};
+ return {required:!!kind,label:kind==='tarp'?'Descrição do enlonamento':kind==='part'?'Peça comprada':kind==='service'?'Serviço realizado':kind==='both'?'Peça comprada / serviço realizado':'Detalhe (opcional)',placeholder:kind==='tarp'?'Descreva o enlonamento realizado. Ex.: troca da lona, reparo, cobertura da carga':kind==='part'?'Informe a peça comprada. Ex.: filtro de óleo':kind==='service'?'Informe o serviço realizado. Ex.: troca de óleo':kind==='both'?'Informe a peça comprada ou o serviço realizado':'Adicione uma informação sobre esta despesa'};
 }
 function syncExpenseDetail(categoryInput){
  const row=categoryInput.closest('.tripExpenseRow');if(!row)return;
@@ -5932,13 +5934,13 @@ function validateTripExpenseDetails(){
  for(let i=0;i<rows.length;i++){
   const row=rows[i];syncExpenseDetail(row.querySelector('.ex-cat'));const detail=row.querySelector('.ex-detail');
   if(detail.required&&!detail.value.trim()){
-   const message='Despesa '+(i+1)+': informe '+(expenseDetailKind(row.querySelector('.ex-cat').value)==='part'?'a peça comprada':expenseDetailKind(row.querySelector('.ex-cat').value)==='service'?'o serviço realizado':'a peça comprada ou o serviço realizado')+'.';
+   const message='Despesa '+(i+1)+': informe '+(expenseDetailKind(row.querySelector('.ex-cat').value)==='tarp'?'a descrição do enlonamento':expenseDetailKind(row.querySelector('.ex-cat').value)==='part'?'a peça comprada':expenseDetailKind(row.querySelector('.ex-cat').value)==='service'?'o serviço realizado':'a peça comprada ou o serviço realizado')+'.';
    detail.setCustomValidity(message);detail.focus();detail.reportValidity();notify(message);return false;
   }
  }
  return true;
 }
-function tripExpenseHTML(e={}){let id=e.id||('tmp'+(++tripExpenseCounter));const cfg=expenseDetailConfig(e.categoria),detail=e.detalhe||e.item||'',showDetail=cfg.required||!!String(detail).trim();return `<div class="tripExpenseRow" data-expense-id="${id}"><div class="field"><label>Data da despesa</label><input class="ex-date" type="date" value="${esc(e.data||today())}"></div><div class="field"><label>Categoria / tipo</label><input class="ex-cat" list="categoriesList" value="${esc(e.categoria||'')}" placeholder="Ex.: Diesel S10, peças" oninput="syncExpenseDetail(this);syncDieselUnit(this);updateTripSummary()" onchange="syncExpenseDetail(this);syncDieselUnit(this);updateTripSummary()"></div><div class="field"><label>Unidade</label><select class="ex-unit" onchange="updateExpenseUnitPrice(this);updateTripSummary()"><option value="UN" ${(e.unidade||'UN')==='UN'?'selected':''}>UN</option><option value="LT" ${e.unidade==='LT'?'selected':''}>LT</option></select></div><div class="field"><label>Quantidade</label><input class="ex-qty" type="number" min="0" step=".001" value="${esc(e.quantidade??1)}" oninput="updateExpenseUnitPrice(this);updateTripSummary()"></div><div class="field ex-detail-field"><button type="button" class="soft small ex-detail-toggle" onclick="revealExpenseDetail(this)" aria-expanded="${showDetail?'true':'false'}" ${cfg.required?'hidden':''}>${showDetail?'− Recolher detalhe':'＋ Adicionar detalhe'}</button><span class="ex-detail-status" hidden>Detalhe preenchido</span><label class="ex-detail-label" ${showDetail?'':'hidden'}>${cfg.label}${cfg.required?' *':''}</label><input class="ex-detail" value="${esc(detail)}" placeholder="${cfg.placeholder}" aria-label="${cfg.label}" ${cfg.required?'required':''} ${showDetail?'':'hidden'} oninput="this.closest('.tripExpenseRow').dataset.detailOpen='true';syncExpenseDetail(this.closest('.tripExpenseRow').querySelector('.ex-cat'))"></div><div class="field"><label>Fornecedor / local</label><input class="ex-desc" list="suggest-fornecedor" value="${esc(e.descricao||e.fornecedor||'')}" placeholder="Onde foi comprado / realizado?"></div><div class="field"><label>Valor total (R$)</label><input class="ex-value" type="number" min="0" step=".01" value="${esc(e.valor??'')}" oninput="updateExpenseUnitPrice(this);updateTripSummary()"></div><button type="button" class="danger" title="Excluir somente esta despesa" onclick="removeTripExpense(this)">✕</button><div class="ex-unit-price">Preço por <span class="ex-unit-label">${e.unidade==='LT'?'LT':'UN'}</span>: <b>${money((Number(e.quantidade)>0?Number(e.valor||0)/Number(e.quantidade):0))}</b></div><input class="ex-doc" type="hidden" value="${esc(e.documento||'')}"></div>`}
+function tripExpenseHTML(e={}){let id=e.id||('tmp'+(++tripExpenseCounter));const cfg=expenseDetailConfig(e.categoria),detail=e.detalhe||e.item||'',showDetail=cfg.required||!!String(detail).trim();return `<div class="tripExpenseRow" data-expense-id="${id}"><div class="field"><label>Data da despesa</label><input class="ex-date" type="date" value="${esc(e.data||today())}"></div><div class="field"><label>Categoria / tipo</label><input class="ex-cat" list="categoriesList" value="${esc(e.categoria||'')}" placeholder="Ex.: Diesel S10, peças" oninput="syncExpenseDetail(this);syncDieselUnit(this);updateTripSummary()" onchange="syncExpenseDetail(this);syncDieselUnit(this);updateTripSummary()"></div><div class="field"><label>Unidade</label><select class="ex-unit" onchange="updateExpenseUnitPrice(this);updateTripSummary()"><option value="UN" ${(e.unidade||'UN')==='UN'?'selected':''}>UN</option><option value="LT" ${(e.unidade==='LT'||(!e.unidade&&isArlaCategory(e.categoria)))?'selected':''}>LT</option></select></div><div class="field"><label>Quantidade</label><input class="ex-qty" type="number" min="0" step=".001" value="${esc(e.quantidade??1)}" oninput="updateExpenseUnitPrice(this);updateTripSummary()"></div><div class="field ex-detail-field"><button type="button" class="soft small ex-detail-toggle" onclick="revealExpenseDetail(this)" aria-expanded="${showDetail?'true':'false'}" ${cfg.required?'hidden':''}>${showDetail?'− Recolher detalhe':'＋ Adicionar detalhe'}</button><span class="ex-detail-status" hidden>Detalhe preenchido</span><label class="ex-detail-label" ${showDetail?'':'hidden'}>${cfg.label}${cfg.required?' *':''}</label><input class="ex-detail" value="${esc(detail)}" placeholder="${cfg.placeholder}" aria-label="${cfg.label}" ${cfg.required?'required':''} ${showDetail?'':'hidden'} oninput="this.closest('.tripExpenseRow').dataset.detailOpen='true';syncExpenseDetail(this.closest('.tripExpenseRow').querySelector('.ex-cat'))"></div><div class="field"><label>Fornecedor / local</label><input class="ex-desc" list="suggest-fornecedor" value="${esc(e.descricao||e.fornecedor||'')}" placeholder="Onde foi comprado / realizado?"></div><div class="field"><label>Valor total (R$)</label><input class="ex-value" type="number" min="0" step=".01" value="${esc(e.valor??'')}" oninput="updateExpenseUnitPrice(this);updateTripSummary()"></div><button type="button" class="danger" title="Excluir somente esta despesa" onclick="removeTripExpense(this)">✕</button><div class="ex-unit-price">Preço por <span class="ex-unit-label">${e.unidade==='LT'?'LT':'UN'}</span>: <b>${money((Number(e.quantidade)>0?Number(e.valor||0)/Number(e.quantidade):0))}</b></div><input class="ex-doc" type="hidden" value="${esc(e.documento||'')}"></div>`}
 function updateExpenseUnitPrice(el){const row=el.closest('.tripExpenseRow');if(!row)return;const qty=Number(row.querySelector('.ex-qty').value)||0,val=Number(row.querySelector('.ex-value').value)||0,unit=row.querySelector('.ex-unit').value;row.querySelector('.ex-unit-label').textContent=unit;row.querySelector('.ex-unit-price b').textContent=qty>0?money(val/qty):'—'}
 function addTripExpense(){let n=$('#noTripExpenses');if(n)n.remove();const host=$('#tripExpenses');host.insertAdjacentHTML('afterbegin',tripExpenseHTML());updateTripSummary();const first=host.querySelector('.tripExpenseRow .ex-date');if(first)first.focus()}
 async function removeTripExpense(btn){if(!await fpConfirm('Esta despesa será retirada da lista da viagem.',{title:'Remover despesa',confirmText:'Remover',anchor:btn}))return;if(!btn.isConnected)return;btn.closest('.tripExpenseRow').remove();updateTripSummary();if(!$$('#tripExpenses .tripExpenseRow').length)$('#tripExpenses').innerHTML='<div class="empty" id="noTripExpenses">Nenhuma despesa adicionada a esta viagem.</div>';notify('Despesa excluída');}
@@ -5949,7 +5951,7 @@ function tripFuelAverage(rows,initialValue,finalValue){
  const value=valid?km/liters:null;
  return {liters,value:value!==null&&Number.isFinite(value)?value:null};
 }
-function updateTripSummary(){let rows=$$('.tripExpenseRow'),costs=rows.reduce((s,r)=>s+(Number(r.querySelector('.ex-value').value)||0),0),rev=Number($('[name=receita]')?.value)||0,km=Math.max(0,(Number($('[name=kmFinal]')?.value)||0)-(Number($('[name=kmInicial]')?.value)||0));let lt=rows.filter(r=>r.querySelector('.ex-unit').value==='LT').reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0),un=rows.filter(r=>r.querySelector('.ex-unit').value==='UN').reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0);const average=tripFuelAverage(rows,$('[name=kmInicial]')?.value,$('[name=kmFinal]')?.value);let box=$('#tripSummary');if(box)box.innerHTML=[['Total de despesas',money(costs)],['Resultado da viagem',money(rev-costs)],['Quantidade LT',lt.toLocaleString('pt-BR',{maximumFractionDigits:3})+' LT'],['Quantidade UN',un.toLocaleString('pt-BR',{maximumFractionDigits:3})+' UN'],['KM rodados',km.toLocaleString('pt-BR')+' km'],['MÉDIA DA VIAGEM',average.value===null?'Não calculável':average.value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM rodados ÷ litros de combustível'],['Custo por KM',km?money(costs/km):'Não calculável']].map(x=>`<div class="sumtile${x[2]?' trip-fuel-average':''}"><small>${x[0]}</small><b>${x[1]}</b>${x[2]?`<span class="trip-fuel-note">${x[2]}</span>`:''}</div>`).join('');fpSyncTripSummarySticky()}
+function updateTripSummary(){let rows=$$('.tripExpenseRow'),costs=rows.reduce((s,r)=>s+(Number(r.querySelector('.ex-value').value)||0),0),rev=Number($('[name=receita]')?.value)||0,km=Math.max(0,(Number($('[name=kmFinal]')?.value)||0)-(Number($('[name=kmInicial]')?.value)||0));let lt=rows.filter(r=>r.querySelector('.ex-unit').value==='LT'&&isFuelCategory(r.querySelector('.ex-cat').value)).reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0),un=rows.filter(r=>r.querySelector('.ex-unit').value==='UN').reduce((s,r)=>s+(Number(r.querySelector('.ex-qty').value)||0),0);const average=tripFuelAverage(rows,$('[name=kmInicial]')?.value,$('[name=kmFinal]')?.value);let box=$('#tripSummary');if(box)box.innerHTML=[['Total de despesas',money(costs)],['Resultado da viagem',money(rev-costs)],['Litros de combustível',lt.toLocaleString('pt-BR',{maximumFractionDigits:3})+' LT'],['Quantidade UN',un.toLocaleString('pt-BR',{maximumFractionDigits:3})+' UN'],['KM rodados',km.toLocaleString('pt-BR')+' km'],['MÉDIA DA VIAGEM',average.value===null?'Não calculável':average.value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km/L','KM rodados ÷ litros de combustível'],['Custo por KM',km?money(costs/km):'Não calculável']].map(x=>`<div class="sumtile${x[2]?' trip-fuel-average':''}"><small>${x[0]}</small><b>${x[1]}</b>${x[2]?`<span class="trip-fuel-note">${x[2]}</span>`:''}</div>`).join('');fpSyncTripSummarySticky()}
 function fpSyncTripSummarySticky(){try{const box=document.getElementById('tripSummary');if(!box)return;const m=box.closest('.modal');if(!m)return;
  if(!m.__fpSumRO&&window.ResizeObserver){m.__fpSumRO=new ResizeObserver(()=>fpSyncTripSummarySticky());m.__fpSumRO.observe(m)}
  const h=m.querySelector('.modalhead')?.offsetHeight||81,f=m.querySelector('.modalfoot')?.offsetHeight||75;
@@ -6969,7 +6971,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.2.19';
+  const APP_VERSION = '4.2.22';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -13972,7 +13974,138 @@ body .fpsw button:is(.fpsw-nav,.fpsw-x):not(#_){position:relative;transition:tra
 @keyframes fpswCresce{from{transform:scaleY(0)}}@keyframes fpswEntra{from{opacity:0;transform:translateX(-12px)}}
 @media (prefers-reduced-motion:reduce){.fpsw *{animation:none!important;transition:none!important}}
 html[data-a-side="claro"] .fpsw li:hover,html[data-a-side="claro"] .fpsw-chart>span.sel{background:#14325a12}
-</style>
+</style><style id="fp-v4220-combo">#fpCbPanel{position:fixed;display:none;flex-direction:column;z-index:2147483000;background:#fff;border:1px solid #d3def0;border-radius:20px;box-shadow:0 34px 70px -24px rgba(8,26,54,.6),0 12px 26px -14px rgba(8,26,54,.3),0 0 0 4px rgba(47,111,228,.08);overflow:hidden;font-family:inherit;animation:fpCbIn .18s cubic-bezier(.2,.8,.2,1);transform-origin:top center}
+#fpCbPanel[style*="display: block"]{display:flex!important}
+#fpCbPanel.up{transform-origin:bottom center}
+@keyframes fpCbIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#fpCbPanel{animation:none}}
+#fpCbPanel svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#fpCbPanel .cb-head{position:relative;display:flex;align-items:center;gap:12px;padding:13px 15px;color:#fff;background:radial-gradient(120% 160% at 100% 0,rgba(99,163,255,.42),transparent 55%),linear-gradient(135deg,#0b1f3d,#163b6f 60%,#1d52a8)}
+#fpCbPanel .cb-head:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#2f6fe4,#7fd0ff,transparent)}
+#fpCbPanel .cb-hic{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+#fpCbPanel .cb-ht{flex:1;min-width:0}
+#fpCbPanel .cb-ht b{display:block;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fpCbPanel .cb-ht small{display:block;margin-top:2px;font-size:11.5px;color:#bcd2f5;font-weight:600}
+#fpCbPanel .cb-count{min-width:34px;text-align:center;background:#fff;color:#16407f;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+#fpCbPanel .cb-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 8px;background:linear-gradient(#f7f9fd,#fff 80px);scrollbar-width:thin;scrollbar-color:#c5d4ec transparent}
+#fpCbPanel .cb-sec{display:flex;align-items:center;gap:8px;padding:10px 6px 5px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7b8fae}
+#fpCbPanel .cb-sec:after{content:"";flex:1;height:1px;background:#e4ebf6}
+#fpCbPanel .cb-item{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;margin:2px 0;border:1px solid transparent;border-radius:13px;cursor:pointer;color:#0c2342;transition:background .12s,border-color .12s,box-shadow .12s,transform .12s}
+#fpCbPanel .cb-item i{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:800;color:var(--c,#2455a8);background:var(--b,#e6efff)}
+#fpCbPanel .cb-txt{flex:1;min-width:0}
+#fpCbPanel .cb-txt strong{display:block;font-size:13.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fpCbPanel .cb-txt small{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:11px;font-weight:600;color:#7b8fae;white-space:nowrap;overflow:hidden}
+#fpCbPanel .cb-txt small svg{width:11px;height:11px;flex:0 0 11px}
+#fpCbPanel mark{background:#dbe9ff;color:#1a50b8;border-radius:4px;padding:0 1px}
+#fpCbPanel .cb-tag{flex:0 0 auto;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:800;letter-spacing:.04em;color:#0a7152;background:#e2f5ee}
+#fpCbPanel .cb-tag.req{color:#8d5a06;background:#fff0d6}
+#fpCbPanel .cb-go{flex:0 0 24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;background:#2f6fe4;opacity:0;transform:translateX(-6px);transition:.14s}
+#fpCbPanel .cb-go svg{width:14px;height:14px;stroke-width:2.6}
+#fpCbPanel .cb-item.cur .cb-go{opacity:1;transform:none;background:#12946b}
+#fpCbPanel .cb-item.on{background:linear-gradient(90deg,#e7f0ff,#f6f9ff);border-color:#c3d7fa;box-shadow:0 8px 18px -12px rgba(31,86,196,.6);transform:translateX(2px)}
+#fpCbPanel .cb-item.on i{color:#fff;background:linear-gradient(135deg,#0f2a55,#2f6fe4)}
+#fpCbPanel .cb-item.on .cb-go{opacity:1;transform:none}
+#fpCbPanel .cb-plate{flex:0 0 auto;min-width:112px;border:1.5px solid #14315c;border-radius:7px;overflow:hidden;text-align:center;background:#fff}
+#fpCbPanel .cb-plate em{display:block;background:#1d4fae;color:#fff;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.22em;line-height:11px}
+#fpCbPanel .cb-plate strong{display:block;padding:2px 8px;font:800 14px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:#0c1b33}
+#fpCbPanel .cb-new{margin-top:7px;border:1.5px dashed #a9bfe3;background:#f6f9ff}
+#fpCbPanel .cb-new i{--c:#0a7d55;--b:#e2f5ee}
+#fpCbPanel .cb-empty{padding:22px 14px;text-align:center;color:#6a7f9d;font-size:13px;font-weight:600}
+#fpCbPanel .cb-empty svg{display:block;width:30px;height:30px;margin:0 auto 8px;color:#a9bfe3}
+#fpCbPanel .cb-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;font-size:11px;color:#6a7f9d;font-weight:600;background:#f2f6fc;border-top:1px solid #e1e8f3}
+#fpCbPanel kbd{display:inline-block;min-width:18px;margin-right:3px;padding:1px 5px;border:1px solid #cfdaec;border-bottom-width:2px;border-radius:5px;background:#fff;font:700 10px ui-monospace,Consolas,monospace;color:#2a466f;text-align:center}
+#fpCbPanel .cb-keys{display:flex;gap:9px;white-space:nowrap}
+@media (hover:none){#fpCbPanel .cb-keys{display:none}}
+html[data-mode="dark"] #fpCbPanel{background:#0f1d31;border-color:#29405f}
+html[data-mode="dark"] #fpCbPanel .cb-list{background:#0f1d31}
+html[data-mode="dark"] #fpCbPanel .cb-item{color:#e3ecfa}
+html[data-mode="dark"] #fpCbPanel .cb-item.on,html[data-mode="dark"] #fpCbPanel .cb-new{background:#1a3052;border-color:#35588c}
+html[data-mode="dark"] #fpCbPanel .cb-foot{background:#0c1829;border-color:#223752;color:#93a8c8}
+html[data-mode="dark"] #fpCbPanel .cb-sec:after{background:#223752}
+#fpCbPanel .cb-plate+.cb-txt small{white-space:normal;line-height:1.35}
+html body input.fp-cb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232455a8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px!important;padding-right:38px!important}
+</style><script id="fp-v4220-combo-js">/* FrotaPro 4.2.20 · seletor inteligente (substitui a lista gigante do navegador) */
+(function(){
+if(window.__fpCombo)return;window.__fpCombo=1;
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let panel=null,cur=null,items=[],act=-1,guard=false;
+function adopt(el){if(el&&el.tagName==='INPUT'&&el.hasAttribute('list')){el.setAttribute('data-fp-list',el.getAttribute('list'));el.removeAttribute('list');el.setAttribute('autocomplete','off');el.classList.add('fp-cb')}}
+function scan(root){(root.querySelectorAll?root.querySelectorAll('input[list]'):[]).forEach(adopt)}
+function opts(el){const dl=document.getElementById(el.getAttribute('data-fp-list'));if(!dl)return[];const seen=new Set(),out=[];dl.querySelectorAll('option').forEach(o=>{const v=(o.value||o.textContent||'').trim();if(v&&!seen.has(v)){seen.add(v);out.push(v)}});return out}
+function ensure(){if(panel)return panel;panel=document.createElement('div');panel.id='fpCbPanel';panel.setAttribute('role','listbox');document.body.appendChild(panel);
+ panel.addEventListener('mousedown',e=>{e.preventDefault();const it=e.target.closest('[data-i]');if(it)pick(+it.dataset.i)});
+ panel.addEventListener('mousemove',e=>{const it=e.target.closest('[data-i]');if(it&&+it.dataset.i!==act){act=+it.dataset.i;paint()}});return panel}
+function hl(v,q){if(!q)return escH(v);const n=norm(v),i=n.indexOf(q);if(i<0)return escH(v);return escH(v.slice(0,i))+'<mark>'+escH(v.slice(i,i+q.length))+'</mark>'+escH(v.slice(i+q.length))}
+const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const IC={tag:svg('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>'),store:svg('<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6"/>'),user:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),truck:svg('<path d="M3 16V6h11v10M14 9h4l3 4v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),pin:svg('<path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),brief:svg('<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>'),drop:svg('<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>'),wrench:svg('<path d="M14.500 6.500a4 4 0 005 5L11 20a2.100 2.100 0 01-3-3l8.500-8.500a4 4 0 01-2-2z"/>'),search:svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),check:svg('<path d="M5 12l5 5 9-10"/>'),arrow:svg('<path d="M5 12h14M13 6l6 6-6 6"/>')};
+const TINT=[['#2455a8','#e6efff'],['#0b6f8a','#e0f4f8'],['#4b46b5','#ecebfd'],['#0a7152','#e2f5ee'],['#35557d','#e9eef6']];
+function kindOf(el){return el.getAttribute('data-fp-list').replace(/^suggest-/,'')}
+function headIcon(k){return IC[{fornecedor:'store',posto:'store',motorista:'user',placa:'truck',veiculo:'truck',origem:'pin',destino:'pin',cliente:'brief',combustivel:'drop'}[k]||'tag']}
+function usage(k){const m=new Map(),add=v=>{v=norm(v).trim();if(v)m.set(v,(m.get(v)||0)+1)};
+ try{const trips=db.viagens||[],ex=[...(db.despesas||[]),...trips.flatMap(t=>t.despesas||[])];
+  if(k==='categoriesList'||k==='categoria')ex.forEach(e=>add(e.categoria));
+  else if(k==='fornecedor'||k==='posto')ex.forEach(e=>add(e.descricao||e.fornecedor));
+  else trips.forEach(t=>add(t[k]))}catch(e){}return m}
+function row(it,i,k,q,use){
+ const v=it.v,isCur=norm(v)===norm(cur.value).trim(),go=`<span class="cb-go">${isCur?IC.check:IC.arrow}</span>`,cls='cb-item'+(isCur?' cur':''),n=use.get(norm(v).trim())||0;
+ if(k==='placa'){const reg=(db.veiculos||[]).find(x=>norm(x.placa)===norm(v)),sub=reg?.modelo||'';
+  return `<div class="${cls}" role="option" data-i="${i}"><span class="cb-plate"><em>BRASIL</em><strong>${hl(v,q)}</strong></span><span class="cb-txt"><small>${escH(sub)}</small></span>${go}</div>`}
+ let title=v,sub='',subIcon='',icon,tag='';
+ if(k==='fornecedor'||k==='posto'){const p=v.lastIndexOf(' - ');if(p>0){title=v.slice(0,p);sub=v.slice(p+3);subIcon=IC.pin}}
+ else if(k==='motorista'||k==='veiculo'){if(n)sub=n+' viage'+(n===1?'m':'ns')}
+ const words=title.split(/\s+/).filter(w=>/[a-z0-9]/i.test(norm(w)));
+ icon=escH(((words[0]||'?')[0]+(words.length>1?words[words.length-1][0]:'')).toUpperCase());
+ if(k==='categoriesList'||k==='categoria'){
+  const c=norm(v);icon=/diesel|gasolina|combust|arla/.test(c)?IC.drop:/servic|peca|manut|pneu|enlona/.test(c)?IC.wrench:IC.tag;
+  try{if(isLiquidCategoryName(c))tag='<span class="cb-tag">LT</span>';else if(cur.classList.contains('ex-cat')&&expenseDetailKind(v))tag='<span class="cb-tag req">DESCRIÇÃO</span>'}catch(e){}}
+ else if(k==='origem'||k==='destino'||k==='cliente')icon=headIcon(k);
+ const t=TINT[[...v].reduce((a,ch)=>a+ch.charCodeAt(0),0)%TINT.length];
+ return `<div class="${cls}" role="option" data-i="${i}" title="${escH(v)}"><i style="--c:${t[0]};--b:${t[1]}">${icon}</i><span class="cb-txt"><strong>${hl(title,q)}</strong>${sub?`<small>${subIcon}${subIcon?hl(sub,q):escH(sub)}</small>`:''}</span>${tag}${go}</div>`}
+function isLiquidCategoryName(c){return /diesel|gasolina|combust/.test(c)||/(^|[^a-z])arla([^a-z]|$)/.test(c)}
+function build(){
+ const all=opts(cur),q=norm(cur.value).trim(),small=all.length<=12,LIMIT=small?12:8,k=kindOf(cur),use=usage(k),freq=v=>use.get(norm(v).trim())||0;
+ let m=q?all.filter(v=>norm(v).includes(q)):all.slice(),top=0;
+ if(q)m.sort((a,b)=>{const A=norm(a),B=norm(b),sa=A.startsWith(q)?0:A.split(/[\s\-\/]+/).some(w=>w.startsWith(q))?1:2,sb=B.startsWith(q)?0:B.split(/[\s\-\/]+/).some(w=>w.startsWith(q))?1:2;return sa-sb||A.localeCompare(B)});
+ else{const used=m.filter(freq).sort((a,b)=>freq(b)-freq(a)).slice(0,4);top=used.length;m=used.concat(m.filter(v=>!used.includes(v)))}
+ const total=m.length,shown=m.slice(0,LIMIT);
+ const exact=all.some(v=>norm(v)===q);
+ items=shown.map(v=>({v}));if(q&&!exact)items.push({v:cur.value.trim(),novo:true});
+ act=items.length?(items[0].novo&&shown.length?1:0):-1;
+ const label=cur.closest('.field')?.querySelector('label')?.textContent.replace('*','').trim()||'Opções';
+ let h=`<div class="cb-head"><span class="cb-hic">${headIcon(k)}</span><div class="cb-ht"><b>${escH(label)}</b><small>${q?'Resultado da busca':'Escolha ou digite para buscar'}</small></div><span class="cb-count">${q?total:all.length}</span></div><div class="cb-list">`;
+ if(!shown.length)h+=`<div class="cb-empty">${IC.search}${q?'Nada encontrado para “'+escH(cur.value)+'”.':'Nenhum cadastro ainda. Digite para criar.'}</div>`;
+ items.forEach((it,i)=>{
+  if(!q&&top&&i===0)h+='<div class="cb-sec">Mais usados</div>';
+  if(!q&&top&&i===top)h+='<div class="cb-sec">Outros cadastros</div>';
+  h+=it.novo?`<div class="cb-item cb-new" role="option" data-i="${i}"><i>＋</i><span class="cb-txt"><strong>Usar “${escH(it.v)}”</strong><small>como novo cadastro</small></span><span class="cb-go">${IC.arrow}</span></div>`:row(it,i,k,q,use)});
+ h+=`</div><div class="cb-foot"><span class="cb-keys"><span><kbd>↑</kbd><kbd>↓</kbd>navegar</span><span><kbd>Enter</kbd>escolher</span><span><kbd>Esc</kbd>fechar</span></span><span>${shown.length<total?shown.length+' de '+total:total+' '+(total===1?'item':'itens')}</span></div>`;
+ ensure().innerHTML=h;paint();place();
+}
+function paint(){if(!panel)return;panel.querySelectorAll('.cb-item').forEach(e=>e.classList.toggle('on',+e.dataset.i===act));const a=panel.querySelector('.cb-item.on');if(a)a.scrollIntoView({block:'nearest'})}
+function place(){if(!panel||!cur)return;const r=cur.getBoundingClientRect(),vh=innerHeight,vw=innerWidth;panel.style.display='block';
+ const w=Math.min(Math.max(r.width,360),vw-16);panel.style.width=w+'px';let left=Math.min(Math.max(8,r.left),vw-w-8);panel.style.left=left+'px';
+ const h=panel.offsetHeight,below=vh-r.bottom-10,above=r.top-10;
+ if(below>=Math.min(h,260)||below>=above){panel.style.top=(r.bottom+6)+'px';panel.style.bottom='auto';panel.style.maxHeight=Math.min(470,Math.max(160,below))+'px';panel.classList.remove('up')}
+ else{panel.style.top='auto';panel.style.bottom=(vh-r.top+6)+'px';panel.style.maxHeight=Math.min(470,Math.max(160,above))+'px';panel.classList.add('up')}}
+function open(el){adopt(el);if(!el.hasAttribute('data-fp-list'))return;cur=el;build();el.setAttribute('aria-expanded','true')}
+function close(){if(panel)panel.style.display='none';if(cur)cur.setAttribute('aria-expanded','false');cur=null;items=[];act=-1}
+function pick(i){const it=items[i];if(!it||!cur)return;const el=cur;guard=true;window.__fpCbPicked=true;el.value=it.v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));guard=false;window.__fpCbPicked=false;close();el.dispatchEvent(new CustomEvent('fpcombo',{bubbles:true,detail:it.v}))}
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input[list],input[data-fp-list]'))open(t);else if(!(panel&&panel.contains(t)))close()});
+document.addEventListener('click',e=>{const t=e.target;if(t.matches&&t.matches('input[data-fp-list]')&&(!panel||panel.style.display!=='block'||cur!==t))open(t)});
+document.addEventListener('input',e=>{if(guard)return;const t=e.target;if(t.matches&&t.matches('input[data-fp-list]')){if(cur!==t)cur=t;build()}},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(!(t.matches&&t.matches('input[data-fp-list]')))return;
+ if(e.key==='Enter'&&cur!==t&&t.hasAttribute('data-fp-list')){cur=t;build()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!cur||panel.style.display!=='block'){open(t);e.preventDefault();return}if(!items.length)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;paint()}
+ else if(e.key==='Enter'&&cur&&panel.style.display==='block'&&act>=0&&items[act]){e.preventDefault();e.stopPropagation();pick(act)}
+ else if(e.key==='Escape'&&cur){e.stopPropagation();close()}
+ else if(e.key==='Tab'&&cur&&panel.style.display==='block'&&act>=0&&items[act]&&norm(cur.value).trim()&&!items[act].novo){pick(act)}},true);
+document.addEventListener('mousedown',e=>{if(panel&&cur&&!panel.contains(e.target)&&e.target!==cur)close()},true);
+addEventListener('resize',place);document.addEventListener('scroll',()=>{if(cur)place()},true);
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('input[list]'))adopt(n);scan(n)}}))}).observe(document.documentElement,{childList:true,subtree:true});
+scan(document);
+})();
+</script>
 
 
 
