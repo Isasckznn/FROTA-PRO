@@ -1,7 +1,10 @@
 {
-  "version": "5.2.1",
-  "releaseDate": "2026-12-28",
+  "version": "5.2.3",
+  "releaseDate": "2026-12-29",
   "notes": [
-    "Novo: Manutenção por KM e rodízio de pneus"
+    "Manutenção e pneus com muito mais vida: cartões da frota, indicadores com ícones, estoque de pneus e Torre de Controle redesenhados",
+    "Corrigido: código de pneu com muitos dígitos estourava o desenho do caminhão",
+    "Corrigido: etiqueta \"Sem dados\" e botão \"Manutenção\" cortados nos cartões",
+    "Novo painel de indicadores no veículo e cadastro rápido de pneus mais claro"
   ]
 }
