@@ -1904,6 +1904,7 @@ body.cp-presenting{overflow:hidden!important}body.cp-presenting .side,body.cp-pr
 //# sourceMappingURL=pdf-lib.min.js.map
 
 // Ajustes solicitados: integrar os lançamentos manuais da Strada em Viagens e eliminar Transportadoras/Barreto dos painéis e apresentação.
+if(typeof cpThirdView==='function'){
 const cpThirdViewOriginal=cpThirdView;
 cpThirdView=function(m){
  let body='';
@@ -1951,6 +1952,7 @@ cpPresentSources=function(){
  });
 };
 
+}
 </script>
 <style id="frotapro-apresentacao-compacta-profissional">
 /* Apresentação: colunas enxutas, alinhadas e com hierarquia visual consistente em todas as abas. */
@@ -6981,7 +6983,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '4.4.0';
+  const APP_VERSION = '5.0.0';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11259,7 +11261,7 @@ const A={
  async sugerir(){const L=tipo(plate),last=L==='truck'?'3':'2',suf=L==='leve'?'':'F',pairs=[['1E',last+'E'+suf],['1D',last+'D'+suf]],at=p=>F().pneus.find(t=>t.plate===plate&&t.pos===p),mv=[];
   pairs.forEach(([a,b])=>{const x=at(a),y=at(b);if(x&&y)mv.push([x,b],[y,a])});
   if(!mv.length)return notify('Cadastre os pneus da frente e do último eixo.');
-  if(await fpConfirm('Trocar os pneus dianteiros com os '+(suf?'externos ':'')+'do último eixo, no mesmo lado? Confira antes se as medidas e o tipo servem nos dois eixos.'))move(mv,'Rodízio dianteira ↔ traseira')},
+  if(await fpConfirm('Trocar os pneus dianteiros com os '+(suf?'externos ':'')+'do último eixo, no mesmo lado? Confira antes se as medidas e o tipo servem nos dois eixos.',{title:'Rodízio',confirmText:'Fazer rodízio'}))move(mv,'Rodízio dianteira ↔ traseira')},
  tipo(v){F().tipo[plate]=v;const ok=[...LAYOUT[v].flat(),'E'];F().pneus.filter(t=>t.plate===plate&&t.pos&&!ok.includes(t.pos)).forEach(t=>{t.km=run(t);t.pos='';t.plate='';t.status='estoque'});sel=null;save()}
 };
 function move(list,texto){const km=odo(plate);list.map(([t,pos])=>[t,pos,run(t)]).forEach(([t,pos,r])=>{t.km=r;t.base=km;t.pos=pos;t.status=pos?'uso':'estoque';t.plate=pos?plate:''});F().historico.unshift({id:uid(),plate,data:today(),item:texto,km,valor:0,obs:''});save()}
@@ -11292,12 +11294,13 @@ function view(){const all=plates();if(!all.length)return '<div class="mn"><div c
  const peso=p=>{const s=F().planos.filter(x=>x.plate===p).map(x=>status(x).cls);return s.includes('bad')?'bad':s.includes('warn')?'warn':s.length?'ok':''};
  if(!all.includes(plate))plate=all[0];
  const f=F(),planos=f.planos.filter(x=>x.plate===plate).sort((a,b)=>status(a).left-status(b).left),prox=planos[0],v=db.veiculos.find(z=>P(z.placa)===plate),hist=f.historico.filter(x=>x.plate===plate).slice(0,20);
- const corpo=aba==='pneus'?pneus():aba==='hist'?`<div class="mn-panel">${hist.map(h=>`<div class="mn-line"><span class="mn-dot"></span><div><b>${esc(h.item)}</b><small>${esc(h.obs||'')}</small></div><span>${h.data.split('-').reverse().join('/')}</span><span>${n(h.km)} km</span><b>${h.valor?money(h.valor):''}</b></div>`).join('')||'<p>Os serviços e rodízios registrados aparecem aqui.</p>'}</div>`:manut(planos);
- return `<div class="mn"><div class="mn-chips">${all.map(p=>`<button class="mn-chip ${p===plate?'on':''}" onclick="fpMn.pick('${p}')"><span class="mn-dot ${peso(p)}"></span>${p}</button>`).join('')}</div>
+ const corpo=aba==='ordem'?window.fpOf.ordem():aba==='pneus'?window.fpOf.veiculo():aba==='hist'?`<div class="mn-panel">${hist.map(h=>`<div class="mn-line"><span class="mn-dot"></span><div><b>${esc(h.item)}</b><small>${esc(h.obs||'')}</small></div><span>${h.data.split('-').reverse().join('/')}</span><span>${n(h.km)} km</span><b>${h.valor?money(h.valor):''}</b></div>`).join('')||'<p>Os serviços e rodízios registrados aparecem aqui.</p>'}</div>`:manut(planos);
+ if(!window.fpOf.aberto)return window.fpOf.frota();
+ return `<div class="mn">${window.fpOf.voltar()}
  <div class="mn-hero"><div><small>${esc(v?.modelo||'Veículo')}</small><b>${plate}</b></div><div class="big"><small>Hodômetro</small><b>${n(odo(plate))} km</b></div><div><small>Próximo serviço</small><b>${prox?esc(prox.item):'Sem plano'}</b></div><button class="mn-btn" onclick="fpMn.km()">Atualizar KM</button></div>
- <div class="mn-tabs">${[['manut','Manutenção'],['hist','Histórico']].map(([k,l])=>`<button class="mn-tab ${aba===k?'on':''}" onclick="fpMn.aba('${k}')">${l}</button>`).join('')}</div>${corpo}</div>`}
+ <div class="mn-tabs">${[['manut','Manutenção'],['pneus','Pneus no veículo'],['ordem','Troca de pneus'],['hist','Histórico']].map(([k,l])=>`<button class="mn-tab ${aba===k?'on':''}" onclick="fpMn.aba('${k}')">${l}</button>`).join('')}</div>${corpo}</div>`}
 window.fpMn=A;
-window.fpCore={F,P,n,uid,plates,odo,run,nome,grau,form,inp,save,pneus,get plate(){return plate},set plate(v){if(v!==plate){plate=v;sel=null;moving=false}}};
+window.fpCore={LAYOUT,tipo,status,desenho,F,P,n,uid,plates,odo,run,nome,grau,form,inp,save,pneus,get plate(){return plate},set plate(v){if(v!==plate){plate=v;sel=null;moving=false}}};
 const nav=document.querySelector('.nav button[data-page="custos"]');
 nav.insertAdjacentHTML('afterend','<button data-page="manut"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></span><span>Manutenção<span class="fp-sub">KM e pneus</span></span></button>');
 const btn=nav.nextElementSibling;btn.onclick=()=>go('manut');
@@ -11359,12 +11362,176 @@ function view(){const corpo={painel,
  montagem:()=>`<div class="mn-chips">${plates().map(p=>`<button class="mn-chip ${p===C.plate?'on':''}" onclick="fpMn.pnPlaca('${p}')">${p}</button>`).join('')}</div>${C.pneus()}`,
  hist:()=>`<div class="mn-panel">${F().insp.map(i=>{const t=get(i.pneu)||{code:'?'};return `<div class="pn-row"><div><b>Fogo ${esc(t.code)}</b><small>${i.data.split('-').reverse().join('/')} · ${n(i.km)} km</small></div><div>${i.sulco} mm${i.psi?' · '+i.psi+' PSI':''}<small>Carcaça ${esc(i.carcaca)} · avaria: ${esc(i.avaria)}</small></div></div>`}).join('')||'<p>As inspeções aparecem aqui. Use "Inspecionar" na lista de pneus.</p>'}</div>`,
  modelos:()=>`<div class="mn-panel">${F().modelos.map(m=>`<div class="pn-row"><div><b>${esc(m.marca)} ${esc(m.modelo)}</b><small>${esc(m.medida)}</small></div><b>${m.sulco} mm originais</b></div>`).join('')||'<p>Padronize marca, modelo, medida e sulco original.</p>'}<div class="mn-actions"><button class="mn-btn p" onclick="fpMn.modelo()">Novo modelo</button></div></div>`}[aba]();
- return `<div class="mn"><div class="mn-hero"><div class="big"><small>Gestão de pneus</small><b>${list().length} cadastrados</b></div><button class="mn-btn" onclick="fpMn.pnNovo()">Cadastrar pneu</button></div><div class="mn-tabs">${[['painel','Painel'],['lista','Pneus'],['montagem','Montagem e rodízio'],['hist','Inspeções'],['modelos','Modelos']].map(([k,l])=>`<button class="mn-tab ${aba===k?'on':''}" onclick="fpMn.pnAba('${k}')">${l}</button>`).join('')}</div>${corpo}</div>`}
+ return `<div class="mn">${window.fpOf.chave(true)}<div class="mn-hero"><div class="big"><small>Gestão de pneus</small><b>${list().length} cadastrados</b></div><button class="mn-btn" onclick="fpMn.pnNovo()">Cadastrar pneu</button><button class="mn-btn" style="margin-left:0" onclick="fpOf.relatorio()">Relatório em PDF</button></div><div class="mn-tabs">${[['painel','Painel'],['lista','Pneus'],['hist','Inspeções'],['modelos','Modelos']].map(([k,l])=>`<button class="mn-tab ${aba===k?'on':''}" onclick="fpMn.pnAba('${k}')">${l}</button>`).join('')}</div>${corpo}</div>`}
 const ref=document.querySelector('.nav button[data-page="manut"]');
 ref.insertAdjacentHTML('afterend','<button data-page="pneus"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span><span>Pneus<span class="fp-sub">estoque e rodízio</span></span></button>');
 ref.querySelector('.fp-sub').textContent='serviços por KM';ref.nextElementSibling.onclick=()=>go('pneus');
 const base=window.render;
 window.render=function(){if(page!=='pneus')return base.apply(this,arguments);if(!plates().includes(C.plate))C.plate=plates()[0]||'';$('#crumb').innerHTML='<span class="cr-root">FrotaPro</span><span class="cr-sep">›</span><span class="cr-cur">Pneus</span>';$('#view').innerHTML=view()};
+})();
+</script>
+<style id="fp-of-css">
+.mn{max-width:1180px}.mn-chips{flex-wrap:wrap;overflow:visible}
+.of-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.of-top input{flex:1;min-width:200px;padding:11px 14px;border:1px solid #cfdae9;border-radius:12px}
+.of-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.of-card{background:#fff;border:1px solid #dce5f1;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 30px -22px #10233f}
+.of-head{background:#10233f;color:#fff;padding:14px 18px;border-bottom:5px solid var(--c,#8b9bb5);display:flex;justify-content:space-between;align-items:center;gap:8px}.of-head b{font-size:21px;letter-spacing:.04em}.of-head small{display:block;color:#a9bddd}
+.of-body{padding:14px 18px;display:grid;gap:10px;flex:1}.of-km{font-size:26px;font-weight:800}.of-body small{color:#73859f}
+.of-tires{display:flex;gap:4px;flex-wrap:wrap}.of-tires i{width:13px;height:22px;border-radius:4px;background:var(--c,#dbe3ef)}
+.of-foot{display:flex;gap:8px;padding:0 18px 16px}.of-foot button{flex:1}
+.of-table{width:100%;border-collapse:collapse}.of-table th,.of-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #e6edf6}.of-table select{width:100%;padding:8px;border:1px solid #cfdae9;border-radius:8px}
+#fp-print{display:none}
+@media print{@page{size:A4;margin:10mm}html,body{background:#fff!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important}body>*:not(#fp-print){display:none!important}#fp-print{display:block!important;color:#000;font:11px Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#fp-print h1{font-size:17px;margin:0}#fp-print header{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px}#fp-print table{width:100%;border-collapse:collapse;margin-top:8px}#fp-print th,#fp-print td{border:1px solid #333!important;padding:5px 4px!important;height:19px;text-align:left;color:#000!important;background:#fff!important;font-size:10px!important;letter-spacing:0!important}#fp-print th{background:#ddd!important}#fp-print svg{display:block;margin:6px auto;height:92mm;width:auto}#fp-print .ass{display:flex;gap:24px;margin-top:34px}#fp-print .ass div{flex:1;border-top:1px solid #000;text-align:center;padding-top:3px}}
+</style>
+<style id="fp-skin">
+.mn-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.mn-ico{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#2f6fe4,#173f91);box-shadow:0 14px 28px -12px #1d4ed8;display:grid;place-items:center;flex:0 0 62px}.mn-ico svg,.of-ico svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:1.8}.mn-head h1{margin:0;font-size:29px}.mn-head p{margin:3px 0 0;color:#667a99}
+.mn .mn-tabs{border:1px solid #d5e0f0;background:#fff;border-radius:16px;padding:6px;gap:6px;width:max-content;max-width:100%;overflow-x:auto}.mn .mn-tabs button.mn-tab{border:0;border-radius:11px;padding:10px 18px}.mn .mn-tabs button.mn-tab.on{background:linear-gradient(135deg,#2f6fe4,#1a46a3);color:#fff}
+.mn .mn-btn.p{background:linear-gradient(135deg,#2f6fe4,#1a46a3)!important;box-shadow:0 10px 18px -10px #1d4ed8}
+.mn-hero{background:radial-gradient(circle at 85% -20%,#3b72d6,transparent 55%),linear-gradient(135deg,#132a50,#0d1c36);box-shadow:0 20px 36px -24px #0d1c36}
+.of-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.of-kpi{position:relative;overflow:hidden;border-radius:18px;padding:18px 20px 30px;color:#fff;background:linear-gradient(150deg,var(--k),#0e1f3b 85%);border:1px solid var(--k)}.of-kpi b{display:block;font-size:34px}.of-kpi svg{position:absolute;left:0;bottom:0;width:100%;height:30px}
+.mn .of-card{border-left:6px solid var(--c,#64748b)}.of-head{background:linear-gradient(180deg,#fff,#f6f9fe);color:#14233b;border:0;border-bottom:1px solid #e3ebf6;justify-content:flex-start;gap:14px;padding:16px}.of-head small{color:#667a99}.of-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c,#64748b),#14233b);flex:0 0 50px}.of-badge{margin-left:auto;background:var(--c,#64748b);color:#fff;font-size:11px;font-weight:800;border-radius:9px;padding:5px 9px}
+.tr-row{display:grid;grid-template-columns:1fr 34px 1.2fr;gap:12px;align-items:stretch;margin-bottom:12px}.tr-box{background:#fff;border:1px solid #dce5f1;border-left:5px solid #db3a52;border-radius:14px;padding:12px 14px;display:grid;gap:8px;grid-template-columns:1fr 1fr;align-content:start}.tr-box.in{border-left-color:#14a06f}.tr-box h4,.tr-box .w{grid-column:1/-1;margin:0}.tr-box label{font-size:11px;font-weight:700;color:#667a99;display:grid;gap:3px}.tr-box input,.tr-box select{width:100%;min-width:0;padding:9px;border:1px solid #cfdae9;border-radius:9px}.tr-seta{align-self:center;font-size:30px;color:#1d4ed8;text-align:center}
+@media(max-width:760px){.tr-row{grid-template-columns:1fr}.tr-seta{transform:rotate(90deg)}}
+@media print{#fp-print svg.fx{width:100%!important;height:auto!important;max-height:222mm;margin:8px auto 4px}#fp-print header{border:1.5px solid #000;padding:8px 12px;align-items:center}#fp-print .obs{border:1px solid #000;height:12mm;padding:4px 8px}#fp-print .ass{margin-top:26px}}
+</style>
+<script id="fp-of-js">
+(function(){
+const C=window.fpCore,{F,P,n,uid,plates,odo,run,nome,grau}=C;
+let aberto=false,busca='',so=false,d={},dono='';
+const veic=p=>db.veiculos.find(v=>P(v.placa)===p)||{};
+const posicoes=p=>[...C.LAYOUT[C.tipo(p)].flat(),'E'];
+const em=(p,pos)=>F().pneus.find(t=>t.plate===p&&t.pos===pos);
+const livre=t=>!t.pos&&!['sucata','reforma','avaliacao'].includes(t.status);
+const TRUCK='<svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h5l4 4v3h-9"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
+const head=(t,s)=>`<div class="mn-head"><div class="mn-ico">${TRUCK}</div><div><h1>${t}</h1><p>${s}</p></div></div>`;
+const onda='<svg viewBox="0 0 200 30" preserveAspectRatio="none"><path d="M0 29H90C115 29 120 6 140 6s25 23 60 23" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></svg>';
+function sit(p){const s=F().planos.filter(x=>x.plate===p).sort((a,b)=>C.status(a).left-C.status(b).left),pn=F().pneus.filter(t=>t.plate===p&&t.pos),c=[...s.map(x=>C.status(x).cls),...pn.map(grau)];return {prox:s[0],pn,cor:c.includes('bad')?'bad':c.includes('warn')?'warn':c.length?'ok':''}}
+function card(p){const s=sit(p),x=s.prox&&C.status(s.prox);return `<article class="of-card ${s.cor}" data-q="${esc((p+' '+(veic(p).modelo||'')).toLowerCase())}"><div class="of-head"><div class="of-ico">${TRUCK}</div><div><b>${p}</b><small>${esc(veic(p).modelo||'Veículo')}</small></div><span class="of-badge">${{bad:'Urgente',warn:'Atenção',ok:'Em dia','':'Sem dados'}[s.cor]}</span></div>
+<div class="of-body"><div><small>Hodômetro</small><div class="of-km">${n(odo(p))} km</div></div><div class="${x?x.cls:''}"><small>${x?esc(s.prox.item):'Sem plano de manutenção'}</small>${x?`<div class="mn-bar"><i style="width:${x.pct}%"></i></div><b>${x.left<=0?'Vencido há '+n(-x.left):'Faltam '+n(x.left)} km</b>`:''}</div><div><small>Pneus montados: ${s.pn.length} de ${posicoes(p).length}</small><div class="of-tires">${posicoes(p).map(pos=>{const t=em(p,pos);return `<i class="${t?grau(t):''}" title="${nome(pos)}"></i>`}).join('')}</div></div></div>
+<div class="of-foot"><button class="mn-btn p" onclick="fpOf.abrir('${p}');fpMn.aba('pneus')">Pneus</button><button class="mn-btn" onclick="fpOf.abrir('${p}')">Manutenção</button><button class="mn-btn" onclick="fpOf.imprimir('${p}')">Ficha</button></div></article>`}
+const filtrar=()=>document.querySelectorAll('.of-card').forEach(c=>c.hidden=!c.dataset.q.includes(busca)||(so&&!c.matches('.bad,.warn')));
+const chave=a=>`${head('Manutenção e pneus','Serviços por KM, trocas e estoque de pneus da frota')}<div class="mn-tabs"><button class="mn-tab ${a?'':'on'}" onclick="fpOf.frota_()">Frota</button><button class="mn-tab ${a?'on':''}" onclick="go('pneus')">Estoque de pneus</button></div>`;
+function ficha(p,tela){const pos=posicoes(p),tres=pos.some(k=>k[0]==='3'),leve=C.tipo(p)==='leve',Y={1:150,2:440,3:560},fim=tres?650:540;
+ const R=(x,y,w,h,f='#fff',r=3,s='#222',sw=1.2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+ const T=(x,y,t,sz=8,extra='')=>`<text x="${x}" y="${y}" font-size="${sz}" ${extra}>${esc(t??'')}</text>`;
+ const num=(x,y,i)=>`<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#000" stroke-width="1.5"/>${T(x,y+4,i,11,'text-anchor="middle" font-weight="bold"')}`;
+ const pneu=(x,y,w,h,i)=>{const deit=w>h;let g=R(x,y,w,h,'#333',8,'#000');for(let k=1;k<4;k++)g+=deit?`<path d="M${x+6} ${y+k*h/4}H${x+w-6}" stroke="#999"/>`:`<path d="M${x+k*w/4} ${y+6}V${y+h-6}" stroke="#999"/>`;return g+num(x+w/2,y+h/2,i)};
+ // chassi, cabine e eixos
+ let g=`<path d="M352 114L354 ${fim+55}M408 114L406 ${fim+55}" stroke="#555" stroke-width="9" fill="none"/>`;
+ [210,300,375,500,fim+25,fim+52].forEach(y=>{if(y<=fim+55)g+=R(352,y,56,7,'#bbb',1,'#555')});
+ g+=R(309,250,36,86,'#e4e4e4',10)+T(327,296,'TANQUE',7,'text-anchor="middle" transform="rotate(-90 327 293)"')+R(416,262,30,52,'#e4e4e4',4);
+ g+=`<path d="M326 150H434" stroke="#333" stroke-width="8"/>`+R(343,122,9,58,'#999')+R(408,122,9,58,'#999');
+ g+=`<path d="M380 185V${tres?560:440}" stroke="#333" stroke-width="5"/>`;
+ (tres?[440,560]:[440]).forEach(y=>{g+=`<path d="M322 ${y}H438" stroke="#333" stroke-width="10"/><circle cx="380" cy="${y}" r="17" fill="#bbb" stroke="#222" stroke-width="2"/>`+R(341,y-30,9,60,'#999')+R(410,y-30,9,60,'#999')});
+ g+=`<path d="M326 108V44Q326 12 358 8H402Q434 12 434 44V108Q434 116 424 116H336Q326 116 326 108Z" fill="#f2f2f2" stroke="#111" stroke-width="2"/><path d="M336 40Q380 22 424 40L420 60Q380 50 340 60Z" fill="#cfd8e3" stroke="#111"/>`+R(344,70,72,36,'#fff',6)+R(309,36,11,26,'#333',3)+R(440,36,11,26,'#333',3)+`<path d="M320 46H326M434 46H440" stroke="#111" stroke-width="3"/>`+T(380,92,p,11,'text-anchor="middle" font-weight="bold"')+T(380,5,'▲ FRENTE',8,'text-anchor="middle"');
+ const um=(k,idx)=>{if(tela){const t=em(p,k),dn=k[2]==='I',x=k[1]==='E',w=30,cy=Y[k[0]],h=k[2]||k[0]!=='1'?92:96,xe=k[2]?(dn?326:292):296;const b=k==='E'?[334,764,92,32]:[x?xe:760-xe-w,cy-h/2,w,h];let q=pneu(...b,idx+1);if(t)q=q.replace('fill="#333"',`fill="${{ok:'#12805d',warn:'#c2770a',bad:'#c22f48'}[grau(t)]}"`);else q=q.replace('fill="#333"','fill="#aab6c8"');return `<g role="button" tabindex="0" aria-label="${nome(k)}" onclick="fpOf.foco('${k}')">${q}</g>`}const i=idx+1,t=em(p,k),v=dono===p&&d[k]||{},E=k[1]==='E',dentro=k[2]==='I',m=x=>E?x:760-x;let by,path,tire,bx;
+  if(k==='E'){bx=262;by=832;tire=pneu(334,764,92,32,i);path='M380 796V829'}else{const cy=Y[k[0]],dual=!!k[2],w=30,h=dual||k[0]!=='1'?92:96,xe=dual?(dentro?326:292):296,x=E?xe:760-xe-w;bx=E?0:524;
+   const slot=k[0]==='1'?0:k[0]==='2'?(dentro?1:2):(dentro?4:3);by=slot*165+4;const alvo=by+71;tire=pneu(x,cy-h/2,w,h,i);
+   path=dentro?`M${x+15} ${k[0]==='2'?cy-h/2:cy+h/2}V${alvo}H${m(239)}`:`M${m(xe)} ${k[0]==='1'?cy:k[0]==='2'?cy-12:cy}H${m(264)}V${alvo}H${m(239)}`}
+  const c=(x,y,w,h,l,val,f)=>R(x,y,w,h,f||'#fff',0,'#666',.8)+T(x+5,y+11,l,7.5,'fill="#555" font-weight="bold"')+T(x+6,y+h-9,val,12,'font-weight="bold"');
+  return `<path d="${path}" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#seta)"/>${tire}
+  ${R(bx,by,236,22,'#12274a',0,'#12274a')}${num(bx+14,by+11,i)}${T(bx+30,by+15,nome(k).toUpperCase(),10,'font-weight="bold" fill="#fff"')}
+  ${c(bx,by+22,116,42,'SAI · Nº DE FOGO',t?t.code:'vazio')}${c(bx+116,by+22,60,42,'SULCO mm',v.ss)}${c(bx+176,by+22,60,42,'PSI',v.ps)}${c(bx,by+64,236,36,'MOTIVO DA SAÍDA',v.mot)}
+  ${c(bx,by+100,116,42,'ENTRA · Nº DE FOGO',v.cod,'#eceff3')}${c(bx+116,by+100,60,42,'SULCO mm',v.se,'#eceff3')}${c(bx+176,by+100,60,42,'PSI',v.psi,'#eceff3')}${R(bx,by,236,142,'none',0,'#111',1.6)}`};
+ return `<svg class="fx" viewBox="${tela?'270 -6 220 815':'-2 -6 764 988'}" font-family="Arial"><defs><marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>${g}${pos.map(um).join('')}</svg>`}
+window.fpOf={posicoes,desenhoTec:p=>ficha(p,true),
+ get aberto(){return aberto},chave,
+ frota(){setTimeout(filtrar);const s=plates().map(sit),k=[['Veículos',plates().length,'#1d5fc4'],['Urgentes',s.filter(x=>x.cor==='bad').length,'#a32c45'],['Atenção',s.filter(x=>x.cor==='warn').length,'#a9630b'],['Pneus montados',s.reduce((a,x)=>a+x.pn.length,0),'#0f7c68']];
+  return `<div class="mn">${chave(false)}<div class="of-kpis">${k.map(([l,v,c])=>`<div class="of-kpi" style="--k:${c}">${l}<b>${v}</b>${onda}</div>`).join('')}</div><div class="of-top"><input placeholder="Buscar placa ou modelo" value="${esc(busca)}" oninput="fpOf.buscar(this.value)"><button class="mn-btn ${so?'p':''}" onclick="fpOf.urgentes()">Só com atenção</button><button class="mn-btn p" onclick="go('central')">Torre de Controle</button></div><div class="of-grid">${plates().map(card).join('')}</div></div>`},
+ buscar(v){busca=v.toLowerCase();filtrar()},urgentes(){so=!so;render()},
+ abrir(p){aberto=true;C.plate=p;window.fpMn.aba('manut');scrollTo(0,0)},frota_(){aberto=false;go('manut')},
+ voltar(){return `${head(C.plate+' · '+esc(veic(C.plate).modelo||'Veículo'),'Manutenção, pneus e histórico do veículo')}<div><button class="mn-btn" onclick="fpOf.frota_()">← Todos os veículos</button></div>`},
+ ordem(){const p=C.plate;if(dono!==p){dono=p;d={}}
+  const campo=(k,f,l,extra='')=>`<label>${l}<input value="${esc(d[k]?.[f]||'')}" oninput="fpOf.set('${k}','${f}',this.value)" ${extra}></label>`;
+  return `<div><div class="mn-actions" style="padding:0 0 14px"><button class="mn-btn" onclick="fpOf.imprimir('${p}')">Imprimir ficha de troca</button><button class="mn-btn p" onclick="fpOf.confirmar()">Salvar trocas no sistema</button></div><p>Preencha só as posições que foram trocadas.</p><datalist id="trEstoque">${F().pneus.filter(livre).map(t=>`<option value="${esc(t.code)}">`).join('')}</datalist>
+  ${posicoes(p).map(k=>{const t=em(p,k);return `<div class="tr-row"><div class="tr-box"><h4>${nome(k).toUpperCase()}</h4><div class="w">Sai: <b>${t?esc(t.code):'posição vazia'}</b> ${t?`<small>${esc([t.marca,t.medida].filter(Boolean).join(' '))} · ${t.sulco===''?'sem medida':t.sulco+' mm'} · ${n(run(t))} km</small>`:''}</div>${t?campo(k,'ss','Sulco que sai (mm)','type="number" step="0.1" min="0"')+campo(k,'ps','PSI que sai','type="number" min="0"')+`<label class="w">Motivo<select onchange="fpOf.set('${k}','mot',this.value)">${['','Desgaste','Rodízio','Furo ou corte','Bolha','Estouro','Recapagem'].map(m=>`<option ${d[k]?.mot===m?'selected':''}>${m}</option>`).join('')}</select></label>`:''}</div><div class="tr-seta">➜</div><div class="tr-box in"><h4>ENTRA</h4><div class="w">${campo(k,'cod','Nº de fogo (do estoque ou novo)','list="trEstoque"')}</div>${campo(k,'se','Sulco que entra (mm)','type="number" step="0.1" min="0"')}${campo(k,'psi','PSI que entra','type="number" min="0"')}</div></div>`}).join('')}</div>`},
+ set(k,f,v){(d[k]=d[k]||{})[f]=v},
+ async confirmar(){const p=C.plate,L=Object.entries(d).filter(([,v])=>v.cod?.trim()),usados=new Set();if(!L.length)return notify('Informe o nº de fogo de pelo menos um pneu que entra.');
+  const acha=c=>F().pneus.find(t=>String(t.code).toUpperCase()===c.trim().toUpperCase());
+  for(const [k,v] of L){const t=acha(v.cod),c=v.cod.trim().toUpperCase(),sul=v.se||t?.sulco;if(usados.has(c))return notify('O pneu '+c+' foi informado duas vezes.');usados.add(c);if(t&&!livre(t))return notify('O pneu '+c+' não está disponível no estoque.');if(sul&&+sul<=1.6)return notify('O pneu '+c+' está no limite de sulco e não pode entrar.');if(em(p,k)&&!v.mot)return notify('Informe o motivo: '+nome(k)+'.')}
+  if(!await fpConfirm(`Salvar ${L.length} troca(s) no ${p}?`,{title:'Troca de pneus',confirmText:'Salvar trocas'}))return;const km=odo(p);
+  L.forEach(([k,v])=>{const sai=em(p,k);let e=acha(v.cod);if(!e){e={id:uid(),code:v.cod.trim(),km:0,sulco:'',vida:0,custo:0};F().pneus.push(e)}
+   if(sai){Object.assign(sai,{km:run(sai),pos:'',plate:'',status:'avaliacao',sulco:v.ss||sai.sulco,psi:v.ps||sai.psi});F().insp.unshift({id:uid(),pneu:sai.id,data:today(),sulco:sai.sulco,psi:v.ps||'',carcaca:'Não avaliada',avaria:v.mot,km:Math.round(sai.km)})}
+   Object.assign(e,{plate:p,pos:k,base:km,status:'uso',sulco:v.se||e.sulco,psi:v.psi||e.psi});F().historico.unshift({id:uid(),plate:p,data:today(),item:`${nome(k)}: ${sai?'saiu '+sai.code+', ':''}entrou ${e.code}`,km,valor:0,obs:v.mot||'Montagem'})});
+  d={};persist();render();notify('Trocas salvas no histórico.')},
+ imprimir(p){let el=document.getElementById('fp-print');if(!el){el=document.createElement('div');el.id='fp-print';document.body.appendChild(el)}
+  el.innerHTML=`<header><div><h1>Ficha de troca de pneus</h1>FrotaPro</div><div><h1>${p}</h1>${esc(veic(p).modelo||'')}</div><div>KM no sistema: <b>${n(odo(p))}</b><br>KM na troca: ________<br>Data: ____/____/______</div></header>${ficha(p)}<div class="obs">Observações:</div><div class="ass"><div>Responsável pela troca</div><div>Motorista</div><div>Conferido por</div></div>`;setTimeout(()=>window.print(),100)}
+};
+const nav=document.querySelector('.nav button[data-page="manut"]'),extra=document.querySelector('.nav button[data-page="pneus"]');
+nav.onclick=()=>{aberto=false;go('manut')};nav.querySelector('.fp-sub').textContent='e pneus da frota';extra.remove();
+})();
+</script>
+<style id="fp-veic-css">
+.vp{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:18px;align-items:start}.vp-draw{position:sticky;top:12px}.vp-draw svg{display:block;width:100%;max-height:calc(100vh - 60px)}.vp-draw g[role=button]{cursor:pointer}
+.vp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.vp-card{background:#fff;border:1px solid #dce5f1;border-left:5px solid var(--c,#b4c2d8);border-radius:14px;padding:13px 14px;display:grid;gap:8px}.vp-card h4{margin:0;font-size:12px;color:#667a99;text-transform:uppercase}.vp-card strong{font-size:23px}.vp-card .mn-actions{padding:0;gap:6px}.vp-card .mn-btn{padding:7px 11px;font-size:12px}.vp-card select{padding:6px;border:1px solid #cfdae9;border-radius:9px;font-size:12px}.vp-card:target,.vp-card.foco{outline:3px solid #1d4ed8}
+.vp-lote{display:grid;grid-template-columns:1.3fr 1fr .7fr .7fr;gap:8px;align-items:center;grid-column:1/-1}.vp-lote input{min-width:0;padding:9px;border:1px solid #cfdae9;border-radius:9px}
+@media(max-width:800px){.vp{grid-template-columns:1fr}.vp-draw{position:static;max-width:280px;margin:auto}}
+</style>
+<script id="fp-veic-js">
+(function(){
+const C=window.fpCore,O=window.fpOf,{F,uid,odo,run,nome,grau,n}=C;
+const acha=c=>F().pneus.find(t=>String(t.code).toUpperCase()===c.trim().toUpperCase());
+const log=(p,item)=>F().historico.unshift({id:uid(),plate:p,data:today(),item,km:odo(p),valor:0,obs:'Pneus'});
+const fim=()=>{persist();render()};
+Object.assign(O,{
+ veiculo(){const p=C.plate,pos=O.posicoes(p),em=k=>F().pneus.find(t=>t.plate===p&&t.pos===k),vazias=pos.filter(k=>!em(k)).length;
+  return `<div><div class="mn-actions" style="padding:0 0 14px">${vazias?`<button class="mn-btn p" onclick="fpOf.lote()">＋ Colocar pneus (${vazias} ${vazias>1?'posições vazias':'posição vazia'})</button>`:''}<button class="mn-btn" onclick="fpOf.ir('ordem')">Troca de pneus</button><button class="mn-btn" onclick="fpMn.sugerir()">Sugerir rodízio</button><button class="mn-btn" onclick="fpOf.imprimir('${p}')">Imprimir ficha</button><select onchange="fpMn.tipo(this.value)" aria-label="Configuração">${[['leve','Leve, 4 pneus'],['toco','Toco, 6 pneus'],['truck','Truck, 10 pneus']].map(([k,l])=>`<option value="${k}" ${C.tipo(p)===k?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="vp"><div class="mn-panel vp-draw">${O.desenhoTec(p)}</div><div class="vp-list">${pos.map((k,i)=>{const t=em(k);return `<div id="vp-${k}" class="vp-card ${t?grau(t):''}"><h4>${i+1} · ${nome(k)}</h4>${t?`<div><strong>${esc(t.code)}</strong><br><small>${esc([t.marca,t.medida].filter(Boolean).join(' ')||'Sem marca')}</small></div><div>Sulco <b>${t.sulco===''?'sem medida':t.sulco+' mm'}</b> · ${n(run(t))} km</div><div class="mn-actions"><button class="mn-btn p" onclick="fpOf.ir('ordem','${k}')">Trocar</button><button class="mn-btn" onclick="fpMn.pneu('${k}','${t.id}')">Editar</button><button class="mn-btn" onclick="fpOf.tirar('${t.id}')">Retirar</button><select onchange="fpOf.mover('${t.id}',this.value)"><option value="">Mover para…</option>${pos.filter(x=>x!==k).map(x=>`<option value="${x}">${nome(x)}</option>`).join('')}</select></div>`:`<div>Sem pneu nesta posição</div><button class="mn-btn p" onclick="fpMn.pneu('${k}')">＋ Colocar pneu</button>`}</div>`}).join('')}</div></div></div>`},
+ foco(k){const c=document.getElementById('vp-'+k);if(!c)return;document.querySelectorAll('.vp-card.foco').forEach(x=>x.classList.remove('foco'));c.classList.add('foco');c.scrollIntoView({block:'center',behavior:'smooth'})},
+ ir(aba,k){window.fpMn.aba(aba);if(k)setTimeout(()=>document.querySelectorAll('.tr-row')[O.posicoes(C.plate).indexOf(k)]?.scrollIntoView({block:'center'}),80)},
+ lote(){const p=C.plate,vz=O.posicoes(p).filter(k=>!F().pneus.some(t=>t.plate===p&&t.pos===k));
+  C.form('Colocar pneus no '+p,`${C.inp('Marca (vale para os novos)','marca','','text',false)}${C.inp('Medida (vale para os novos)','medida','','text',false)}${vz.map(k=>`<div class="vp-lote"><b>${nome(k)}</b><input name="c_${k}" placeholder="Nº de fogo"><input name="s_${k}" type="number" step="0.1" min="0" placeholder="Sulco"><input name="p_${k}" type="number" min="0" placeholder="PSI"></div>`).join('')}`,'Salvar pneus',o=>{
+   const L=vz.filter(k=>o['c_'+k].trim()),usados=new Set();if(!L.length){notify('Informe ao menos um nº de fogo.');return false}
+   for(const k of L){const c=o['c_'+k].trim().toUpperCase(),t=acha(c),s=o['s_'+k]||t?.sulco;if(usados.has(c)){notify('Nº repetido: '+c);return false}usados.add(c);if(t&&(t.pos||['sucata','reforma','avaliacao'].includes(t.status))){notify(c+' não está disponível no estoque.');return false}if(s&&+s<=1.6){notify(c+' está no limite de sulco.');return false}}
+   L.forEach(k=>{let t=acha(o['c_'+k]);if(!t){t={id:uid(),code:o['c_'+k].trim(),km:0,sulco:'',vida:0,custo:0,marca:o.marca,medida:o.medida};F().pneus.push(t)}Object.assign(t,{plate:p,pos:k,base:odo(p),status:'uso',sulco:o['s_'+k]||t.sulco,psi:o['p_'+k]||t.psi});log(p,`${nome(k)}: montado ${t.code}`)})})},
+ async tirar(id){const t=F().pneus.find(x=>x.id===id),p=t.plate;if(!await fpConfirm(`Retirar o pneu ${t.code}? Ele vai para o estoque.`,{title:'Retirar pneu',confirmText:'Retirar'}))return;log(p,`${nome(t.pos)}: retirado ${t.code}`);Object.assign(t,{km:run(t),pos:'',plate:'',status:'estoque'});fim()},
+ mover(id,k){if(!k)return;const a=F().pneus.find(x=>x.id===id),p=a.plate,b=F().pneus.find(x=>x.plate===p&&x.pos===k),de=a.pos;log(p,`Rodízio: ${a.code} para ${nome(k)}${b?', '+b.code+' para '+nome(de):''}`);[[a,k],[b,de]].forEach(([t,x])=>{if(t)Object.assign(t,{km:run(t),base:odo(p),pos:x})});fim();notify('Posição trocada.')},
+ relatorio(){let el=document.getElementById('fp-print');if(!el){el=document.createElement('div');el.id='fp-print';document.body.appendChild(el)}const ST={uso:'Em uso',estoque:'Estoque',avaliacao:'Avaliação',reforma:'Reforma',sucata:'Sucata'};
+  el.innerHTML=`<header><h1>Relatório de pneus</h1><div>${today().split('-').reverse().join('/')}</div></header><table><tr>${['Nº de fogo','Marca e medida','Situação','Veículo e posição','Sulco mm','KM','Custo/km','Motivo'].map(h=>`<th>${h}</th>`).join('')}</tr>${F().pneus.map(t=>{const s=t.pos?'uso':t.status&&t.status!=='uso'?t.status:'estoque',km=run(t);return `<tr><td><b>${esc(t.code)}</b></td><td>${esc([t.marca,t.medida].filter(Boolean).join(' '))}</td><td>${ST[s]}</td><td>${t.pos?t.plate+' · '+nome(t.pos):''}</td><td>${t.sulco}</td><td>${n(km)}</td><td>${t.custo&&km?money(t.custo/km):''}</td><td>${s==='sucata'?esc(t.motivo||''):''}</td></tr>`}).join('')}</table>`;setTimeout(()=>window.print(),100)}
+});
+})();
+</script>
+<style id="fp-central-css">
+.ct{max-width:1180px;margin:0 auto;display:grid;gap:16px;color:#e8f0ff;background:radial-gradient(circle at 90% 0,#24519c,transparent 45%),#0d1b34;border-radius:24px;padding:26px}.ct h1,.ct h3{margin:0;color:#fff}.ct small{color:#93a9cf;display:block}
+.ct button{font-family:inherit;cursor:pointer}.ct .ct-b{background:#ffffff14;border:1px solid #ffffff2b;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700}.ct .ct-b.on{background:#2f6fe4;border-color:#6ea0ff}
+.ct-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ct-row>.g{flex:1;min-width:200px}.ct-box{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:8px 18px;border-left:5px solid var(--c,#6ea0ff)}.ct-box>.ct-row{padding:11px 0;border-bottom:1px solid #ffffff14}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.ct button.ct-truck{display:flex;gap:14px;align-items:center;text-align:left;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:14px;color:#fff}.ct button.ct-truck.on{border-color:#6ea0ff;background:#2f6fe433}
+.ct-ring{width:58px;height:58px;border-radius:50%;flex:0 0 58px;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#ffffff1c 0)}.ct-ring b{width:46px;height:46px;border-radius:50%;background:#10213f;display:grid;place-items:center;font-size:16px}
+.ct .bad{--c:#ff5d74}.ct .warn{--c:#ffb23e}.ct .ok{--c:#34d399}.ct-tag{font-weight:800;color:var(--c,#93a9cf)}.ct h1.ct-tag{color:var(--c)}
+</style>
+<script id="fp-central-js">
+(function(){
+const C=window.fpCore,{F,P,n,plates,odo,run,nome,grau}=C;
+let aba='agenda',placa='';
+const dt=v=>new Date(String(v).slice(0,10)+'T12:00:00');
+const br=d=>d.toLocaleDateString('pt-BR'),daqui=dias=>new Date(Date.now()+dias*864e5);
+function ritmo(p){const pts=[];db.viagens.filter(t=>P(t.placa)===p).forEach(t=>{const d=t.data||t.dataSaida||t.dataInicio||t.saida;if(!d||isNaN(dt(d))||Date.now()-dt(d)>120*864e5)return;[t.kmInicial,t.kmFinal].forEach(k=>+k>0&&pts.push([+dt(d),+k]))});
+ if(pts.length<2)return 0;const ds=pts.map(x=>x[0]),ks=pts.map(x=>x[1]),dias=(Math.max(...ds)-Math.min(...ds))/864e5;return dias>=7?(Math.max(...ks)-Math.min(...ks))/dias:0}
+const quando=(km,r)=>r>0&&km/r<1500?br(daqui(Math.max(0,km/r))):'';
+function vida(t){const m=F().insp.filter(i=>i.pneu===t.id&&i.sulco!==''&&i.sulco!=null).map(i=>[+i.km,+i.sulco]).sort((a,b)=>a[0]-b[0]);if(m.length<2)return null;const a=m[0],b=m.at(-1);if(b[0]-a[0]<1000||a[1]<=b[1])return null;const resta=Math.max(0,(b[1]-2)/((a[1]-b[1])/(b[0]-a[0]))-(run(t)-b[0]));return {km:resta,dias:ritmo(t.plate)>0?resta/ritmo(t.plate):null}}
+function eventos(p){const r=ritmo(p),ev=[];F().planos.filter(x=>x.plate===p).forEach(x=>{const s=C.status(x),dias=r>0?s.left/r:null;ev.push({p,cls:s.left<=0?'bad':dias!==null&&dias<=30?'warn':s.cls,t:x.item,d:s.left<=0?'Vencido há '+n(-s.left)+' km':'Faltam '+n(s.left)+' km'+(quando(s.left,r)?' · previsto para '+quando(s.left,r):''),dias:s.left<=0?-1:dias??s.left/200,a:`fpCt.ir('${p}','manut')`})});
+ const pn=F().pneus.filter(t=>t.plate===p&&t.pos);pn.forEach(t=>{const v=vida(t),g=grau(t);if(g!=='ok')ev.push({p,cls:g,t:`Pneu ${t.code} · ${nome(t.pos)}`,d:`Sulco ${t.sulco} mm`+(g==='bad'?', trocar já':', acompanhar'),dias:g==='bad'?-1:15,a:`fpCt.ir('${p}','ordem')`});else if(v&&v.dias!==null&&v.dias<=90)ev.push({p,cls:v.dias<=30?'warn':'ok',t:`Pneu ${t.code} · ${nome(t.pos)}`,d:'Troca prevista para '+br(daqui(v.dias)),dias:v.dias,a:`fpCt.ir('${p}','pneus')`})});
+ [...new Set(pn.map(t=>t.pos).filter(k=>k!=='E').map(k=>k[0]))].forEach(e=>{const eixo=pn.filter(t=>t.pos[0]===e&&t.sulco!=='');['E','D'].forEach(()=>{});const lado=l=>eixo.filter(t=>t.pos[1]===l).map(t=>+t.sulco),a=lado('E'),b=lado('D');if(!a.length||!b.length)return;const med=x=>x.reduce((s,v)=>s+v,0)/x.length,dif=Math.abs(med(a)-med(b));if(dif>=2)ev.push({p,cls:'warn',t:`Desgaste desigual no ${e==='1'?'eixo dianteiro':e==='2'?'eixo traseiro':'3º eixo'}`,d:`${dif.toFixed(1)} mm de diferença entre os lados: conferir alinhamento e calibragem`,dias:20,a:`fpCt.ir('${p}','pneus')`})});
+ return ev}
+function saude(p){const ev=eventos(p),tem=F().planos.some(x=>x.plate===p)||F().pneus.some(t=>t.plate===p&&t.pos),nota=Math.max(0,100-ev.reduce((s,e)=>s+(e.cls==='bad'?20:e.cls==='warn'?8:0),0));return {ev,tem,nota,cls:!tem?'':ev.some(e=>e.cls==='bad')?'bad':ev.some(e=>e.cls==='warn')?'warn':'ok'}}
+const todos=()=>plates().flatMap(eventos).sort((a,b)=>a.dias-b.dias);
+const linha=e=>`<div class="ct-row ${e.cls}"><span class="ct-tag">●</span><div class="g"><b>${esc(e.t)}</b><small>${esc(e.d)}</small></div><b>${e.p}</b><button class="ct-b" onclick="${e.a}">Resolver</button></div>`;
+const grupo=(titulo,cls,L)=>L.length?`<div class="ct-box ${cls}"><div class="ct-row"><h3>${titulo} (${L.length})</h3></div>${L.map(linha).join('')}</div>`:'';
+const agenda=ev=>grupo('Resolver agora','bad',ev.filter(e=>e.cls==='bad'))+grupo('Próximos 30 dias','warn',ev.filter(e=>e.cls!=='bad'&&e.dias<=30))+grupo('Mais à frente','ok',ev.filter(e=>e.cls!=='bad'&&e.dias>30))||'<div class="ct-box"><p>Nada programado. Cadastre planos de manutenção e pneus nos caminhões.</p></div>';
+function caminhoes(){const L=plates().map(p=>[p,saude(p)]).sort((a,b)=>(a[1].tem?a[1].nota:101)-(b[1].tem?b[1].nota:101)),s=placa&&saude(placa);
+ return `${placa?`<div class="ct-row"><h3 class="g">Prontuário ${placa}<small>${ritmo(placa)?'Roda em média '+n(ritmo(placa))+' km por dia':'Sem viagens suficientes para prever datas'}</small></h3><button class="ct-b" onclick="fpCt.ir('${placa}','manut')">Manutenção</button><button class="ct-b" onclick="fpCt.ir('${placa}','pneus')">Pneus</button><button class="ct-b" onclick="fpOf.imprimir('${placa}')">Ficha de troca</button></div>${agenda(s.ev)}`:''}<div class="ct-grid">${L.map(([p,x])=>`<button class="ct-truck ${x.cls} ${p===placa?'on':''}" onclick="fpCt.caminhao('${p}')"><span class="ct-ring" style="--v:${x.tem?x.nota:0}"><b>${x.tem?x.nota:'?'}</b></span><span><b>${p}</b><small>${n(odo(p))} km</small><small>${!x.tem?'Sem dados ainda':x.ev.filter(e=>e.cls!=='ok').length+' ponto(s) de atenção'}</small></span></button>`).join('')}</div>`}
+function pneus(){const prev=F().pneus.filter(t=>t.pos).map(t=>[t,vida(t)]),comprar=prev.filter(([t,v])=>grau(t)==='bad'||v&&v.dias!==null&&v.dias<=90).length;
+ const g={};F().pneus.forEach(t=>{const km=run(t);if(!(t.custo>0&&km>1000))return;const k=[t.marca,t.modelo].filter(Boolean).join(' ')||'Sem marca';(g[k]=g[k]||[0,0,0]);g[k][0]+=t.custo;g[k][1]+=km;g[k][2]++});const rank=Object.entries(g).map(([k,[c,km,q]])=>[k,c/km,q]).sort((a,b)=>a[1]-b[1]);
+ return `<div class="ct-box warn"><div class="ct-row"><div class="g"><h3>Compra prevista para os próximos 90 dias</h3><small>Pneus no limite ou com troca estimada no período</small></div><h1>${comprar} pneu(s)</h1></div></div>
+ <div class="ct-box ok"><div class="ct-row"><h3>Qual marca compensa (menor custo por km)</h3></div>${rank.map(([k,c,q],i)=>`<div class="ct-row"><b>${i+1}º</b><div class="g">${esc(k)}<small>${q} pneu(s) na conta</small></div><b>R$ ${c.toFixed(4).replace('.',',')} por km</b></div>`).join('')||'<p>Informe o custo nas fichas dos pneus para montar o ranking.</p>'}</div>
+ <div class="ct-box"><div class="ct-row"><div class="g"><h3>Vida útil estimada</h3><small>Precisa de duas medições de sulco com pelo menos 1.000 km entre elas</small></div></div>${prev.map(([t,v])=>`<div class="ct-row"><div class="g"><b>${esc(t.code)}</b><small>${t.plate} · ${nome(t.pos)} · ${t.sulco===''?'sem medida':t.sulco+' mm'}</small></div><span>${v?'Cerca de '+n(v.km)+' km'+(v.dias!==null?' · '+br(daqui(v.dias)):''):'Aguardando medições'}</span><button class="ct-b" onclick="fpMn.inspecionar('${t.id}')">Medir</button></div>`).join('')||'<p>Nenhum pneu montado.</p>'}</div>`}
+function view(){const ev=todos();return `<div class="ct"><div class="ct-row"><div class="g"><h1>Torre de Controle FrotaPro</h1><small>Manutenção e pneus de cada caminhão, em ordem de prioridade</small></div><h1 class="ct-tag bad">${ev.filter(e=>e.cls==='bad').length}<small>urgente(s)</small></h1><h1 class="ct-tag warn">${ev.filter(e=>e.cls==='warn').length}<small>atenção</small></h1></div>
+ <div class="ct-row">${[['agenda','Agenda'],['caminhoes','Caminhão por caminhão'],['pneus','Vida útil e marcas']].map(([k,l])=>`<button class="ct-b ${aba===k?'on':''}" onclick="fpCt.aba('${k}')">${l}</button>`).join('')}</div>${aba==='agenda'?agenda(ev):aba==='pneus'?pneus():caminhoes()}</div>`}
+window.fpCt={aba(a){aba=a;render()},caminhao(p){placa=placa===p?'':p;render()},ir(p,a){go('manut');fpOf.abrir(p);fpMn.aba(a)},
+ notif(){const ev=todos(),u=ev.filter(e=>e.cls==='bad').length,a=ev.filter(e=>e.cls==='warn').length;return {id:`central-${today()}-${u}-${a}`,tipo:u?'rh':'ok',icon:'cal',cat:'Manutenção e pneus',urg:u?'alta':'media',chip:u?u+' urgente(s)':a?a+' em atenção':'Em dia',tit:'Torre de Controle da frota',txt:u||a?`${u} item(ns) para resolver agora e ${a} em atenção. Abra para ver caminhão por caminhão.`:'Abra para acompanhar manutenção e pneus de cada caminhão.',quando:'Hoje',acao:'Abrir Torre de Controle',run:()=>go('central'),ord:u?1:3}}};
+const base=window.render;
+window.render=function(){if(page!=='central')return base.apply(this,arguments);$('#crumb').innerHTML='<span class="cr-root">FrotaPro</span><span class="cr-sep">›</span><span class="cr-cur">Torre de Controle</span>';$('#view').innerHTML=view()};
 })();
 </script>
 </body>
@@ -12828,7 +12995,8 @@ html body #fpBellBtn.fpn-open{transform:scale(.96)}
     }
     extra.forEach(function(x){ out.push(x); });
     out=out.filter(function(n){return !st.gone[n.id];});
-    out.sort(function(a,b){return (a.ord||9)-(b.ord||9);});
+    if(window.fpCt)out.push(window.fpCt.notif());
+     out.sort(function(a,b){return (a.ord||9)-(b.ord||9);});
     return out;
   }
   function unread(list){ return list.filter(function(n){return !st.read[n.id];}); }
