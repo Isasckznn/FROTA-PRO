@@ -6983,7 +6983,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '5.2.3';
+  const APP_VERSION = '5.3.2';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11350,18 +11350,15 @@ Object.assign(M,{
  modelo(){form('Novo modelo de pneu',inp('Marca','marca')+inp('Modelo','modelo')+inp('Medida','medida')+inp('Sulco original (mm)','sulco','','number'),'Salvar modelo',o=>{F().modelos.push({id:uid(),...o})})}
 });
 const item=t=>{const g=grau(t),c=cpk(t);return `<div class="pn-row ${g}"><div class="pv-g" style="--p:${t.sulco===''?0:Math.max(5,Math.min(100,+t.sulco/18*100))}"><span><b>${t.sulco===''?'?':String(t.sulco).replace('.',',')}</b><u>mm</u></span></div><div><b>Fogo ${esc(t.code)}</b><small>${esc([t.marca,t.modelo,t.medida].filter(Boolean).join(' ')||'Sem ficha')}${t.dot?' · DOT '+esc(t.dot):''}</small></div><div><span class="pn-tag">${ST[st(t)]}</span><small>${t.pos?t.plate+', '+nome(t.pos):t.motivo&&st(t)==='sucata'?esc(t.motivo):''}</small></div><div><b>${t.sulco===''?'Sem medida':t.sulco+' mm'}</b><small>${n(run(t))} km${c?' · '+money(c)+'/km':''}</small></div>
- <div class="pn-act">${st(t)==='sucata'?'':`<button class="mn-btn" onclick="fpMn.inspecionar('${t.id}')">Inspecionar</button><button class="mn-btn" onclick="fpMn.destinar('${t.id}')">Destinar</button>`}<button class="mn-btn" onclick="fpMn.pnEditar('${t.id}')">Ficha</button></div></div>`};
+ <div class="pn-act">${st(t)==='sucata'?'':`<button class="mn-btn" onclick="fpMn.inspecionar('${t.id}')">Inspecionar</button><button class="mn-btn" onclick="fpMn.destinar('${t.id}')">Destinar</button>`}<button class="mn-btn" onclick="fpMn.pnEditar('${t.id}')">Ficha</button><button class="mn-btn fx-del" onclick="fpMn.excluirPneu('${t.id}')">Excluir</button></div></div>`};
 const linhas=()=>list().filter(t=>(!filtro||st(t)===filtro)&&[t.code,t.marca,t.medida,t.plate].join(' ').toLowerCase().includes(busca)).map(item).join('')||'<p>Nenhum pneu aqui.</p>';
 const barra=(l,v,max,txt,cls='')=>`<div class="pn-bar ${cls}"><div class="pn-bt"><i class="pn-bd"></i><span>${l}</span><b>${txt}</b><em>${max?Math.round(v/max*100):0}%</em></div><div class="pn-meter"><i style="width:${max?v/max*100:0}%"></i></div></div>`;
-function painel(){const all=list(),c=k=>all.filter(t=>st(t)===k).length,crit=all.filter(t=>st(t)!=='sucata'&&t.sulco!==''&&+t.sulco<2),suc=all.filter(t=>st(t)==='sucata'),m=MOT.map(x=>[x,suc.filter(t=>t.motivo===x).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),cs=all.map(cpk).filter(Boolean);
- return `<div class="pn-kpis">${Object.entries(ST).map(([k,l])=>`<button class="mn-btn pn-kpi" onclick="fpMn.pnFiltro('${k}')"><b>${c(k)}</b><small>${l}</small></button>`).join('')}</div>
- <div class="pn-grid"><section class="mn-panel"><h3>Alertas de troca</h3>${crit.map(item).join('')||'<div class="pn-vazio"><i>✓</i><b>Tudo em dia</b><small>Nenhum pneu abaixo de 2,0 mm.</small></div>'}</section>
- <section class="mn-panel"><h3>Situação da frota de pneus</h3>${Object.entries(ST).map(([k,l])=>barra(l,c(k),all.length,c(k),'k-'+k)).join('')}<h3>Motivos de sucata</h3>${m.map(([l,v])=>barra(l,v,suc.length,v,'bad')).join('')||'<div class="pn-vazio"><i>✓</i><b>Nenhuma baixa</b><small>Nenhum pneu foi para sucata.</small></div>'}<h3>Custo médio por km</h3><div class="pn-cost"><i>R$</i><div><b>${cs.length?'R$ '+(cs.reduce((a,b)=>a+b,0)/cs.length).toFixed(4).replace('.',','):'Sem dados ainda'}</b><small>${cs.length?'média dos pneus com custo e km':'Informe o custo e rode km para calcular'}</small></div></div></section></div>`}
+function painel(){return window.fpPainel()}
 function view(){const corpo={painel,
  lista:()=>`<div class="mn-panel"><input class="pn-search" placeholder="Buscar nº de fogo, marca, medida ou placa" value="${esc(busca)}" oninput="fpMn.pnBusca(this.value)"><div class="mn-chips">${[['','Todos'],...Object.entries(ST)].map(([k,l])=>`<button class="mn-chip ${filtro===k?'on':''}" onclick="fpMn.pnFiltro('${k}')">${l}</button>`).join('')}</div><div id="pnLista">${linhas()}</div></div>`,
  montagem:()=>`<div class="mn-chips">${plates().map(p=>`<button class="mn-chip ${p===C.plate?'on':''}" onclick="fpMn.pnPlaca('${p}')">${p}</button>`).join('')}</div>${C.pneus()}`,
  hist:()=>`<div class="mn-panel">${F().insp.map(i=>{const t=get(i.pneu)||{code:'?'};return `<div class="pn-row"><div><b>Fogo ${esc(t.code)}</b><small>${i.data.split('-').reverse().join('/')} · ${n(i.km)} km</small></div><div>${i.sulco} mm${i.psi?' · '+i.psi+' PSI':''}<small>Carcaça ${esc(i.carcaca)} · avaria: ${esc(i.avaria)}</small></div></div>`}).join('')||'<p>As inspeções aparecem aqui. Use "Inspecionar" na lista de pneus.</p>'}</div>`,
- modelos:()=>`<div class="mn-panel">${F().modelos.map(m=>`<div class="pn-row"><div><b>${esc(m.marca)} ${esc(m.modelo)}</b><small>${esc(m.medida)}</small></div><b>${m.sulco} mm originais</b></div>`).join('')||'<p>Padronize marca, modelo, medida e sulco original.</p>'}<div class="mn-actions"><button class="mn-btn p" onclick="fpMn.modelo()">Novo modelo</button></div></div>`}[aba]();
+ modelos:()=>`<div class="mn-panel">${F().modelos.map(m=>`<div class="pn-row"><div><b>${esc(m.marca)} ${esc(m.modelo)}</b><small>${esc(m.medida)}</small></div><b>${m.sulco} mm originais</b><div class="pn-act"><button class="mn-btn fx-del" onclick="fpMn.excluirModelo('${m.id}')">Excluir</button></div></div>`).join('')||'<p>Padronize marca, modelo, medida e sulco original.</p>'}<div class="mn-actions"><button class="mn-btn p" onclick="fpMn.modelo()">Novo modelo</button></div></div>`}[aba]();
  return `<div class="mn">${window.fpOf.chave(true)}<div class="mn-hero"><div class="big"><small>Gestão de pneus</small><b>${list().length} cadastrados</b><div class="mv-chips"><span style="--c:#5b9bff"><u></u>${list().filter(t=>st(t)==='uso').length} em uso</span><span style="--c:#34d3a0"><u></u>${list().filter(t=>st(t)==='estoque').length} no estoque</span><span style="--c:#ff6b81"><u></u>${list().filter(t=>st(t)!=='sucata'&&t.sulco!==''&&+t.sulco<2).length} em alerta</span></div></div><button class="mn-btn" onclick="fpMn.pnNovo()">Cadastrar pneu</button><button class="mn-btn" style="margin-left:0" onclick="fpOf.relatorio()">Relatório em PDF</button></div><div class="mn-tabs">${[['painel','Painel'],['lista','Pneus'],['hist','Inspeções'],['modelos','Modelos']].map(([k,l])=>`<button class="mn-tab ${aba===k?'on':''}" onclick="fpMn.pnAba('${k}')">${l}</button>`).join('')}</div>${corpo}</div>`}
 const ref=document.querySelector('.nav button[data-page="manut"]');
 ref.insertAdjacentHTML('afterend','<button data-page="pneus"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span><span>Pneus<span class="fp-sub">estoque e rodízio</span></span></button>');
@@ -11446,7 +11443,7 @@ function ficha(p,tela){const pos=posicoes(p),tres=pos.some(k=>k[0]==='3'),leve=C
 window.fpOf={posicoes,desenhoTec:p=>ficha(p,true),
  get aberto(){return aberto},chave,
  frota(){setTimeout(filtrar);const s=plates().map(sit),k=[['Veículos',plates().length,'#1d5fc4'],['Urgentes',s.filter(x=>x.cor==='bad').length,'#a32c45'],['Atenção',s.filter(x=>x.cor==='warn').length,'#a9630b'],['Pneus montados',s.reduce((a,x)=>a+x.pn.length,0),'#0f7c68']];
-  return `<div class="mn">${chave(false)}<div class="of-kpis">${k.map(([l,v,c],i)=>`<div class="of-kpi" style="--of-cor:${c}"><span class="of-ki">${KI[i]}</span><span class="of-kl">${l}</span><b>${v}</b>${onda}</div>`).join('')}</div><div class="of-top"><input placeholder="Buscar placa ou modelo" value="${esc(busca)}" oninput="fpOf.buscar(this.value)"><button class="mn-btn ${so?'p':''}" onclick="fpOf.urgentes()">Só com atenção</button><button class="mn-btn p" onclick="go('central')">Torre de Controle</button></div><div class="of-grid">${plates().map(p=>[p,{bad:0,warn:1,ok:2,'':3}[sit(p).cor]]).sort((a,b)=>a[1]-b[1]).map(x=>card(x[0])).join('')}</div></div>`},
+  return `<div class="mn">${chave(false)}${window.fpKpi()}<div class="of-top"><input placeholder="Buscar placa ou modelo" value="${esc(busca)}" oninput="fpOf.buscar(this.value)"><button class="mn-btn ${so?'p':''}" onclick="fpOf.urgentes()">Só com atenção</button><button class="mn-btn p" onclick="go('central')">Torre de Controle</button></div><div class="of-grid">${plates().map(p=>[p,{bad:0,warn:1,ok:2,'':3}[sit(p).cor]]).sort((a,b)=>a[1]-b[1]).map(x=>card(x[0])).join('')}</div></div>`},
  buscar(v){busca=v.toLowerCase();filtrar()},urgentes(){so=!so;render()},
  abrir(p){aberto=true;C.plate=p;window.fpMn.aba('manut');scrollTo(0,0)},frota_(){aberto=false;go('manut')},
  voltar(){return `${head(C.plate+' · '+esc(veic(C.plate).modelo||'Veículo'),'Manutenção, pneus e histórico do veículo',C.plate)}<div><button class="mn-btn" onclick="fpOf.frota_()">← Todos os veículos</button></div>`},
@@ -11540,7 +11537,7 @@ function view(){const ev=todos(),S=plates().map(saude).filter(x=>x.tem),med=S.le
  return `<div class="ct"><div class="ct-hero"><div class="ct-ht"><i class="ct-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 12l6-6"/></svg></i><div class="g"><h1>Torre de Controle FrotaPro</h1><small>Manutenção e pneus de cada caminhão, em ordem de prioridade</small></div></div>
  <div class="ct-kpis">${K('bad',ev.filter(e=>e.cls==='bad').length,'Urgentes','!')}${K('warn',ev.filter(e=>e.cls==='warn').length,'Em atenção','⚠')}${K('blue',S.length,'Caminhões monitorados','▣')}<div class="ct-k ${mc} sau"><span class="ct-ring" style="--v:${med}"><b>${S.length?med:'?'}</b></span><div><b>${S.length?med+'%':'—'}</b><small>Saúde da frota</small></div></div></div></div>
  <div class="ct-tabs">${[['agenda','Agenda'],['caminhoes','Caminhão por caminhão'],['pneus','Vida útil e marcas']].map(([k,l])=>`<button class="ct-b ${aba===k?'on':''}" onclick="fpCt.aba('${k}')">${l}</button>`).join('')}</div>${aba==='agenda'?agenda(ev):aba==='pneus'?pneus():caminhoes()}</div>`}
-window.fpCt={aba(a){aba=a;render()},caminhao(p){placa=placa===p?'':p;render()},ir(p,a){go('manut');fpOf.abrir(p);fpMn.aba(a)},
+window.fpCt={todos,aba(a){aba=a;render()},caminhao(p){placa=placa===p?'':p;render()},ir(p,a){go('manut');fpOf.abrir(p);fpMn.aba(a)},
  notif(){const ev=todos(),u=ev.filter(e=>e.cls==='bad').length,a=ev.filter(e=>e.cls==='warn').length;return {id:`central-${today()}-${u}-${a}`,tipo:u?'rh':'ok',icon:'cal',cat:'Manutenção e pneus',urg:u?'alta':'media',chip:u?u+' urgente(s)':a?a+' em atenção':'Em dia',tit:'Torre de Controle da frota',txt:u||a?`${u} item(ns) para resolver agora e ${a} em atenção. Abra para ver caminhão por caminhão.`:'Abra para acompanhar manutenção e pneus de cada caminhão.',quando:'Hoje',acao:'Abrir Torre de Controle',run:()=>go('central'),ord:u?1:3}}};
 const base=window.render;
 window.render=function(){if(page!=='central')return base.apply(this,arguments);$('#crumb').innerHTML='<span class="cr-root">FrotaPro</span><span class="cr-sep">›</span><span class="cr-cur">Torre de Controle</span>';$('#view').innerHTML=view()};
@@ -11582,7 +11579,7 @@ function soltar(alvo){const t=get(pego),p=C.plate;pego='';if(!t)return render();
   if(o){por(o,de?p:'',de);o.status=de?'uso':o.sulco!==''&&+o.sulco<=1.6?'avaliacao':'estoque'}
   por(t,p,alvo);t.status='uso';log(p,de?`Rodízio: ${t.code} para ${nome(alvo)}${o?', '+o.code+' para '+nome(de):''}`:`${nome(alvo)}: ${o?'saiu '+o.code+', ':''}entrou ${t.code}`)}
  persist();render()}
-const item=t=>{const sul=t.sulco===''?null:+t.sulco,pc=sul===null?0:Math.max(5,Math.min(100,sul/18*100)),mk=t.marca?`<span class="dd-marca">${esc(t.marca)}</span>`:`<button class="dd-marca falta" onclick="event.stopPropagation();fpMn.pneu('','${t.id}')">informar marca</button>`;return `<div class="dd-pn ${grau(t)} ${pego===t.id?'sel':''}" draggable="true" data-q="${esc([t.code,t.marca,t.modelo,t.medida,t.dot].join(' ').toLowerCase())}" ondragstart="fpDd.pegar(event,'${t.id}')" onclick="fpDd.toque('${t.id}')"><div class="pv-g" style="--p:${pc}"><span><b>${sul===null?'?':String(sul).replace('.',',')}</b><u>mm</u></span></div><div class="dd-info"><strong class="dd-code" title="${esc(t.code)}">${esc(t.code)}</strong><div class="dd-l2">${mk}<span class="dd-st ${grau(t)}">${{ok:'Bom',warn:'Atenção',bad:'Trocar'}[grau(t)]}</span></div><div class="dd-l3">${esc([t.modelo,t.medida].filter(Boolean).join(' ')||'Modelo e medida não informados')}</div><div class="dd-chips"><span>${n(run(t))} km</span><span>${t.vida?t.vida+'ª recapagem':'Novo'}</span></div></div><i class="dd-grip" aria-hidden="true"></i></div>`};
+const item=t=>{const sul=t.sulco===''?null:+t.sulco,pc=sul===null?0:Math.max(5,Math.min(100,sul/18*100)),mk=t.marca?`<span class="dd-marca">${esc(t.marca)}</span>`:`<button class="dd-marca falta" onclick="event.stopPropagation();fpMn.pneu('','${t.id}')">informar marca</button>`;return `<div class="dd-pn ${grau(t)} ${pego===t.id?'sel':''}" draggable="true" data-q="${esc([t.code,t.marca,t.modelo,t.medida,t.dot].join(' ').toLowerCase())}" ondragstart="fpDd.pegar(event,'${t.id}')" onclick="fpDd.toque('${t.id}')"><div class="pv-g" style="--p:${pc}"><span><b>${sul===null?'?':String(sul).replace('.',',')}</b><u>mm</u></span></div><div class="dd-info"><strong class="dd-code" title="${esc(t.code)}">${esc(t.code)}</strong><div class="dd-l2">${mk}<span class="dd-st ${grau(t)}">${{ok:'Bom',warn:'Atenção',bad:'Trocar'}[grau(t)]}</span></div><div class="dd-l3">${esc([t.modelo,t.medida].filter(Boolean).join(' ')||'Modelo e medida não informados')}</div><div class="dd-chips"><span>${n(run(t))} km</span><span>${t.vida?t.vida+'ª recapagem':'Novo'}</span></div></div><i class="dd-grip" aria-hidden="true"></i><button class="dd-x" title="Excluir pneu" aria-label="Excluir pneu ${esc(t.code)}" onclick="event.stopPropagation();fpMn.excluirPneu('${t.id}')"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`};
 const zona=a=>`ondragover="event.preventDefault();this.classList.add('sobre')" ondragleave="this.classList.remove('sobre')" ondrop="event.preventDefault();fpDd.soltar('${a}')"`;
 function slot(k,cx,cy,w,h,H){const t=em(C.plate,k);return `<div class="dd-slot tk ${k==='E'?'deit':''} ${t?grau(t):'vazio'} ${t&&pego===t.id?'sel':''}" style="left:${(cx-w/2)/6}%;top:${(cy-h/2)/H*100}%;width:${w/6}%;height:${h/H*100}%" ${zona(k)} ${t?`draggable="true" ondragstart="fpDd.pegar(event,'${t.id}')"`:''} onclick="fpDd.slot('${k}')" title="${nome(k)}">${t?`<span class="tk-et" style="--l:${String(t.code).length}"><b>${esc(t.code)}</b><i>${esc(t.marca||'sem marca')}</i><em>${t.sulco===''?'? mm':t.sulco+' mm'}</em></span>`:'<span class="tk-mais">＋</span>'}</div>`}
 function chassi(p,L,H,y2){const R=(x,y,w,h,f,r=4,s='#3d495c')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1.5"/>`;
@@ -11619,6 +11616,7 @@ window.fpDd={soltar,
  busca(v){q=v;document.querySelectorAll('.dd-pn').forEach(c=>c.style.display=c.dataset.q.includes(v.toLowerCase())?'':'none')},
  ordenar(v){ordem=v;render()},
  motivo(id,v){dia(C.plate).mot[id]=v;persist()},sulco(id,v){get(id).sulco=v;persist();render()},
+ esquecer(){desfaz=null;pego=''},
  desfazer(){if(!desfaz)return;const x=JSON.parse(desfaz);Object.assign(F(),{pneus:x.p,historico:x.h,dia:x.d});desfaz=null;pego='';persist();render()},
  add(){const v=id=>document.getElementById(id).value.trim(),m=v('ddN').match(/^(\D*)(\d+)\s*-\s*\1?(\d+)$/);
   let L=m&&+m[3]>=+m[2]&&+m[3]-m[2]<100?Array.from({length:m[3]-m[2]+1},(_,i)=>m[1]+String(+m[2]+i).padStart(m[2].length,'0')):v('ddN').split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
@@ -11637,6 +11635,155 @@ window.fpDd={soltar,
 .dd-marca{display:inline-block;background:#10233f;color:#fff;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:800;text-transform:uppercase;margin-left:7px;vertical-align:2px}.dd-marca.falta{background:#fff0d6;color:#8d5a06;border:0;cursor:pointer}
 .dd .dd-bin{color:#14233b}.dd .dd-bin.sobre{color:#fff}
 </style>
+<style id="fp-excluir-css">
+.pn-act .mn-btn.fx-del{color:#c22f48!important;border-color:#f3c4cc!important;background:#fff5f6!important}
+.dd .dd-pn{position:relative}.dd .dd-x{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:0;border:1px solid #f3c4cc;border-radius:8px;background:#fff5f6;color:#c22f48;display:grid;place-items:center}.dd .dd-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+html[data-theme="dark"] .pn-act .mn-btn.fx-del,html[data-theme="dark"] .dd .dd-x{background:#3a1822!important;border-color:#7d3044!important;color:#ff9aab!important}
+</style>
+<script id="fp-excluir-js">
+(function(){
+const F=()=>db.frota,M=window.fpMn;
+const pergunta=(texto,titulo)=>fpConfirm(texto,{title:titulo,confirmText:titulo,permanent:true});
+const fim=msg=>{persist();render();notify(msg)};
+M.excluirPneu=async id=>{const t=F().pneus.find(x=>x.id===id);if(!t)return;
+ const onde=t.pos?` Ele está montado no ${t.plate} (${window.fpCore.nome(t.pos)}), e a posição ficará vazia.`:'';
+ if(!await pergunta(`O pneu ${t.code} será apagado do sistema, junto com as medições de sulco dele.${onde}`,'Excluir pneu'))return;
+ F().pneus=F().pneus.filter(x=>x.id!==id);F().insp=(F().insp||[]).filter(i=>i.pneu!==id);
+ window.fpDd?.esquecer();fim('Pneu excluído.')};
+M.excluirModelo=async id=>{const m=F().modelos.find(x=>x.id===id);if(!m)return;
+ if(!await pergunta(`O modelo ${m.marca} ${m.modelo} sai da lista. Os pneus já cadastrados continuam como estão.`,'Excluir modelo'))return;
+ F().modelos=F().modelos.filter(x=>x.id!==id);fim('Modelo excluído.')};
+// o plano de manutenção era apagado sem perguntar
+const apagarPlano=M.del;
+M.del=async id=>{const x=F().planos.find(z=>z.id===id);if(x&&await pergunta(`O plano "${x.item}" do ${x.plate} será apagado. O histórico de serviços continua.`,'Excluir plano'))apagarPlano(id)};
+})();
+</script>
+<style id="fp-extras-css">
+.pn-grid>.pn-col{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;justify-self:stretch!important}.pn-col>.mn-panel{width:100%!important;margin:0!important;justify-self:stretch!important}
+.px-l{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e6edf6}.px-l small{display:block;color:#73859f}
+.px-bar{height:9px;border-radius:9px;background:#e6edf7;overflow:hidden}.px-bar i{display:block;height:100%;border-radius:9px;background:var(--c,#2f6fe4)}
+.px-frota{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:9px}.mn button.px-v{display:grid;gap:6px;text-align:left;padding:11px 12px;border-radius:13px;border:1px solid #d8e3f2;background:#f7faff;color:#14233b}.mn button.px-v:hover{border-color:#2f6fe4;transform:translateY(-2px)}.px-v small{color:#73859f}
+html[data-theme="dark"] .px-l{border-color:#2a3b5c}html[data-theme="dark"] .px-bar{background:#22314e}html[data-theme="dark"] .mn button.px-v{background:#15233f;border-color:#2a3b5c;color:#e8f0ff}
+</style>
+<script id="fp-extras-js">
+window.fpExtras=function(parte){
+const C=window.fpCore,{F,n,plates,odo,run,nome,grau}=C,all=F().pneus,COR={ok:'#14a06f',warn:'#e8940c',bad:'#db3a52'};
+const vazio=(t,s)=>`<div class="pn-vazio"><i>✓</i><b>${t}</b><small>${s}</small></div>`;
+const sec=(t,corpo)=>`<section class="mn-panel"><h3>${t}</h3>${corpo}</section>`;
+const barra=(pc,cor)=>`<div class="px-bar"><i style="width:${Math.min(100,pc)}%;--c:${cor}"></i></div>`;
+const prox=all.filter(t=>t.status!=='sucata'&&t.sulco!=='').sort((a,b)=>a.sulco-b.sulco).slice(0,5);
+const frota=plates().map(p=>{const total=window.fpOf.posicoes(p).length,m=all.filter(t=>t.plate===p&&t.pos);return `<button class="px-v" onclick="go('manut');fpOf.abrir('${p}');fpMn.aba('pneus')"><b>${p}</b>${barra(m.length/total*100,m.some(t=>grau(t)==='bad')?COR.bad:m.length===total?COR.ok:'#2f6fe4')}<small>${m.length} de ${total} montados</small></button>`}).join('');
+const marcas={};all.forEach(t=>{const k=(t.marca||'Sem marca').trim().toUpperCase(),g=marcas[k]=marcas[k]||{q:0,s:0,c:0};g.q++;if(t.sulco!==''){g.s+=+t.sulco;g.c++}});
+if(parte==='baixo')return sec('Pneus em cada veículo',`<div class="px-frota">${frota}</div>`);
+const movs=F().historico.filter(h=>h.obs==='Pneus'||h.obs==='Troca de pneu'||/^Pneu /.test(h.item)).slice(0,6);
+return sec('Próximas trocas (menor sulco)',prox.map(t=>`<div class="px-l"><div><b>${esc(t.code)}</b><small>${t.pos?t.plate+' · '+nome(t.pos):'no estoque'}</small></div>${barra(t.sulco/18*100,COR[grau(t)])}<b style="color:${COR[grau(t)]}">${String(t.sulco).replace('.',',')} mm</b></div>`).join('')||vazio('Sem medições','Informe o sulco dos pneus para ver a fila de troca.'))
++sec('Marcas na frota',Object.entries(marcas).sort((a,b)=>b[1].q-a[1].q).map(([k,g])=>`<div class="px-l"><div><b>${esc(k)}</b><small>${g.c?'sulco médio '+(g.s/g.c).toFixed(1).replace('.',',')+' mm':'sem medição'}</small></div>${barra(g.q/all.length*100,'#2f6fe4')}<b>${g.q}</b></div>`).join('')||vazio('Nenhum pneu','Cadastre pneus para comparar as marcas.'))
++sec('Últimas movimentações',movs.map(h=>`<div class="px-l" style="grid-template-columns:1fr auto"><div><b>${esc(h.item)}</b><small>${h.plate||'Estoque'} · ${n(h.km)} km</small></div><small>${h.data.split('-').reverse().join('/')}</small></div>`).join('')||vazio('Nada movimentado','Montagens, trocas e rodízios aparecem aqui.'));
+};
+</script>
+<style id="fp-kpi-css">
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media(max-width:1100px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body #view .kp button.kp-c{display:grid;grid-template-columns:58px 1fr auto;gap:2px 14px;align-items:center;text-align:left;padding:18px;border-radius:18px;background:#fff;border:1px solid #dbe5f3;box-shadow:0 14px 30px -24px #10233f;color:#14233b;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+html body #view .kp button.kp-c:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 18px 30px -20px var(--c)}html body #view .kp button.kp-c.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.kp-i{grid-row:span 2;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}.kp-i svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kp-l{font-size:13px;font-weight:700;color:#62759a}.kp-n{grid-row:span 2;font-size:40px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}.kp-s{font-size:12px;color:#7d8da8}
+.kp-f{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px solid #edf1f7;font-size:12px;font-weight:800;color:var(--c)}
+.kp-d{background:#fff;border:1px solid #dbe5f3;border-top:4px solid var(--c);border-radius:18px;padding:8px 20px 14px}.kp-d>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}.kp-d h3{margin:0}
+.kp-r{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #edf1f7}.kp-r small{display:block;color:#73859f}.kp-pl{background:#10233f;color:#fff;border-radius:8px;text-align:center;padding:6px 0;font-weight:800;font-size:13px}
+html[data-theme="dark"] body #view .kp button.kp-c,html[data-theme="dark"] .kp-d{background:#132039;border-color:#2a3b5c;color:#e8f0ff}html[data-theme="dark"] .kp-r,html[data-theme="dark"] .kp-f{border-color:#2a3b5c}
+</style>
+<script id="fp-kpi-js">
+(function(){
+let aberto='';
+const I={v:'<svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h5l4 4v3h-9"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',u:'<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg>',a:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',p:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>'};
+const linha=(p,t,s,acao,rotulo)=>`<div class="kp-r"><span class="kp-pl">${p}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div><button class="mn-btn" onclick="${acao}">${rotulo}</button></div>`;
+window.fpKpi=function(){
+ const C=window.fpCore,{F,n,plates,odo,nome}=C,ev=window.fpCt.todos(),placas=plates();
+ const u=ev.filter(e=>e.cls==='bad'),a=ev.filter(e=>e.cls==='warn'),mont=F().pneus.filter(t=>t.plate&&t.pos),total=placas.reduce((s,p)=>s+window.fpOf.posicoes(p).length,0);
+ const em=L=>{const q=new Set(L.map(e=>e.p)).size;return q?`em ${q} ${q>1?'caminhões':'caminhão'}`:'nada pendente'};
+ const cards=[['v','#2563d9','Veículos',placas.length,'na frota','Ver a frota'],['u','#d22f4c','Urgentes',u.length,em(u),'Ver o que resolver'],['a','#c97706','Atenção',a.length,em(a),'Ver os pontos'],['p','#0d8a6a','Pneus montados',mont.length,`de ${total} posições`,'Ver por caminhão']];
+ let corpo='';
+ if(aberto==='v')corpo=placas.map(p=>linha(p,db.veiculos.find(v=>C.P(v.placa)===p)?.modelo||'Veículo',n(odo(p))+' km',`fpOf.abrir('${p}')`,'Abrir')).join('');
+ if(aberto==='u'||aberto==='a')corpo=(aberto==='u'?u:a).map(e=>linha(e.p,e.t,e.d,e.a,'Resolver')).join('')||'<div class="kp-r"><span></span><div><b>Tudo em dia</b><small>Nenhum ponto nesta lista.</small></div></div>';
+ if(aberto==='p')corpo=placas.map(p=>{const m=mont.filter(t=>t.plate===p),total=window.fpOf.posicoes(p).length;return linha(p,`${m.length} de ${total} pneus montados`,m.map(t=>t.code+' ('+nome(t.pos)+')').join(', ')||'Nenhum pneu montado',`fpOf.abrir('${p}');fpMn.aba('pneus')`,m.length<total?'Montar':'Ver')}).join('');
+ const sel=cards.find(c=>c[0]===aberto);
+ return `<div class="kp">${cards.map(([k,c,l,v,s,r])=>`<button class="kp-c ${aberto===k?'on':''}" style="--c:${c}" aria-expanded="${aberto===k}" onclick="fpKpiAbrir('${k}')"><span class="kp-i">${I[k]}</span><span class="kp-l">${l}</span><span class="kp-n">${v}</span><span class="kp-s">${s}</span><span class="kp-f"><span>${aberto===k?'Fechar':r}</span><span>${aberto===k?'↑':'→'}</span></span></button>`).join('')}</div>${sel?`<section class="kp-d" id="kpDet" style="--c:${sel[1]}"><header><h3>${sel[2]} (${sel[3]})</h3><button class="mn-btn" onclick="fpKpiAbrir('${sel[0]}')">Fechar</button></header>${corpo}</section>`:''}`};
+window.fpKpiAbrir=k=>{aberto=aberto===k?'':k;render();if(aberto)setTimeout(()=>document.getElementById('kpDet')?.scrollIntoView({block:'nearest',behavior:'smooth'}),60)};
+})();
+</script>
+<style id="fp-bento-css">
+.pb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;color:#14233b}.pb>*{min-width:0}.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}@media(max-width:1150px){.pb>*{grid-column:span 12}}
+.pb-k{background:#fff;border:1px solid #dbe5f3;border-radius:22px;padding:20px 22px;box-shadow:0 18px 36px -28px #10233f}.pb-k h3,.pb-dk h3{margin:0 0 14px;font-size:16px;display:flex;justify-content:space-between;align-items:center}.pb-k h3 small,.pb-dk h3 small{font-size:12px;font-weight:600;color:#8496b5}
+.pb-dk{border-radius:22px;padding:20px 22px;color:#fff;background:radial-gradient(circle at 85% 0,#2f63bd,transparent 55%),linear-gradient(145deg,#132a50,#0a162d);box-shadow:0 22px 40px -26px #0a162d}.pb-dk h3{color:#fff}
+.pb-s{display:flex;gap:26px;align-items:center;flex-wrap:wrap}.pb-donut{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;flex:0 0 190px}.pb-donut div{width:142px;height:142px;border-radius:50%;background:#0f2142;display:grid;place-content:center;text-align:center}.pb-donut b{font-size:46px;line-height:1}.pb-donut span{font-size:12px;color:#9fb4d6}
+.pb-leg{flex:1;min-width:220px;display:grid;gap:7px}html body #view .pb-leg button{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;background:#ffffff10;border:1px solid #ffffff1c;border-radius:12px;padding:9px 13px;color:#fff;text-align:left;cursor:pointer}html body #view .pb-leg button:hover{background:#ffffff24;transform:translateX(3px)}.pb-leg i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.pb-st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.pb-st div{border-top:2px solid #ffffff22;padding-top:10px}.pb-st b{display:block;font-size:21px}.pb-st span{font-size:12px;color:#9fb4d6}
+.pb-pneu{width:58px;height:58px;border-radius:50%;flex:0 0 58px;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#e5ecf7 0)}.pb-pneu i{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#f4f7fc 0 24%,#9aabc6 25% 36%,#1a2130 37%);box-shadow:inset 0 0 0 3px #313b4f}
+.pb-l{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #edf1f7}.pb-l>div:nth-child(2){flex:1}.pb-l small{display:block;color:#7d8da8}.pb-mm{font-size:19px;font-weight:800;color:var(--c)}
+.pb-frota{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}html body #view .pb-frota button{display:grid;gap:9px;justify-items:center;background:#ffffff0e;border:1px solid #ffffff1f;border-radius:18px;padding:14px 10px;color:#fff;cursor:pointer;transition:.15s}html body #view .pb-frota button:hover{transform:translateY(-4px);border-color:#6ea0ff;background:#2f6fe433}
+.pb-mini{display:grid;gap:7px;padding:8px 0;position:relative}.pb-mini:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;border-inline:3px solid #5d7099}.pb-ax{display:flex;gap:2px;justify-content:center;position:relative}.pb-ax:before{content:"";position:absolute;left:8px;right:8px;top:50%;height:3px;margin-top:-1px;background:#5d7099}.pb-ax u{width:13px;height:27px;border-radius:5px;position:relative;background:var(--c,#16294c);border:1.5px dashed #6d84b3}.pb-ax u.cheio{border:1.5px solid #ffffff55}.pb-ax em{width:36px}
+.pb-b{height:8px;border-radius:9px;background:#e8eef8;overflow:hidden;margin-top:6px}.pb-b i{display:block;height:100%;background:linear-gradient(90deg,#1c48a3,#4f8cff);border-radius:9px}.pb-ini{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#2f6fe4,#10233f);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.pb-tl{position:relative;padding:0 0 14px 22px;border-left:2px solid #dbe5f3;margin-left:6px}.pb-tl:before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#2f6fe4;box-shadow:0 0 0 4px #e3edff}.pb-tl small{display:block;color:#7d8da8}
+.pb-v{text-align:center;padding:14px;color:#7d8da8}.pb-v .pb-pneu{margin:0 auto 10px;width:76px;height:76px}.pb-v .pb-pneu i{width:62px;height:62px}.pb-v b{display:block;color:#14233b}
+html[data-theme="dark"] .pb-k{background:#132039;border-color:#2a3b5c;color:#e8f0ff}html[data-theme="dark"] .pb-v b{color:#fff}html[data-theme="dark"] .pb-l,html[data-theme="dark"] .pb-tl{border-color:#2a3b5c}
+</style>
+<script id="fp-bento-js">
+window.fpPainel=function(){
+const C=window.fpCore,{F,n,plates,run,nome,grau}=C,all=F().pneus;
+const COR={ok:'#14a06f',warn:'#e8940c',bad:'#db3a52'},ST=[['uso','Em uso','#4f8cff'],['estoque','Estoque bom','#34d399'],['avaliacao','Em avaliação','#ffb23e'],['reforma','Em reforma','#a78bfa'],['sucata','Sucata','#ff5d74']];
+const st=t=>t.pos?'uso':(t.status&&t.status!=='uso'?t.status:'estoque'),q=k=>all.filter(t=>st(t)===k).length;
+let ac=0;const fatias=ST.map(([k,,c])=>{const a=ac;ac+=all.length?q(k)/all.length*100:0;return `${c} ${a}% ${ac}%`}).join(',');
+const med=all.filter(t=>t.sulco!==''&&st(t)!=='sucata'),sm=med.length?(med.reduce((s,t)=>s+ +t.sulco,0)/med.length).toFixed(1).replace('.',','):'–';
+const cs=all.filter(t=>t.custo>0&&run(t)>0).map(t=>t.custo/run(t)),inv=all.reduce((s,t)=>s+(+t.custo||0),0);
+const roda=(c,v)=>`<span class="pb-pneu" style="--c:${c};--v:${v}"><i></i></span>`;
+const vazio=(t,s)=>`<div class="pb-v">${roda('#c7d5ee',100)}<b>${t}</b>${s}</div>`;
+const prox=med.slice().sort((a,b)=>a.sulco-b.sulco).slice(0,5);
+const frota=plates().map(p=>{const L=C.tipo(p),pos=window.fpOf.posicoes(p),m=all.filter(t=>t.plate===p&&t.pos);
+ const u=k=>{const t=m.find(x=>x.pos===k);return `<u class="${t?'cheio':''}" style="${t?'--c:'+COR[grau(t)]:''}" title="${nome(k)}${t?': '+esc(t.code):''}"></u>`};
+ const eixos=(L==='leve'?['1','2']:L==='toco'?['1','2']:['1','2','3']).map(e=>`<span class="pb-ax">${e==='1'||L==='leve'?u(e+'E')+'<em></em>'+u(e+'D'):u(e+'EF')+u(e+'EI')+'<em></em>'+u(e+'DI')+u(e+'DF')}</span>`).join('');
+ return `<button onclick="go('manut');fpOf.abrir('${p}');fpMn.aba('pneus')"><b>${p}</b><span class="pb-mini">${eixos}<span class="pb-ax">${u('E')}</span></span><small>${m.length} de ${pos.length} montados</small></button>`}).join('');
+const marcas={};all.forEach(t=>{const k=(t.marca||'Sem marca').trim().toUpperCase(),g=marcas[k]=marcas[k]||[0,0,0];g[0]++;if(t.sulco!==''){g[1]+=+t.sulco;g[2]++}});
+const movs=F().historico.filter(h=>h.obs==='Pneus'||h.obs==='Troca de pneu'||/^Pneu /.test(h.item)).slice(0,5);
+const suc=all.filter(t=>st(t)==='sucata'),mot={};suc.forEach(t=>{const k=t.motivo||'Sem motivo';mot[k]=(mot[k]||0)+1});
+const barra=(t,v,max,extra='')=>`<div class="pb-l"><span class="pb-ini">${esc(t[0])}</span><div><b>${esc(t)}</b><small>${extra}</small><div class="pb-b"><i style="width:${v/max*100}%"></i></div></div><b class="pb-mm" style="--c:#2563d9">${v}</b></div>`;
+return `<div class="pb">
+<section class="pb-dk c7"><h3>Saúde dos pneus <small>toque numa situação para filtrar</small></h3><div class="pb-s"><div class="pb-donut" style="background:conic-gradient(${all.length?fatias:'#ffffff1c 0 100%'})"><div><b>${all.length}</b><span>pneu(s)</span></div></div><div class="pb-leg">${ST.map(([k,l,c])=>`<button onclick="fpMn.pnFiltro('${k}')"><i style="--c:${c}"></i><span>${l}</span><b>${q(k)}</b></button>`).join('')}</div></div>
+<div class="pb-st"><div><b>${sm}${med.length?' mm':''}</b><span>Sulco médio</span></div><div><b>${inv?money(inv):'–'}</b><span>Investido em pneus</span></div><div><b>${cs.length?'R$ '+(cs.reduce((a,b)=>a+b,0)/cs.length).toFixed(4).replace('.',','):'–'}</b><span>Custo médio por km</span></div></div></section>
+<section class="pb-k c5"><h3>Fila de troca <small>menor sulco primeiro</small></h3>${prox.map(t=>`<div class="pb-l" style="--c:${COR[grau(t)]}">${roda(COR[grau(t)],Math.min(100,t.sulco/18*100))}<div><b>${esc(t.code)}</b><small>${esc(t.marca||'Sem marca')} · ${t.pos?t.plate+', '+nome(t.pos):'no estoque'}</small></div><span class="pb-mm">${String(t.sulco).replace('.',',')} mm</span></div>`).join('')||vazio('Sem medições','Informe o sulco dos pneus.')}</section>
+<section class="pb-dk c12"><h3>Mapa de pneus da frota <small>verde bom · laranja atenção · vermelho trocar · tracejado vazio</small></h3><div class="pb-frota">${frota}</div></section>
+<section class="pb-k c4"><h3>Marcas na frota</h3>${Object.entries(marcas).sort((a,b)=>b[1][0]-a[1][0]).map(([k,g])=>barra(k,g[0],all.length,g[2]?'sulco médio '+(g[1]/g[2]).toFixed(1).replace('.',',')+' mm':'sem medição')).join('')||vazio('Nenhum pneu','Cadastre para comparar marcas.')}</section>
+<section class="pb-k c4"><h3>Últimas movimentações</h3>${movs.map(h=>`<div class="pb-tl"><b>${esc(h.item)}</b><small>${h.plate||'Estoque'} · ${h.data.split('-').reverse().join('/')} · ${n(h.km)} km</small></div>`).join('')||vazio('Nada movimentado','Montagens e trocas aparecem aqui.')}</section>
+<section class="pb-k c4"><h3>Motivos de sucata</h3>${Object.entries(mot).map(([k,v])=>barra(k,v,suc.length)).join('')||vazio('Nenhuma baixa','Nenhum pneu foi para sucata.')}</section></div>`};
+</script>
+<style id="fp-vida-css">
+@property --sw{syntax:'<percentage>';inherits:false;initial-value:100%}
+@keyframes pvSobe{from{opacity:0;transform:translateY(22px)}}@keyframes pvGira{from{--sw:0%}to{--sw:100%}}@keyframes pvCresce{from{transform:scaleX(0)}}@keyframes pvPulsa{50%{box-shadow:0 0 0 5px #ff5d7400,0 0 16px 4px #ff5d74}}@keyframes pvRoda{to{transform:rotate(360deg)}}@keyframes pvEstrada{to{background-position:-80px 0}}@keyframes pvAndar{0%{left:-200px}100%{left:100%}}@keyframes pvBalanca{50%{transform:translateY(-1.5px)}}@keyframes pvBrilho{to{transform:translateX(320%) skewX(-18deg)}}
+html body #view .pb>section{animation:pvSobe .55s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}html body #view .pb>section:nth-child(2){animation-delay:.08s}html body #view .pb>section:nth-child(3){animation-delay:.16s}html body #view .pb>section:nth-child(n+4){animation-delay:.24s}
+.pb-dk:after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(90deg,transparent,#ffffff14,transparent);transform:skewX(-18deg);animation:pvBrilho 2.4s .5s ease-out both;pointer-events:none}
+.pb-donut{position:relative;filter:drop-shadow(0 0 18px #4f8cff66);mask:conic-gradient(#000 var(--sw),#0000 0);animation:pvGira 1.2s ease-out both}
+.pb-b i,.px-bar i{transform-origin:left;animation:pvCresce .9s .35s ease-out both}
+.pb-pneu i{background:radial-gradient(circle,#f4f7fc 0 13%,#0000 14%),repeating-conic-gradient(#c3cfe2 0 24deg,#66779a 24deg 60deg);position:relative;box-shadow:inset 0 0 0 9px #1a2130,inset 0 0 0 11px #475571!important}
+.pb-l:hover .pb-pneu i,.pb-v .pb-pneu i{animation:pvRoda 1.6s linear infinite}.pb-l{transition:transform .15s}.pb-l:hover{transform:translateX(4px)}
+.pb-mini u.cheio{box-shadow:0 0 9px -1px var(--c)}.pb-mini u.cheio[style*="db3a52"]{animation:pvPulsa 1.3s infinite}
+.pb-mini>.pb-ax:last-child u{width:27px;height:13px}.pb-mini>.pb-ax:last-child:before{display:none}
+.pb-pc{width:100%;height:5px;border-radius:9px;background:#ffffff1c;overflow:hidden}.pb-pc i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#8df5cb);transform-origin:left;animation:pvCresce 1s .5s ease-out both}
+.mn-hero.viva{position:relative;overflow:hidden;padding-bottom:62px!important}.pv-rua{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#ffd166,#ffd166) 0 50%/0 0,repeating-linear-gradient(90deg,#ffd166 0 36px,#0000 36px 80px) 0 14px/100% 3px no-repeat,#0a1226;border-top:2px solid #ffffff2e;animation:pvEstrada .9s linear infinite;pointer-events:none}
+.pv-cam{position:absolute;bottom:13px;width:150px;color:#fff;animation:pvAndar 14s linear infinite;pointer-events:none;z-index:1}.pv-cam svg{width:100%!important;height:auto!important;fill:none;stroke:currentColor;animation:pvBalanca .45s ease-in-out infinite;filter:drop-shadow(0 0 7px #6ea0ff)}
+@media(prefers-reduced-motion:reduce){html body #view .pb *,html body #view .pb>section,.pv-cam,.pv-rua,.pv-cam svg,.pb-dk:after{animation:none!important}.pv-cam{right:24px}}
+</style>
+<script id="fp-vida-js">
+(function(){
+const base=window.fpPainel;
+window.fpPainel=function(){setTimeout(viva);return base()};
+function viva(){
+ const painel=document.querySelector('#view .pb');if(!painel)return;
+ const hero=painel.closest('.mn').querySelector('.mn-hero'),cam=document.querySelector('#view svg.of-tk');
+ if(hero&&!hero.querySelector('.pv-rua')){hero.classList.add('viva');hero.insertAdjacentHTML('beforeend','<div class="pv-rua"></div>'+(cam?'<div class="pv-cam" aria-hidden="true">'+cam.outerHTML+'</div>':''))}
+ painel.querySelectorAll('.pb-frota button').forEach(b=>{const m=b.querySelector('small').textContent.match(/(\d+) de (\d+)/);if(m&&!b.querySelector('.pb-pc'))b.insertAdjacentHTML('beforeend',`<span class="pb-pc"><i style="width:${m[1]/m[2]*100}%"></i></span>`)});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ painel.querySelectorAll('.pb-donut b,.pb-leg b').forEach(el=>{const fim=+el.textContent;if(!(fim>0))return;const t0=performance.now();(function passo(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(fim*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(passo);else el.textContent=fim})(t0)})}
+})();
+</script>
 </body>
 </html>
 
