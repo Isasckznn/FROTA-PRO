@@ -1,14 +1,14 @@
 {
-  "version": "5.3.2",
+  "version": "5.3.3",
   "releaseDate": "2026-12-29",
   "notes": [
+    "Caminhão do painel de pneus entra andando de frente e estaciona",
+    "Cadastro novo já aparece nas outras despesas do mesmo lançamento",
     "Mapa de pneus sem cabine e com o estepe na horizontal",
     "Painel de pneus com animações e caminhão na estrada",
     "Painel de pneus refeito, com gráfico de saúde e mapa de pneus da frota",
     "Indicadores da frota redesenhados e clicáveis",
     "Painel de pneus: próximas trocas, pneus por veículo, marcas e últimas movimentações",
-    "Excluir pneu no estoque, com a confirmação padrão do sistema",
-    "Excluir modelo de pneu",
-    "Plano de manutenção agora pede confirmação antes de excluir"
+    "Excluir pneu no estoque, com a confirmação padrão do sistema"
   ]
 }

@@ -6983,7 +6983,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '5.3.2';
+  const APP_VERSION = '5.3.3';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -11757,7 +11757,7 @@ return `<div class="pb">
 </script>
 <style id="fp-vida-css">
 @property --sw{syntax:'<percentage>';inherits:false;initial-value:100%}
-@keyframes pvSobe{from{opacity:0;transform:translateY(22px)}}@keyframes pvGira{from{--sw:0%}to{--sw:100%}}@keyframes pvCresce{from{transform:scaleX(0)}}@keyframes pvPulsa{50%{box-shadow:0 0 0 5px #ff5d7400,0 0 16px 4px #ff5d74}}@keyframes pvRoda{to{transform:rotate(360deg)}}@keyframes pvEstrada{to{background-position:-80px 0}}@keyframes pvAndar{0%{left:-200px}100%{left:100%}}@keyframes pvBalanca{50%{transform:translateY(-1.5px)}}@keyframes pvBrilho{to{transform:translateX(320%) skewX(-18deg)}}
+@keyframes pvSobe{from{opacity:0;transform:translateY(22px)}}@keyframes pvGira{from{--sw:0%}to{--sw:100%}}@keyframes pvCresce{from{transform:scaleX(0)}}@keyframes pvPulsa{50%{box-shadow:0 0 0 5px #ff5d7400,0 0 16px 4px #ff5d74}}@keyframes pvRoda{to{transform:rotate(360deg)}}@keyframes pvEstrada{from{background-position:0 50%,0 14px}to{background-position:640px 50%,640px 14px}}@keyframes pvAndar{from{left:100%}to{left:24px}}@keyframes pvBalanca{50%{transform:translateY(-1.5px)}}@keyframes pvBrilho{to{transform:translateX(320%) skewX(-18deg)}}
 html body #view .pb>section{animation:pvSobe .55s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}html body #view .pb>section:nth-child(2){animation-delay:.08s}html body #view .pb>section:nth-child(3){animation-delay:.16s}html body #view .pb>section:nth-child(n+4){animation-delay:.24s}
 .pb-dk:after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(90deg,transparent,#ffffff14,transparent);transform:skewX(-18deg);animation:pvBrilho 2.4s .5s ease-out both;pointer-events:none}
 .pb-donut{position:relative;filter:drop-shadow(0 0 18px #4f8cff66);mask:conic-gradient(#000 var(--sw),#0000 0);animation:pvGira 1.2s ease-out both}
@@ -11767,9 +11767,9 @@ html body #view .pb>section{animation:pvSobe .55s cubic-bezier(.2,.8,.2,1) both;
 .pb-mini u.cheio{box-shadow:0 0 9px -1px var(--c)}.pb-mini u.cheio[style*="db3a52"]{animation:pvPulsa 1.3s infinite}
 .pb-mini>.pb-ax:last-child u{width:27px;height:13px}.pb-mini>.pb-ax:last-child:before{display:none}
 .pb-pc{width:100%;height:5px;border-radius:9px;background:#ffffff1c;overflow:hidden}.pb-pc i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#8df5cb);transform-origin:left;animation:pvCresce 1s .5s ease-out both}
-.mn-hero.viva{position:relative;overflow:hidden;padding-bottom:62px!important}.pv-rua{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#ffd166,#ffd166) 0 50%/0 0,repeating-linear-gradient(90deg,#ffd166 0 36px,#0000 36px 80px) 0 14px/100% 3px no-repeat,#0a1226;border-top:2px solid #ffffff2e;animation:pvEstrada .9s linear infinite;pointer-events:none}
-.pv-cam{position:absolute;bottom:13px;width:150px;color:#fff;animation:pvAndar 14s linear infinite;pointer-events:none;z-index:1}.pv-cam svg{width:100%!important;height:auto!important;fill:none;stroke:currentColor;animation:pvBalanca .45s ease-in-out infinite;filter:drop-shadow(0 0 7px #6ea0ff)}
-@media(prefers-reduced-motion:reduce){html body #view .pb *,html body #view .pb>section,.pv-cam,.pv-rua,.pv-cam svg,.pb-dk:after{animation:none!important}.pv-cam{right:24px}}
+.mn-hero.viva{position:relative;overflow:hidden;padding-bottom:88px!important}.pv-rua{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#ffd166,#ffd166) 0 50%/0 0,linear-gradient(90deg,#ffd166 36px,#0000 36px) 0 14px/80px 3px repeat-x,#0a1226;border-top:2px solid #ffffff2e;animation:pvEstrada 5s cubic-bezier(.3,.55,.35,1) both;pointer-events:none}
+.pv-cam{position:absolute;bottom:13px;width:150px;color:#fff;animation:pvAndar 5s cubic-bezier(.3,.55,.35,1) both;pointer-events:none;z-index:1}.pv-cam svg{width:100%!important;height:auto!important;fill:none;stroke:currentColor;animation:pvBalanca .45s ease-in-out 11;filter:drop-shadow(0 0 7px #6ea0ff)}
+@media(prefers-reduced-motion:reduce){html body #view .pb *,html body #view .pb>section,.pv-cam,.pv-rua,.pv-cam svg,.pb-dk:after{animation:none!important}.pv-cam{left:24px}}
 </style>
 <script id="fp-vida-js">
 (function(){
@@ -14645,6 +14645,9 @@ function usage(k){const m=new Map(),add=v=>{v=norm(v).trim();if(v)m.set(v,(m.get
   if(k==='categoriesList'||k==='categoria')ex.forEach(e=>add(e.categoria));
   else if(k==='fornecedor'||k==='posto')ex.forEach(e=>add(e.descricao||e.fornecedor));
   else trips.forEach(t=>add(t[k]))}catch(e){}return m}
+function fresh(el){const id=el.getAttribute('data-fp-list'),form=el.closest('form');if(!form)return[];
+ const seen=new Set(opts(el).map(v=>norm(v).trim())),out=[];
+ form.querySelectorAll('input[data-fp-list]').forEach(o=>{const v=o.value.trim(),k=norm(v).trim();if(o!==el&&o.getAttribute('data-fp-list')===id&&k&&!seen.has(k)){seen.add(k);out.push(v)}});return out}
 function row(it,i,k,q,use){
  const v=it.v,isCur=norm(v)===norm(cur.value).trim(),go=`<span class="cb-go">${isCur?IC.check:IC.arrow}</span>`,cls='cb-item'+(isCur?' cur':''),n=use.get(norm(v).trim())||0;
  if(k==='placa'){const reg=(db.veiculos||[]).find(x=>norm(x.placa)===norm(v)),sub=reg?.modelo||'';
@@ -14661,10 +14664,10 @@ function row(it,i,k,q,use){
  const t=TINT[[...v].reduce((a,ch)=>a+ch.charCodeAt(0),0)%TINT.length];
  return `<div class="${cls}" role="option" data-i="${i}" title="${escH(v)}"><i style="--c:${t[0]};--b:${t[1]}">${icon}</i><span class="cb-txt"><strong>${hl(title,q)}</strong>${sub?`<small>${subIcon}${subIcon?hl(sub,q):escH(sub)}</small>`:''}</span>${tag}${go}</div>`}
 function build(){
- const all=opts(cur),q=norm(cur.value).trim(),small=all.length<=12,LIMIT=small?12:8,k=kindOf(cur),use=usage(k),freq=v=>use.get(norm(v).trim())||0;
+ const novos=fresh(cur),all=novos.concat(opts(cur)),q=norm(cur.value).trim(),small=all.length<=12,LIMIT=small?12:8,k=kindOf(cur),use=usage(k),freq=v=>use.get(norm(v).trim())||0;
  let m=q?all.filter(v=>norm(v).includes(q)):all.slice(),top=0;
  if(q)m.sort((a,b)=>{const A=norm(a),B=norm(b),sa=A.startsWith(q)?0:A.split(/[\s\-\/]+/).some(w=>w.startsWith(q))?1:2,sb=B.startsWith(q)?0:B.split(/[\s\-\/]+/).some(w=>w.startsWith(q))?1:2;return sa-sb||A.localeCompare(B)});
- else{const used=m.filter(freq).sort((a,b)=>freq(b)-freq(a)).slice(0,4);top=used.length;m=used.concat(m.filter(v=>!used.includes(v)))}
+ else{const used=m.filter(v=>!novos.includes(v)&&freq(v)).sort((a,b)=>freq(b)-freq(a)).slice(0,4);top=used.length;m=novos.concat(used,m.filter(v=>!used.includes(v)&&!novos.includes(v)))}
  const total=m.length,shown=m.slice(0,LIMIT);
  const exact=all.some(v=>norm(v)===q);
  items=shown.map(v=>({v}));if(q&&!exact)items.push({v:cur.value.trim(),novo:true});
@@ -14673,8 +14676,10 @@ function build(){
  let h=`<div class="cb-head"><span class="cb-hic">${headIcon(k)}</span><div class="cb-ht"><b>${escH(label)}</b><small>${q?'Resultado da busca':'Escolha ou digite para buscar'}</small></div><span class="cb-count">${q?total:all.length}</span></div><div class="cb-list">`;
  if(!shown.length)h+=`<div class="cb-empty">${IC.search}${q?'Nada encontrado para “'+escH(cur.value)+'”.':'Nenhum cadastro ainda. Digite para criar.'}</div>`;
  items.forEach((it,i)=>{
-  if(!q&&top&&i===0)h+='<div class="cb-sec">Mais usados</div>';
-  if(!q&&top&&i===top)h+='<div class="cb-sec">Outros cadastros</div>';
+  const n=novos.length;
+  if(!q&&n&&i===0)h+='<div class="cb-sec">Novos neste lançamento</div>';
+  if(!q&&top&&i===n)h+='<div class="cb-sec">Mais usados</div>';
+  if(!q&&(n||top)&&i===n+top)h+='<div class="cb-sec">Outros cadastros</div>';
   h+=it.novo?`<div class="cb-item cb-new" role="option" data-i="${i}"><i>＋</i><span class="cb-txt"><strong>Usar “${escH(it.v)}”</strong><small>como novo cadastro</small></span><span class="cb-go">${IC.arrow}</span></div>`:row(it,i,k,q,use)});
  h+=`</div><div class="cb-foot"><span class="cb-keys"><span><kbd>↑</kbd><kbd>↓</kbd>navegar</span><span><kbd>Enter</kbd>escolher</span><span><kbd>Esc</kbd>fechar</span></span><span>${shown.length<total?shown.length+' de '+total:total+' '+(total===1?'item':'itens')}</span></div>`;
  ensure().innerHTML=h;paint();place();
