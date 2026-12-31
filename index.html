@@ -6983,7 +6983,7 @@ if(!window.__vxTrail){window.__vxTrail=1;
 </aside>
 <script id="frotapro-settings-and-updater">
 (function () {
-  const APP_VERSION = '5.11.0';
+  const APP_VERSION = '5.12.0';
   const APP_BUILD_DATE = '21/12/2026';
   const SETTINGS_KEY = 'frotapro_settings_v3';
 
@@ -12237,6 +12237,55 @@ html body #view .ct button.tz-vida{margin-left:auto;display:flex;gap:11px;align-
 .tz-oh{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:18px 22px;background:radial-gradient(circle at 90% 0,#2f63bd,transparent 60%),#132a50}.tz-oh h2{margin:0;color:#fff;flex:1}html body #tzOver .tz-oh input{width:300px!important;margin:0;padding:10px 13px;border-radius:11px;border:0}html body #tzOver .tz-oh button{background:#ffffff26!important;color:#fff!important;width:auto;margin:0}html body #tzOver .tz-oh h2{text-transform:none;font-size:21px}#tzOver .tx-scroll{overflow:auto;padding:0 12px 12px}#tzOver .tx-t th{position:sticky;top:0;background:#0c1a34!important;color:#93a9cf!important}#tzOver .tx-t td{background:transparent!important;color:#e8f0ff!important}#tzOver button{cursor:pointer;border:1px solid #ffffff40;background:#ffffff18;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.tz-of u,html body #view .ct button.tz-vida{animation:none!important}}
 </style>
+<style id="fp-torre-clique-css">
+html body #view .ct [data-v]{cursor:pointer;transition:transform .16s,box-shadow .16s,filter .16s,background-color .16s}html body #view .ct [data-v]:hover{transform:translateY(-3px);filter:brightness(1.2);box-shadow:0 0 0 2px #6ea0ff,0 16px 26px -14px #2f6fe4}html body #view .ct [data-v]:active{transform:scale(.97)}html body #view .ct [data-v]:focus-visible{outline:3px solid #ffd166}
+html body #view .ct .tx-cal [data-v]:hover{transform:scale(1.18);z-index:2}html body #view .ct .tx-l[data-v]{border-radius:12px;padding-inline:8px}.tx-ch [data-v]{border-radius:10px}.tx-ch [data-v]:hover i{filter:brightness(1.4)}
+@keyframes tzSobe{from{transform:scaleY(0)}}@keyframes tzEntra{from{opacity:0;transform:translateY(18px)}}@keyframes tzLado{from{transform:translateX(100%)}}
+.tx-ch i{transform-origin:bottom;animation:tzSobe .8s cubic-bezier(.2,.8,.2,1) both}.tz,.tx-b{animation:tzEntra .5s both}
+#tzDet{position:fixed;inset:0;z-index:900;background:#050c1c99;backdrop-filter:blur(5px)}#tzDet>aside{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);display:flex;flex-direction:column;background:#0c1a34;color:#e8f0ff;border-left:1px solid #ffffff30;box-shadow:-30px 0 50px -30px #000;animation:tzLado .3s cubic-bezier(.2,.8,.2,1)}
+#tzDet header{padding:22px;background:radial-gradient(circle at 100% 0,#3b72d6,transparent 65%),#132a50;display:flex;gap:12px;align-items:start}#tzDet header>div{flex:1}#tzDet h2{margin:0;color:#fff;font-size:20px}#tzDet small{display:block;color:#93a9cf}#tzDet .l{overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
+#tzDet article{display:flex;gap:12px;align-items:center;border-radius:15px;padding:12px 14px;background:#ffffff0d;border:1px solid #ffffff1f;border-left:4px solid var(--c,#4f8cff);animation:tzEntra .35s both}#tzDet article>div{flex:1;min-width:0}#tzDet article b{color:#fff}
+#tzDet button{cursor:pointer;border:0;border-radius:10px;padding:8px 13px;font-weight:800;color:#fff;background:linear-gradient(135deg,#3b82f6,#1d4ed8)}#tzDet header button{background:#ffffff26}
+@media(prefers-reduced-motion:reduce){.tx-ch i,.tz,.tx-b,#tzDet>aside,#tzDet article{animation:none!important}}
+</style>
+<script id="fp-torre-clique-js">
+(function(){
+const C=window.fpCore,{F,P,n,plates,odo,nome}=C;
+const br=d=>d.split('-').reverse().join('/'),COR={bad:'#ff5d74',warn:'#ffb23e',ok:'#34d399'};
+const tecla=e=>{if(e.key==='Escape')fecha()};
+function fecha(){document.getElementById('tzDet')?.remove();document.removeEventListener('keydown',tecla)}
+const ir=(p,a)=>()=>window.fpCt.ir(p,a);
+function abre(titulo,sub,L){fecha();const o=document.createElement('div');o.id='tzDet';
+ o.innerHTML=`<aside role="dialog" aria-label="${esc(titulo)}"><header><div><h2>${esc(titulo)}</h2><small>${esc(sub)}</small></div><button>Fechar</button></header><div class="l">${L.map((l,i)=>`<article style="--c:${l.c||'#4f8cff'};animation-delay:${Math.min(i,10)*35}ms"><div><b>${esc(l.t)}</b><small>${esc(l.s||'')}</small></div>${l.go?`<button data-i="${i}">${l.r||'Abrir'}</button>`:''}</article>`).join('')||'<article><div><b>Nada por aqui</b><small>Sem registros para mostrar.</small></div></article>'}</div></aside>`;
+ document.body.appendChild(o);o.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){fecha();L[b.dataset.i].go()}else if(e.target===o||e.target.closest('header button'))fecha()};document.addEventListener('keydown',tecla)}
+const evs=()=>window.fpCt.todos();
+const deEv=e=>({t:`${e.p} · ${e.t}`,s:e.d,c:COR[e.cls],r:'Resolver',go:ir(e.p,/^Pneu|Desgaste/.test(e.t)?'pneus':'manut')});
+const diaDe=e=>{const d=new Date(today()+'T12:00');d.setDate(d.getDate()+Math.max(0,Math.round(e.dias)));return d.toLocaleDateString('pt-BR')};
+const nota=p=>{const e=evs().filter(x=>x.p===p);return Math.max(0,100-e.reduce((s,x)=>s+(x.cls==='bad'?20:x.cls==='warn'?8:0),0))};
+const montados=p=>F().pneus.filter(t=>t.plate===p&&t.pos);
+const mesISO=i=>{const d=new Date(today()+'T12:00');d.setDate(1);d.setMonth(d.getMonth()-5+i);return d.toISOString().slice(0,7)};
+function liga(){
+ const ct=document.querySelector('#view .ct');if(!ct||!ct.querySelector('.tx-g'))return;
+ const on=(el,dica,fn)=>{if(!el||el.dataset.v!==undefined)return;el.dataset.v='';el.tabIndex=0;el.setAttribute('role','button');if(!el.title)el.title=dica;el.onclick=e=>{if(!e.target.closest('button'))fn()};el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();fn()}}};
+ const k=ct.querySelectorAll('.ct-k');
+ ['bad','warn'].forEach((c,i)=>on(k[i],'Ver a lista',()=>{const L=evs().filter(e=>e.cls===c);abre(i?'Em atenção':'Urgentes',L.length+' item(ns)',L.map(deEv))}));
+ on(k[2],'Ver os caminhões',()=>abre('Caminhões monitorados','Com plano de manutenção ou pneus montados',plates().filter(p=>F().planos.some(x=>x.plate===p)||montados(p).length).map(p=>({t:p,s:n(odo(p))+' km',go:ir(p,'manut')}))));
+ on(k[3],'Ver a nota de cada um',()=>abre('Saúde da frota','Nota por caminhão, do pior para o melhor',plates().map(p=>[p,nota(p)]).sort((a,b)=>a[1]-b[1]).map(([p,v])=>({t:`${p} · ${v} de 100`,s:n(odo(p))+' km',c:COR[v<55?'bad':v<80?'warn':'ok'],go:ir(p,'manut')}))));
+ ct.querySelectorAll('.tx-cal div').forEach(d=>{const data=d.title.slice(0,10);on(d,data,()=>{const L=evs().filter(e=>!(e.cls==='ok'&&e.dias>35)&&diaDe(e)===data);abre('Dia '+data,L.length?L.length+' item(ns) neste dia':'Dia livre, nada previsto',L.map(deEv))})});
+ const nx=ct.querySelector('.tz-next');on(nx,'Ver os próximos vencimentos',()=>abre('Próximos vencimentos','Em ordem de data',evs().filter(e=>e.dias>=0).slice(0,15).map(e=>({...deEv(e),s:'Previsto para '+diaDe(e)+' · '+e.d}))));
+ ct.querySelectorAll('.tz-pa').forEach(a=>{const p=a.querySelector('.tz-pl').textContent.replace('BRASIL','').trim();on(a,'Ver os itens',()=>abre('Parada do '+p,'O que resolver nesta ida à oficina',[...evs().filter(e=>e.p===p&&e.cls!=='ok').map(deEv),{t:'Ficha da oficina',s:'Imprimir e enviar o caminhão',r:'Montar',go:ir(p,'ordem')}]))});
+ const an=ct.querySelectorAll('.tz-an');
+ [['Plano de manutenção',p=>{const q=F().planos.filter(x=>x.plate===p).length;return [q,q+' serviço(s) programado(s)','manut']}],['Pneus por caminhão',p=>{const q=montados(p).length;return [q,q+' pneu(s) montado(s)','pneus']}],['Posições de pneus',p=>{const q=montados(p).length,t=window.fpOf.posicoes(p).length;return [q===t,(t-q)+' posição(ões) vazia(s)','pneus']}]].forEach(([tit,fn],i)=>on(an[i],'Ver quem falta',()=>abre(tit,'Primeiro os que faltam',plates().map(p=>[p,fn(p)]).sort((a,b)=>a[1][0]-b[1][0]).map(([p,[ok,s,a]])=>({t:p,s,c:ok?COR.ok:COR.warn,r:ok?'Ver':'Completar',go:ir(p,a)})))));
+ ct.querySelectorAll('.tz-os').forEach(a=>{const num=+a.querySelector('.tz-row b').textContent.replace(/\D/g,'');on(a,'Ver a ficha',()=>{const o=(F().os||[]).find(x=>x.num===num);abre(`OS nº ${o.num} · ${o.plate}`,'Aberta em '+br(o.data)+(o.oficina?' · '+o.oficina:''),[...o.itens.map(i=>({t:i,s:'Aguardando a oficina'})),{t:'Reimprimir a ficha',r:'Imprimir',go:()=>window.fpOS.imprimir(o.id)},{t:'Caminhão voltou?',s:'Registre o que foi feito',r:'Dar baixa',go:ir(o.plate,'ordem')}])})});
+ const ch=ct.querySelectorAll('.tx-ch');
+ ch[0]?.querySelectorAll(':scope>div').forEach((d,i)=>on(d,'Ver as viagens do mês',()=>{const m=mesISO(i),L=db.viagens.filter(t=>(t.data||'').startsWith(m));abre('Km rodados em '+br(m),L.length+' viagem(ns)',L.map(t=>({t:`${t.placa} · ${n(Math.max(0,(+t.kmFinal||0)-(+t.kmInicial||0)))} km`,s:br(t.data.slice(0,10))+(t.destino?' · '+t.destino:'')})))}));
+ ch[1]?.querySelectorAll(':scope>div').forEach((d,i)=>on(d,'Ver os serviços do mês',()=>{const m=mesISO(i),L=F().historico.filter(h=>h.data.startsWith(m)&&+h.valor>0);abre('Manutenção em '+br(m),money(L.reduce((s,h)=>s+ +h.valor,0)),L.map(h=>({t:`${h.plate} · ${h.item}`,s:br(h.data)+' · '+money(h.valor),r:'Histórico',go:ir(h.plate,'hist')})))}));
+ ct.querySelectorAll('.tx-g>section.tx-b .tx-l').forEach(l=>{const s=l.closest('section');if(!s.querySelector('h3').textContent.startsWith('Últimos'))return;const p=l.querySelector('b')?.textContent;if(p)on(l,'Ver o histórico',()=>abre('Histórico do '+p,'Registros mais recentes',F().historico.filter(h=>h.plate===p).slice(0,12).map(h=>({t:h.item,s:br(h.data)+' · '+n(h.km)+' km'+(h.valor?' · '+money(h.valor):''),r:'Abrir',go:ir(p,'hist')}))))});
+ ct.querySelectorAll('.tx-m').forEach((m,i)=>on(m,'Ver detalhes',()=>an[i]?.onclick({target:an[i]})));
+}
+const base=window.render;window.render=function(){fecha();const r=base.apply(this,arguments);if(page==='central')liga();return r};
+})();
+</script>
 </body>
 </html>
 
