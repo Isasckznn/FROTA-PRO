@@ -1,7 +1,9 @@
 {
-  "version": "5.9.0",
+  "version": "5.11.0",
   "releaseDate": "2026-12-29",
   "notes": [
+    "Vida da frota em janela própria e painéis laterais da Torre redesenhados",
+    "Torre de Controle em tela cheia, com parada inteligente, radar, frota, gráficos e oficina",
     "Ficha de serviço: escolha de ícones com pesquisa e itens de revisão arrastáveis entre os grupos",
     "Ficha de serviço com novo visual: cabeçalho único, etapas, ícones e prévia da ficha",
     "Cartões da manutenção abrem a lista de cada situação",
