@@ -1,7 +1,8 @@
 {
-  "version": "5.12.0",
+  "version": "5.13.0",
   "releaseDate": "2026-12-29",
   "notes": [
+    "Calendário da frota, novos detalhes ao clicar e Torre sem espaços vazios",
     "Torre de Controle: todos os painéis clicáveis, com detalhes",
     "Vida da frota em janela própria e painéis laterais da Torre redesenhados",
     "Torre de Controle em tela cheia, com parada inteligente, radar, frota, gráficos e oficina",
